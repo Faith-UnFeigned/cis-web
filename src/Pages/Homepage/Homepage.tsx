@@ -36,15 +36,14 @@ export function Homepage() {
   const theme = useMantineTheme();
   const { colorMode } = useColorMode();
 
- if (savedHymnal) {
-  return (
-    <Navigate
-      replace to={`/songs/${savedHymnal.fileName}/${lastOpenedHymn}`}
-    />
-  );
-}
-console.log(lastOpenedHymn);
-
+  if (savedHymnal) {
+    return (
+      <Navigate
+        replace
+        to={`/songs/${savedHymnal.fileName}/${lastOpenedHymn}`}
+      />
+    );
+  }
 
   return (
     <div className={styles.container}>
