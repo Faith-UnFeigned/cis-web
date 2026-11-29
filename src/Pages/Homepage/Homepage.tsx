@@ -25,12 +25,21 @@ export function Homepage() {
   });
   const { hymnals, findHymnal } = useHymnalsConfig();
   const savedHymnal = findHymnal(preferredHymnal);
+  const [lastOpenedHymn] = useLocalStorage<number>({
+    key: "lastOpenedHymn",
+    defaultValue: 1,
+  });
 
   const theme = useMantineTheme();
   const { colorMode } = useColorMode();
 
   if (savedHymnal) {
-    return <Navigate replace to={`/songs/${savedHymnal.fileName}/1`} />;
+    return (
+      <Navigate
+        replace
+        to={`/songs/${savedHymnal.fileName}/${lastOpenedHymn}`}
+      />
+    );
   }
 
   return (

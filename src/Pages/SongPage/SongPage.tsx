@@ -23,7 +23,18 @@ export default function SongPage() {
     deserialize: (value) => Number(value),
   });
 
+  const [, setLastOpenedHymn] = useLocalStorage<number>({
+    key: "lastOpenedHymn",
+    defaultValue: 1,
+  });
+
   const { number, key } = useParams();
+  useEffect(() => {
+    if (number) {
+      setLastOpenedHymn(Number(number));
+    }
+  }, [number, setLastOpenedHymn]);
+
   const { findHymnal, status: hymnalsStatus, refresh: refreshHymnals } = useHymnalsConfig();
   const hymnalConfig = findHymnal(key);
   const { hymns, error, reload, reset } = useHymnal(hymnalConfig);
