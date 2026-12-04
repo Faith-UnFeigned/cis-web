@@ -13,6 +13,7 @@ import FloatingButtons from "./FloatingButtons/FloatingButtons";
 import { HymnList } from "./HymnList/HymnList";
 import { PresentationMode } from "./PresentationMode/PresentationMode";
 import { SongPageSkeleton } from "./SongPageSkeleton";
+import { MobileAppBanner } from "../../Components/MobileAppBanner/MobileAppBanner";
 
 export default function SongPage() {
   const [drawerOpened, { toggle, close }] = useDisclosure();
@@ -105,6 +106,7 @@ export default function SongPage() {
           />
         </AppShell.Navbar>
         <AppShell.Main>
+          <MobileAppBanner variant="embedded" />
           <HymnPreview selectedItem={selectedHymn} textSize={textSize} />
           <FloatingButtons
             textSize={textSize}
