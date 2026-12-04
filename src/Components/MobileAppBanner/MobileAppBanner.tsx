@@ -89,7 +89,7 @@ export function MobileAppBanner({ variant = "top" }: MobileAppBannerProps) {
 
         <div className={styles.brand}>
           <span className={styles.appIcon} aria-hidden="true">
-            <img src="/favicon.png" alt="" width={26} height={26} />
+            <img src="/icons/app-icon-96.png" alt="" width={36} height={36} />
           </span>
 
           <div className={styles.copy}>
