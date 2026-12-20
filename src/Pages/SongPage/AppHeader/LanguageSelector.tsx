@@ -17,6 +17,15 @@ import { HymnalsStatus } from "../../../Components/HymnalsStatus/HymnalsStatus";
 import { describeHymnal, getSongUrl, PREFERRED_HYMNAL_STORAGE_KEY } from "../../../data/hymnalsConfig";
 import { useHymnalsConfig } from "../../../Context/HymnalsConfig";
 
+// Unlike scrollIntoView, this leaves the modal and its search field in place.
+const scrollListTo = (item: HTMLElement | null) => {
+  const list = item?.closest(".mantine-ScrollArea-viewport");
+  if (!item || !list) return;
+  const itemBox = item.getBoundingClientRect();
+  const listBox = list.getBoundingClientRect();
+  list.scrollTop += itemBox.top - listBox.top - (listBox.height - itemBox.height) / 2;
+};
+
 export function LanguageSelector({
   selectedItem,
 }: {
@@ -46,7 +55,10 @@ export function LanguageSelector({
           aria-label="Change hymnal language"
           size={35}
           variant="default"
-          onClick={open}
+          onClick={() => {
+            setFilterText("");
+            open();
+          }}
         >
           <IconLanguage />
         </ActionIcon>
@@ -78,6 +90,7 @@ export function LanguageSelector({
               .map((value) => (
                 <Link
                   key={value.key}
+                  ref={value.key === selectedHymnalKey ? scrollListTo : undefined}
                   to={getSongUrl(value.key, selectedItem || 1)}
                   onClick={() => {
                     setPreferredHymnal(value.key);
