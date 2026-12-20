@@ -1,4 +1,4 @@
-import { FormEvent } from "react";
+import { FormEvent, useEffect, useRef } from "react";
 import {
   AppShell,
   Burger,
@@ -13,6 +13,9 @@ import classes from "./AppHeader.module.css";
 import { getSongUrl } from "../../../data/hymnalsConfig";
 import { useNavigate, useParams } from "react-router-dom";
 import { LanguageSelector } from "./LanguageSelector";
+
+/** How long to wait for another digit, so typing "244" doesn't open 2 and 24 first. */
+const NUMBER_INPUT_DELAY_MS = 400;
 
 export function AppHeader({
   drawerOpened,
@@ -31,14 +34,26 @@ export function AppHeader({
   const navigate = useNavigate();
   const { key = "" } = useParams();
 
+  const inputTimeoutRef = useRef<number>();
+
+  // Opening a hymn in any other way cancels the number still being typed.
+  useEffect(
+    () => () => window.clearTimeout(inputTimeoutRef.current),
+    [key, selectedItem],
+  );
+
   const navigateToSong = (song: number) =>
     navigate(getSongUrl(key, song));
 
   const onNumberInput = (event: FormEvent<HTMLInputElement>) => {
     const text = (event.target as HTMLInputElement).value;
     const value = Number(text);
+    window.clearTimeout(inputTimeoutRef.current);
     if (!Number.isNaN(value) && text.trim() !== "") {
-      navigateToSong(value);
+      inputTimeoutRef.current = window.setTimeout(
+        () => navigateToSong(value),
+        NUMBER_INPUT_DELAY_MS,
+      );
     }
   };
 

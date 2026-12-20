@@ -28,11 +28,6 @@ function fetchResource<T>(path: string, parse: Parser<T>): Promise<T> {
   return request;
 }
 
-/** Loads a resource ahead of time. Failures are ignored; it's loaded again when needed. */
-export function prefetchResource<T>(path: string, parse: Parser<T>) {
-  if (!cache.has(path)) fetchResource(path, parse).catch(() => undefined);
-}
-
 /**
  * Loads a resource from the Content API and keeps it fresh: it's refetched
  * silently when the tab becomes visible again and periodically while it stays

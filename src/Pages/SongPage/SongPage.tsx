@@ -16,14 +16,12 @@ import { MobileAppBanner } from "../../Components/MobileAppBanner/MobileAppBanne
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
 import { normalizeHymnalKey } from "../../data/hymnalsConfig";
 import NotFound from "../NotFound/NotFound";
-import { prefetchResource, useApiResource } from "../../utils/useApiResource";
+import { useApiResource } from "../../utils/useApiResource";
 import HymnPreview from "./HymnPreview/HymnPreview";
 import FloatingButtons from "./FloatingButtons/FloatingButtons";
 import { HymnList } from "./HymnList/HymnList";
 import { PresentationMode } from "./PresentationMode/PresentationMode";
 import { HymnListSkeleton } from "./SongPageSkeletons";
-
-const PREFETCH_DELAY_MS = 300;
 
 export default function SongPage() {
   const [drawerOpened, { toggle, close }] = useDisclosure();
@@ -78,20 +76,6 @@ export default function SongPage() {
       refreshHymnals();
     }
   }, [hymnal, hymnalsStatus, refreshHymnals]);
-
-  // Load the neighbouring hymns ahead, so stepping through a hymnal is instant.
-  const isHymnLoaded = hymn !== null;
-  useEffect(() => {
-    if (!isHymnLoaded) return;
-    const timeoutId = window.setTimeout(() => {
-      for (const neighbour of [nextNumber, previousNumber]) {
-        if (neighbour !== undefined) {
-          prefetchResource(hymnContentPath(hymnalKey, neighbour), parseHymn);
-        }
-      }
-    }, PREFETCH_DELAY_MS);
-    return () => window.clearTimeout(timeoutId);
-  }, [isHymnLoaded, hymnalKey, nextNumber, previousNumber]);
 
   if ((!hymnal && hymnalsStatus === "ready") || isNotFoundError(index.error)) {
     return <NotFound />;
