@@ -67,7 +67,7 @@ export function LanguageSelector({
           type="search"
           placeholder="Search hymnals"
           onInput={(e) => setFilterText((e.target as HTMLInputElement).value)}
-          autoFocus
+          data-autofocus
         />
         <Space style={{ height: "0.7em" }} />
         <ScrollArea.Autosize mah="calc(100vh - 220px)" offsetScrollbars>
