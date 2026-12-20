@@ -1,21 +1,17 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import {
-  FALLBACK_HYMNALS,
-  fetchUpstreamHymnals,
-  HymnalConfig,
-  isHymnalConfig,
-  normalizeHymnalKey,
-} from "../data/hymnalsConfig";
+import { fetchHymnals } from "../api/contentApi";
+import { isHymnalConfig, normalizeHymnalKey } from "../data/hymnalsConfig";
+import type { HymnalConfig } from "../utils/types";
 
 // Bump the version when the cached shape changes.
-const CACHE_STORAGE_KEY = "hymnalsConfigCache:v1";
+const CACHE_STORAGE_KEY = "hymnalsConfigCache:v2";
 const CACHE_MAX_AGE_MS = 60 * 60 * 1000;
 
 /**
  * - `cached`: showing a recent cached list, no network request made yet
  * - `loading`: fetching the live list
  * - `ready`: showing the live list
- * - `failed`: the live list couldn't be fetched; showing the cached or bundled list
+ * - `failed`: the live list couldn't be fetched; showing the cached list, if any
  */
 type HymnalsStatus = "cached" | "loading" | "ready" | "failed";
 
@@ -59,13 +55,12 @@ function writeCache(hymnals: HymnalConfig[]) {
 const HymnalsConfigContext = createContext<HymnalsConfigContextValue | null>(null);
 
 /**
- * Provides the list of hymnals. Starts with the cached (or bundled) list and
- * fetches the live list from upstream, so hymnals added upstream appear
- * without a new deploy.
+ * Provides the list of hymnals from the Content API. Starts with the list
+ * cached on an earlier visit; on a first visit it's empty until loaded.
  */
 export function HymnalsConfigProvider({ children }: { children: ReactNode }) {
   const [initialCache] = useState(readCache);
-  const [hymnals, setHymnals] = useState<HymnalConfig[]>(initialCache?.hymnals ?? FALLBACK_HYMNALS);
+  const [hymnals, setHymnals] = useState<HymnalConfig[]>(initialCache?.hymnals ?? []);
   const [isCacheFresh] = useState(
     () => initialCache !== null && Date.now() - initialCache.fetchedAt < CACHE_MAX_AGE_MS,
   );
@@ -82,14 +77,14 @@ export function HymnalsConfigProvider({ children }: { children: ReactNode }) {
     setStatus("loading");
 
     try {
-      const upstream = await fetchUpstreamHymnals(controller.signal);
+      const liveHymnals = await fetchHymnals(controller.signal);
       if (controller.signal.aborted) return;
-      setHymnals(upstream);
-      writeCache(upstream);
+      setHymnals(liveHymnals);
+      writeCache(liveHymnals);
       setStatus("ready");
     } catch (error) {
       if (controller.signal.aborted) return;
-      console.error("Could not fetch the hymnal list, using the saved one:", error);
+      console.error("Could not fetch the hymnal list:", error);
       setStatus("failed");
     }
   }, []);

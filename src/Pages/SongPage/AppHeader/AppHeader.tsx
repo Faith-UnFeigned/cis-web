@@ -7,52 +7,38 @@ import {
   ActionIcon,
   NumberInput,
 } from "@mantine/core";
-import { Hymn } from "../../../utils/types";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 
 import classes from "./AppHeader.module.css";
-import { HymnMap } from "../../../utils/useHymnal";
+import { getSongUrl } from "../../../data/hymnalsConfig";
 import { useNavigate, useParams } from "react-router-dom";
 import { LanguageSelector } from "./LanguageSelector";
 
 export function AppHeader({
   drawerOpened,
   toggle,
-  hymns,
   selectedItem,
-  selectedHymn,
-  resetHymnalData,
+  previousNumber,
+  nextNumber,
 }: {
   drawerOpened: boolean;
   toggle: () => void;
-  selectedHymn: Hymn | undefined;
-  hymns: HymnMap;
   selectedItem: number | null;
-  resetHymnalData: () => void;
+  /** The neighbouring hymns, if any. Numbers aren't always contiguous. */
+  previousNumber: number | undefined;
+  nextNumber: number | undefined;
 }) {
   const navigate = useNavigate();
-  const { key, language } = useParams();
+  const { key = "" } = useParams();
 
   const navigateToSong = (song: number) =>
-    navigate(`/songs/${language}/${key}/${song}`);
-
-  const previousHymn = () => {
-    if (selectedItem && hymns[selectedItem - 1]) {
-      navigateToSong(selectedItem - 1);
-    }
-  };
+    navigate(getSongUrl(key, song));
 
   const onNumberInput = (event: FormEvent<HTMLInputElement>) => {
     const text = (event.target as HTMLInputElement).value;
     const value = Number(text);
     if (!Number.isNaN(value) && text.trim() !== "") {
       navigateToSong(value);
-    }
-  };
-
-  const nextHymn = () => {
-    if (selectedItem && hymns[selectedItem + 1]) {
-      navigateToSong(selectedItem + 1);
     }
   };
 
@@ -81,10 +67,9 @@ export function AppHeader({
             <ActionIcon
               size={35}
               variant="default"
-              disabled={
-                !selectedHymn || (!!selectedItem && !hymns[selectedItem - 1])
-              }
-              onClick={previousHymn}
+              aria-label="Previous hymn"
+              disabled={previousNumber === undefined}
+              onClick={() => previousNumber !== undefined && navigateToSong(previousNumber)}
             >
               <IconChevronLeft />
             </ActionIcon>
@@ -100,10 +85,9 @@ export function AppHeader({
             <ActionIcon
               size={35}
               variant="default"
-              disabled={
-                !selectedHymn || (!!selectedItem && !hymns[selectedItem + 1])
-              }
-              onClick={nextHymn}
+              aria-label="Next hymn"
+              disabled={nextNumber === undefined}
+              onClick={() => nextNumber !== undefined && navigateToSong(nextNumber)}
             >
               <IconChevronRight />
             </ActionIcon>
@@ -111,10 +95,7 @@ export function AppHeader({
         </Group>
 
         <Group>
-          <LanguageSelector
-            selectedItem={selectedItem}
-            resetHymnalData={resetHymnalData}
-          />
+          <LanguageSelector selectedItem={selectedItem} />
         </Group>
       </Group>
     </AppShell.Header>
