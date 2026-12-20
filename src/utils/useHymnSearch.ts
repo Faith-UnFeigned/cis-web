@@ -4,20 +4,16 @@ import { searchHymns } from "../api/contentApi";
 import type { HymnSearchResult } from "./types";
 
 type SearchState = {
-  /** The text these results are for. */
   query: string;
   status: "idle" | "loading" | "done" | "failed";
   results: HymnSearchResult[];
-  /** Where the next page starts, or null when there are no more results. */
   nextOffset: number | null;
 };
 
 const IDLE: SearchState = { query: "", status: "idle", results: [], nextOffset: null };
 
-// Numbers are matched against the loaded index, so only words need the API.
 const isSearchable = (query: string) => query.length >= 2 && /\p{L}/u.test(query);
 
-/** Searches the titles and lyrics of a hymnal through the Content API, page by page. */
 export function useHymnSearch(hymnalKey: string, text: string) {
   const trimmedText = text.trim();
   const [query] = useDebouncedValue(trimmedText, 300);
@@ -56,12 +52,11 @@ export function useHymnSearch(hymnalKey: string, text: string) {
     return () => controllerRef.current?.abort();
   }, [query, loadPage]);
 
-  /** Load the next page, or retry the one that failed. */
   const loadMore = useCallback(() => {
     if (state.nextOffset !== null) loadPage(state.nextOffset);
   }, [loadPage, state.nextOffset]);
 
-  // While the user is typing, earlier results don't belong to the text anymore.
+  // Hide results of the previous text while the user is typing.
   const { status, results, nextOffset }: SearchState =
     state.query === trimmedText
       ? state

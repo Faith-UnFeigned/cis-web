@@ -18,9 +18,7 @@ export default function HymnPreview({
   textSize,
 }: {
   hymn: Hymn | null;
-  /** The hymn's title, which may be known before its lyrics are loaded. */
   title: string | undefined;
-  /** Why there is no `hymn`, when there is none. */
   status: "loading" | "missing" | "failed";
   onRetry: () => void;
   textSize: number;

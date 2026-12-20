@@ -42,7 +42,6 @@ export function HymnList({
         }
     }, [selectedItem]);
 
-    // Numbers and titles are matched right here, as the user types.
     const listToDisplay = useMemo(() => {
         const text = filterText.trim().toLowerCase();
         const result = list.filter(
@@ -59,7 +58,6 @@ export function HymnList({
         return result;
     }, [sortOrder, filterText, list]);
 
-    // The index has no lyrics, so those are searched by the API.
     const search = useHymnSearch(hymnalKey, filterText);
     const { status: searchStatus, hasMore, loadMore } = search;
     const lyricsMatches = useMemo(() => {

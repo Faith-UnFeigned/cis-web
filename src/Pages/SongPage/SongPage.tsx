@@ -46,7 +46,6 @@ export default function SongPage() {
 
   const { findHymnal, status: hymnalsStatus, refresh: refreshHymnals } = useHymnalsConfig();
   const hymnal = findHymnal(key);
-  // Hymns can be loaded without waiting for the list of hymnals.
   const hymnalKey = hymnal?.key ?? normalizeHymnalKey(key);
 
   const index = useApiResource(catalogIndexPath(hymnalKey), parseHymnIndex);
@@ -65,6 +64,11 @@ export default function SongPage() {
 
   const previousNumber = hymns?.filter((entry) => entry.number < selectedNumber).pop()?.number;
   const nextNumber = hymns?.find((entry) => entry.number > selectedNumber)?.number;
+
+  const retryHymn = () => {
+    reloadHymn();
+    if (index.error) index.reload();
+  };
 
   useEffect(() => {
     document.body.scrollIntoView({ behavior: "smooth" });
@@ -120,7 +124,7 @@ export default function SongPage() {
             hymn={hymn}
             title={hymn?.title ?? selectedSummary?.title}
             status={isHymnMissing ? "missing" : hymnError ? "failed" : "loading"}
-            onRetry={reloadHymn}
+            onRetry={retryHymn}
             textSize={textSize}
           />
           <FloatingButtons

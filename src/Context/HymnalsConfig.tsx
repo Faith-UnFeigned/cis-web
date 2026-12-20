@@ -19,7 +19,6 @@ type HymnalsConfigContextValue = {
   hymnals: HymnalConfig[];
   status: HymnalsStatus;
   findHymnal: (key: string | undefined) => HymnalConfig | undefined;
-  /** Fetch the live list now, ignoring the cache. */
   refresh: () => void;
 };
 
@@ -54,10 +53,6 @@ function writeCache(hymnals: HymnalConfig[]) {
 
 const HymnalsConfigContext = createContext<HymnalsConfigContextValue | null>(null);
 
-/**
- * Provides the list of hymnals from the Content API. Starts with the list
- * cached on an earlier visit; on a first visit it's empty until loaded.
- */
 export function HymnalsConfigProvider({ children }: { children: ReactNode }) {
   const [initialCache] = useState(readCache);
   const [hymnals, setHymnals] = useState<HymnalConfig[]>(initialCache?.hymnals ?? []);
@@ -66,7 +61,6 @@ export function HymnalsConfigProvider({ children }: { children: ReactNode }) {
   );
   const [status, setStatus] = useState<HymnalsStatus>(isCacheFresh ? "cached" : "loading");
   const controllerRef = useRef<AbortController | null>(null);
-  // When the live list was last fetched (or attempted), to refresh it in long-open tabs.
   const lastFetchRef = useRef(initialCache?.fetchedAt ?? 0);
 
   const load = useCallback(async () => {
@@ -85,6 +79,7 @@ export function HymnalsConfigProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       if (controller.signal.aborted) return;
       console.error("Could not fetch the hymnal list:", error);
+      lastFetchRef.current = 0;
       setStatus("failed");
     }
   }, []);

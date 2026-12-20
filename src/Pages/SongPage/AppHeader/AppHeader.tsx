@@ -14,7 +14,7 @@ import { getSongUrl } from "../../../data/hymnalsConfig";
 import { useNavigate, useParams } from "react-router-dom";
 import { LanguageSelector } from "./LanguageSelector";
 
-/** How long to wait for another digit, so typing "244" doesn't open 2 and 24 first. */
+// Lets the user type "244" without opening 2 and 24 first.
 const NUMBER_INPUT_DELAY_MS = 400;
 
 export function AppHeader({
@@ -27,7 +27,6 @@ export function AppHeader({
   drawerOpened: boolean;
   toggle: () => void;
   selectedItem: number | null;
-  /** The neighbouring hymns, if any. Numbers aren't always contiguous. */
   previousNumber: number | undefined;
   nextNumber: number | undefined;
 }) {
@@ -36,7 +35,6 @@ export function AppHeader({
 
   const inputTimeoutRef = useRef<number>();
 
-  // Opening a hymn in any other way cancels the number still being typed.
   useEffect(
     () => () => window.clearTimeout(inputTimeoutRef.current),
     [key, selectedItem],

@@ -2,7 +2,6 @@ import { Center, Loader } from "@mantine/core";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
 import { LoadError } from "../LoadError/LoadError";
 
-/** Stands in for the list of hymnals while there is nothing to list. */
 export function HymnalsStatus() {
   const { hymnals, status, refresh } = useHymnalsConfig();
 

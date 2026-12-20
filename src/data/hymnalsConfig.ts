@@ -2,7 +2,6 @@ import type { HymnalConfig } from "../utils/types";
 
 export const PREFERRED_HYMNAL_STORAGE_KEY = "preferredHymnal";
 
-/** Used for hymnals that don't provide their own refrain label. */
 export const DEFAULT_REFRAIN_LABEL = "CHORUS";
 
 /** Keys that were renamed, so saved preferences and old links keep working. */
@@ -29,5 +28,4 @@ export const isHymnalConfig = (value: unknown): value is HymnalConfig => {
 
 export const describeHymnal = (hymnal: HymnalConfig) => `${hymnal.language} · ${hymnal.count} hymns`;
 
-/** The app's URL for a hymn. */
 export const getSongUrl = (hymnalKey: string, number: number | string) => `/songs/${hymnalKey}/${number}`;

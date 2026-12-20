@@ -10,7 +10,6 @@ export function HymnListItem({
   selectedItem,
   handleItemClick,
 }: {
-  /** A hymn from the index, or a search result with the line that matched. */
   item: HymnSearchResult;
   selectedItem: number | null;
   handleItemClick: (hymnNumber: number) => void;

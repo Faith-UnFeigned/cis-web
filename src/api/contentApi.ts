@@ -7,15 +7,12 @@ import type {
   HymnSummary,
 } from "../utils/types";
 
-/**
- * Client for the Christ In Song Content API.
- * Documentation: https://faith-unfeigned.github.io/cis-content-api/
- */
+// https://faith-unfeigned.github.io/cis-content-api/
 export const CONTENT_API_BASE_URL = "https://api.christinsong.app";
 
 const REQUEST_TIMEOUT_MS = 30 * 1000;
+const MAX_SEARCH_WORDS = 20;
 
-/** The API answered with an error status. */
 export class ContentApiError extends Error {
   constructor(
     path: string,
@@ -71,17 +68,16 @@ const isApiCatalog = (value: unknown): value is ApiCatalog => {
   );
 };
 
-/** Fetches the available hymnals. */
 export async function fetchHymnals(signal?: AbortSignal): Promise<HymnalConfig[]> {
   const json = await getJson("/index.json", signal);
   const catalogs = Array.isArray(json) ? json.filter(isApiCatalog) : [];
   if (catalogs.length === 0) throw new Error("The catalog list is empty or malformed");
 
-  return catalogs.map(({ refrain_label, ...catalog }) => ({
-    key: catalog.key,
-    title: catalog.title,
-    language: catalog.language,
-    count: catalog.count,
+  return catalogs.map(({ key, title, language, count, refrain_label }) => ({
+    key,
+    title,
+    language,
+    count,
     ...(refrain_label ? { refrainLabel: refrain_label } : {}),
   }));
 }
@@ -91,7 +87,6 @@ const isHymnSummary = (value: unknown): value is HymnSummary => {
   return Number.isInteger(entry?.number) && typeof entry?.title === "string";
 };
 
-/** Parses a catalog index into its hymns, ordered by number. */
 export function parseHymnIndex(json: unknown): HymnSummary[] {
   if (!Array.isArray(json)) throw new Error("The hymn index is malformed");
   return json.filter(isHymnSummary).sort((a, b) => a.number - b.number);
@@ -108,14 +103,23 @@ export function parseHymn(json: unknown): Hymn {
   return { ...hymn, lyrics: hymn.lyrics.filter(isLyricBlock) };
 }
 
-/** Searches titles and lyrics of one hymnal. The API matches whole words only. */
+/** The API rejects searches with too many distinct words, e.g. a pasted verse. */
+function limitSearchWords(query: string) {
+  const words = new Set(query.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu));
+  return words.size > MAX_SEARCH_WORDS ? [...words].slice(0, MAX_SEARCH_WORDS).join(" ") : query;
+}
+
 export async function searchHymns(
   catalogKey: string,
   query: string,
   offset: number,
   signal?: AbortSignal,
 ): Promise<HymnSearchPage> {
-  const params = new URLSearchParams({ q: query, catalog: catalogKey, offset: String(offset) });
+  const params = new URLSearchParams({
+    q: limitSearchWords(query),
+    catalog: catalogKey,
+    offset: String(offset),
+  });
   const json = (await getJson(`/search?${params}`, signal)) as Partial<HymnSearchPage> | null;
   if (!Array.isArray(json?.hymns) || typeof json.count !== "number") {
     throw new Error("The search response is malformed");
