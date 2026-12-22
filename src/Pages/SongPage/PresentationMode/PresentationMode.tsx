@@ -10,6 +10,7 @@ import classes from "./PresentationMode.module.scss";
 import { Hymn } from "../../../utils/types";
 import { getVersesList, PresentationSlide } from "./getVersesList";
 import { useHymnalsConfig } from "../../../Context/HymnalsConfig";
+import { DEFAULT_REFRAIN_LABEL } from "../../../data/hymnalsConfig";
 
 export function PresentationMode({
     presenting,
@@ -25,7 +26,7 @@ export function PresentationMode({
     const [slides, setSlides] = useState<PresentationSlide[]>([]);
 
     const language = useHymnalsConfig().findHymnal(key);
-    const refrainLabel = language?.refrainLabel || "CHORUS";
+    const refrainLabel = language?.refrainLabel ?? DEFAULT_REFRAIN_LABEL;
 
     useEffect(() => {
         // When the user exits fullscreen by pressing "Esc" on desktop or the

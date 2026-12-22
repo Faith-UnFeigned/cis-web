@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useHymnalsConfig } from "../../../Context/HymnalsConfig";
+import { DEFAULT_REFRAIN_LABEL } from "../../../data/hymnalsConfig";
 import type { Hymn, HymnLyricBlock } from "../../../utils/types";
 import { formatHymnTitle } from "../../../utils/formatHymnTitle";
 
@@ -23,8 +24,8 @@ export function HymnContent({ hymn }: { hymn: Hymn }) {
           {`${hymn.number}. ${formatHymnTitle(hymn.title)}`}
         </h1>
       </div>
-      {hymn.lyrics.map((block) => (
-        <LyricBlock key={block.index} block={block} />
+      {hymn.lyrics.map((block, position) => (
+        <LyricBlock key={position} block={block} />
       ))}
     </div>
   );
@@ -34,7 +35,7 @@ function LyricBlock({ block }: { block: HymnLyricBlock }) {
   const { key } = useParams();
   const language = useHymnalsConfig().findHymnal(key);
   const isRefrain = block.type === "refrain";
-  const refrainLabel = language?.refrainLabel || "CHORUS";
+  const refrainLabel = language?.refrainLabel ?? DEFAULT_REFRAIN_LABEL;
   const labelText = isRefrain
     ? refrainLabel
     : block.index

@@ -9,10 +9,11 @@ import {
 } from "@tabler/icons-react";
 
 import styles from "./Homepage.module.scss";
-import { PREFERRED_HYMNAL_STORAGE_KEY } from "../../data/hymnalsConfig";
+import { describeHymnal, getSongUrl, PREFERRED_HYMNAL_STORAGE_KEY } from "../../data/hymnalsConfig";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
 import { useColorMode } from "../../Context/ColorMode";
 import { Feature } from "./Feature/Feature";
+import { HymnalsStatus } from "../../Components/HymnalsStatus/HymnalsStatus";
 import { Footer } from "../../Components/Footer/Footer";
 import { FLoatingColorModeButton } from "../../Components/FLoatingColorModeButton/FLoatingColorModeButton";
 
@@ -37,7 +38,7 @@ export function Homepage() {
     return (
       <Navigate
         replace
-        to={`/songs/${savedHymnal.fileName}/${lastOpenedHymn}`}
+        to={getSongUrl(savedHymnal.key, lastOpenedHymn)}
       />
     );
   }
@@ -72,16 +73,17 @@ export function Homepage() {
                 colorMode === "dark" ? "hsl(0, 0%, 16%)" : "hsl(0, 0%, 99%)",
             }}
           >
+            <HymnalsStatus />
             {[...hymnals]
               .sort((a, b) => (a.title < b.title ? -1 : 1))
               .map((value) => (
                 <Link
                   key={value.key}
                   className={styles.link}
-                  to={`/songs/${value.fileName}/1`}
+                  to={getSongUrl(value.key, 1)}
                   onClick={() => setPreferredHymnal(value.key)}
                 >
-                  <NavLink label={value.title} description={value.language} />
+                  <NavLink label={value.title} description={describeHymnal(value)} />
                 </Link>
               ))}
           </div>

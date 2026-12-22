@@ -1,7 +1,8 @@
 import { List, Text, useMantineTheme } from "@mantine/core";
 import { Link, useParams } from "react-router-dom";
 import { useColorMode } from "../../../Context/ColorMode";
-import type { Hymn } from "../../../utils/types";
+import type { HymnSearchResult } from "../../../utils/types";
+import { getSongUrl } from "../../../data/hymnalsConfig";
 import { formatHymnTitle } from "../../../utils/formatHymnTitle";
 
 export function HymnListItem({
@@ -9,17 +10,17 @@ export function HymnListItem({
   selectedItem,
   handleItemClick,
 }: {
-  item: Hymn;
+  item: HymnSearchResult;
   selectedItem: number | null;
   handleItemClick: (hymnNumber: number) => void;
 }) {
   const theme = useMantineTheme();
   const { colorMode } = useColorMode();
-  const { language, key } = useParams();
+  const { key = "" } = useParams();
 
   return (
     <Link
-      to={`/songs/${language}/${key}/${item.number}`}
+      to={getSongUrl(key, item.number)}
       onClick={() => handleItemClick(item.number)}
       aria-current={selectedItem === item.number ? "page" : undefined}
     >
@@ -53,6 +54,11 @@ export function HymnListItem({
         >
           {`${item.number}. ${formatHymnTitle(item.title)}`}
         </Text>
+        {item.excerpt && (
+          <Text size="sm" c="dimmed">
+            {item.excerpt}
+          </Text>
+        )}
       </List.Item>
     </Link>
   );
