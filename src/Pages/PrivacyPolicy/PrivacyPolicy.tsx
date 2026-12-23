@@ -160,8 +160,8 @@ export default function PrivacyPolicy() {
                 <p>
                     If you have questions or requests about this policy, email
                     us at{" "}
-                    <Anchor href="mailto:tmzon08@gmail.com">
-                        tmzon08@gmail.com
+                    <Anchor href="mailto:mobile@faithunfeigned.com">
+                        mobile@faithunfeigned.com
                     </Anchor>
                     .
                 </p>
