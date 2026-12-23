@@ -13,6 +13,7 @@ import SupportPage from "./Pages/Support/Support";
 import InfoPage from "./Pages/Info/Info";
 import NotFound from "./Pages/NotFound/NotFound";
 import PrivacyPolicy from "./Pages/PrivacyPolicy/PrivacyPolicy";
+import Terms from "./Pages/Terms/Terms";
 
 function AppWithColorModeProvider() {
   return (
@@ -47,6 +48,7 @@ function App() {
         <Route path="/support" element={<SupportPage />} />
         <Route path="/info" element={<InfoPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<Terms />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </MantineProvider>
