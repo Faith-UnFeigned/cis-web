@@ -15,7 +15,7 @@ export function Footer() {
                         <Link to="/info">Info</Link> <span>·</span>{" "}
                         <Link to="/privacy-policy">Privacy Policy</Link>{" "}
                         <span>·</span>{" "}
-                        <Link to="/terms">Terms &amp; Conditions</Link>
+                        <Link to="/terms">Terms</Link>
                     </div>
                 </div>
                 <div className={styles.icons}>
