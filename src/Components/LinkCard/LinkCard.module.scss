@@ -1,0 +1,36 @@
+.card {
+  margin: 0;
+  padding: 8px;
+  border-radius: var(--cis-radius-card);
+  background: var(--cis-card);
+  list-style: none;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 12px 18px;
+    border-radius: 20px;
+    color: var(--cis-text);
+    font-size: var(--cis-text-body);
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--cis-raised);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cis-text);
+      outline-offset: -2px;
+    }
+  }
+
+  svg {
+    flex: none;
+    color: var(--cis-text-secondary);
+  }
+}

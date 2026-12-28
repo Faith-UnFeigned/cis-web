@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { IconDeviceMobile, IconDeviceDesktop } from "@tabler/icons-react";
 import { useDocumentTitle, useLocalStorage } from "@mantine/hooks";
 import { Navigate, useLocation } from "react-router-dom";
@@ -30,7 +30,7 @@ const SECTION_HASHES = ["#hymnals", "#apps"];
 export function Homepage() {
   useDocumentTitle("Christ in Song on the Web");
 
-  const { hash, key: locationKey } = useLocation();
+  const { hash } = useLocation();
   const [preferredHymnal, setPreferredHymnal] = useLocalStorage<string>({
     key: PREFERRED_HYMNAL_STORAGE_KEY,
     defaultValue: "",
@@ -41,12 +41,6 @@ export function Homepage() {
   });
   const { hymnals, findHymnal } = useHymnalsConfig();
   const [showAll, setShowAll] = useState(false);
-
-  useEffect(() => {
-    if (SECTION_HASHES.includes(hash)) {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
-    }
-  }, [hash, locationKey]);
 
   const savedHymnal = findHymnal(preferredHymnal);
   if (savedHymnal && !SECTION_HASHES.includes(hash)) {
