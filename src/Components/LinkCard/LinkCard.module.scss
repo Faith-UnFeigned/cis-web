@@ -8,7 +8,6 @@
   a {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 16px;
     min-height: 56px;
     padding: 12px 18px;
@@ -17,7 +16,6 @@
     font-size: var(--cis-text-body);
     font-weight: 600;
     line-height: 1.35;
-    text-decoration: none;
 
     &:hover {
       background: var(--cis-raised);
@@ -27,6 +25,10 @@
       outline: 2px solid var(--cis-text);
       outline-offset: -2px;
     }
+  }
+
+  span {
+    flex: 1;
   }
 
   svg {

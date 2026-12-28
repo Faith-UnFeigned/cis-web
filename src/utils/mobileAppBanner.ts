@@ -1,3 +1,5 @@
+import { ANDROID_PLAY_STORE_URL, IOS_APP_STORE_URL } from "../data/links";
+
 export type MobileAppPlatform = "android" | "ios";
 
 export interface MobileAppStoreConfig {
@@ -15,12 +17,6 @@ export interface PlatformDetectionInput {
   userAgentDataPlatform?: string;
   standalone?: boolean;
 }
-
-export const IOS_APP_STORE_ID = "1067718185";
-export const IOS_APP_STORE_URL =
-  "https://apps.apple.com/us/app/christ-in-song-multi-language/id1067718185";
-export const ANDROID_PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.tinashe.christInSong";
 
 export const BANNER_DISMISS_STORAGE_KEY = "mobileAppBannerDismissedUntil:v1";
 export const BANNER_DISMISS_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 days

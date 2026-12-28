@@ -2,13 +2,14 @@ import { IconBrandInstagram, IconBrandThreads, IconBrandX, IconHeart } from "@ta
 import { Link } from "react-router-dom";
 
 import styles from "./SiteFooter.module.scss";
+import { SOCIAL_URLS } from "../../data/links";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
 
 const SOCIAL_LINKS = [
-  { label: "X", href: "https://x.com/christinsongapp", Icon: IconBrandX },
-  { label: "Threads", href: "https://www.threads.com/@christinsong.app", Icon: IconBrandThreads },
-  { label: "Instagram", href: "https://www.instagram.com/christinsong.app", Icon: IconBrandInstagram },
+  { label: "X", href: SOCIAL_URLS.x, Icon: IconBrandX },
+  { label: "Threads", href: SOCIAL_URLS.threads, Icon: IconBrandThreads },
+  { label: "Instagram", href: SOCIAL_URLS.instagram, Icon: IconBrandInstagram },
 ];
 
 /** `simple` leaves only the copyright and the Support button. */
@@ -29,7 +30,6 @@ export function SiteFooter({ simple = false }: { simple?: boolean }) {
                   </IconButton>
                 ))}
               </div>
-              <Link to="/info">Info</Link>
               <Link to="/privacy-policy">Privacy Policy</Link>
               <Link to="/terms">Terms of Use</Link>
             </>

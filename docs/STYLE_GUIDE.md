@@ -20,6 +20,7 @@ token and shared component, in light and dark. It isn't in the production build.
 | The Pine, Slate and Black backgrounds | `src/styles/stageThemes.ts` |
 | The typefaces offered for lyrics | `src/styles/typefaces.ts` and the font link in `index.html` |
 | The color of a hymnal's cover | `src/styles/hymnalCovers.ts` |
+| Social, app store, contact, GitHub and PayPal addresses | `src/data/links.ts` |
 | The header or footer links | `src/Components/SiteHeader`, `src/Components/SiteFooter` |
 | How a button looks, everywhere | `src/Components/Button/Button.module.scss` |
 | The dot drawings | `public/images/dots/*.svg` |
@@ -245,6 +246,15 @@ The text is in `src/Pages/PrivacyPolicy` and `src/Pages/Terms`. When it changes,
 update `effectiveDate` and the same date inside the text. Keep each section's `id`,
 since people may have linked to it.
 
+## Changing how people give
+
+Amounts and the payment address are in `src/Pages/Support/SupportCard/giving.ts`.
+Payments go through PayPal for now. When Stripe replaces it, change `getPaymentUrl`,
+the note in `SupportCard.tsx`, and the safety answer in `Support.tsx`.
+
+The page says "support" or "contribution", never "donation", since Faith Unfeigned
+isn't a charity.
+
 ## Behavior to keep
 
 These are easy to break when restyling a screen.
@@ -257,6 +267,7 @@ These are easy to break when restyling a screen.
 | "Open hymnal" goes to the last hymnal opened, even after "Home". On a first visit it goes to Christ In Song in English | `src/utils/useContinueReadingUrl.ts` |
 | "Home" on the hymn page forgets the picked hymnal, so `/` shows the home page again | `src/Pages/SongPage` |
 | `textSize` is saved as 1.2 for 100%, as it was before the redesign | `src/utils/useReadingSettings.ts` |
+| `/info`, a page the redesign removed, goes to `/` | `src/App.tsx` |
 | Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
-| Page addresses: `/songs/:key/:number`, `/support`, `/info`, `/privacy-policy`, `/terms` | `src/App.tsx` |
+| Page addresses: `/songs/:key/:number`, `/support`, `/privacy-policy`, `/terms` | `src/App.tsx` |
 | Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme`, `stageTypeface`, `stageTextSize` | Keep the names, or people lose their settings |

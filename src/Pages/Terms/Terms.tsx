@@ -1,5 +1,6 @@
 import { LegalPage, type LegalSection } from "../../Components/LegalPage/LegalPage";
 import { LinkCard } from "../../Components/LinkCard/LinkCard";
+import { CONTACT_EMAIL } from "../../data/links";
 
 const INTRODUCTION = (
   <>
@@ -108,7 +109,7 @@ const SECTIONS: LegalSection[] = [
       <p>
         If you have any questions or suggestions about our Terms and Conditions, do not hesitate to
         contact us at{" "}
-        <a href="mailto:mobile@faithunfeigned.com">mobile@faithunfeigned.com</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     ),
   },
