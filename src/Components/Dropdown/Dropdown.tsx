@@ -1,10 +1,10 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { IconCheck, IconChevronDown } from "@tabler/icons-react";
 
 import styles from "./Dropdown.module.scss";
 import { useDismiss } from "../../utils/useDismiss";
 
-export type DropdownOption = { value: string; label: string; fontFamily?: string };
+export type DropdownOption = { value: string; label: string; font?: CSSProperties };
 
 /** Picks one option from a menu, e.g. a typeface shown in itself. */
 export function Dropdown({
@@ -43,7 +43,7 @@ export function Dropdown({
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        <span style={{ fontFamily: selected.fontFamily }}>{selected.label}</span>
+        <span style={selected.font}>{selected.label}</span>
         <IconChevronDown size={20} stroke={1.8} aria-hidden="true" />
       </button>
       {open && (
@@ -59,7 +59,7 @@ export function Dropdown({
                 buttonRef.current?.focus();
               }}
             >
-              <span style={{ fontFamily: option.fontFamily }}>{option.label}</span>
+              <span style={option.font}>{option.label}</span>
               {option.value === selected.value && <IconCheck size={20} stroke={1.8} aria-hidden="true" />}
             </button>
           ))}

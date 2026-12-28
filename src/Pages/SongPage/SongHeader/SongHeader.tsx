@@ -7,12 +7,15 @@ import { ColorModeButton } from "../../../Components/ColorModeButton/ColorModeBu
 import { IconButton } from "../../../Components/IconButton/IconButton";
 import { Wordmark } from "../../../Components/Wordmark/Wordmark";
 import { PREFERRED_HYMNAL_STORAGE_KEY } from "../../../data/hymnalsConfig";
+import type { ReadingSettings } from "../../../utils/useReadingSettings";
+import { HymnMenu } from "../HymnMenu/HymnMenu";
 
 export function SongHeader({
   sidebarOpen,
   onToggleSidebar,
   listOpen,
   onOpenList,
+  settings,
   onPresent,
 }: {
   sidebarOpen: boolean;
@@ -20,6 +23,8 @@ export function SongHeader({
   /** On phones, the list takes the place of the hymn. */
   listOpen: boolean;
   onOpenList: () => void;
+  /** Undefined when there is no hymn to read. */
+  settings: ReadingSettings | undefined;
   /** Undefined while there is nothing to present. */
   onPresent: (() => void) | undefined;
 }) {
@@ -54,7 +59,9 @@ export function SongHeader({
           </Button>
         </div>
         <div className={styles.end}>
-          <ColorModeButton />
+          <div className={styles.colorMode} data-in-menu={settings !== undefined}>
+            <ColorModeButton />
+          </div>
           {onPresent && (
             <Button
               className={styles.present}
@@ -65,6 +72,7 @@ export function SongHeader({
               Present
             </Button>
           )}
+          {settings && <HymnMenu className={styles.menu} settings={settings} />}
         </div>
       </div>
     </header>

@@ -32,3 +32,21 @@
     }
   }
 }
+
+/* Small phones: first a smaller name, then only the icon. */
+@media (max-width: 374px) {
+  .wordmark {
+    gap: 7px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 359px) {
+  .wordmark span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

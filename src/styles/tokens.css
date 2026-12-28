@@ -55,6 +55,12 @@
   }
 }
 
+@media (max-width: 340px) {
+  :root {
+    --cis-gutter: 12px;
+  }
+}
+
 /*
  * Mantine puts data-mantine-color-scheme on <html>, driven by Context/ColorMode.
  * data-theme="dark" keeps one element dark in both modes, e.g. the stage.

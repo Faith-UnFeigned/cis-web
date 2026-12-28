@@ -28,6 +28,10 @@
   gap: 10px;
 }
 
+.contents .menu {
+  display: none;
+}
+
 .contents .open-list {
   display: none;
   padding-left: 14px;
@@ -48,7 +52,30 @@
     }
   }
 
+  /* The menu has the light and dark toggle, as there is no room for both. */
+  .contents[data-list-open="false"] {
+    .menu {
+      display: block;
+    }
+
+    .color-mode[data-in-menu="true"] {
+      display: none;
+    }
+  }
+
   .contents[data-list-open="true"] .present {
     display: none;
+  }
+}
+
+/* Keeps the buttons off the edge of the smallest phones. */
+@media (max-width: 359px) {
+  .contents {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .end {
+    gap: 6px;
   }
 }

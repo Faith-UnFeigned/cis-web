@@ -1,0 +1,74 @@
+.menu {
+  position: relative;
+}
+
+.menu .panel {
+  top: calc(100% + 10px);
+  right: 0;
+  transform-origin: 100% 0;
+
+  > button {
+    display: flex;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--cis-text);
+    font-size: 17px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--cis-text);
+      outline-offset: -2px;
+    }
+  }
+}
+
+.menu .actions {
+  width: 250px;
+  padding: 8px;
+
+  > button {
+    width: 100%;
+    gap: 14px;
+    min-height: 52px;
+    padding: 0 14px;
+    border-radius: var(--cis-radius-row);
+
+    &:hover {
+      background: var(--cis-card);
+    }
+
+    /* Icons differ in width; labels line up. */
+    > :first-child {
+      flex: none;
+      width: 24px;
+    }
+
+    > span:not(:first-child) {
+      flex: 1;
+    }
+
+    > :last-child:not(span) {
+      color: var(--cis-text-secondary);
+    }
+  }
+}
+
+.menu .panel > .back {
+  gap: 6px;
+  min-height: 44px;
+  margin: -8px 0 10px -8px;
+  padding: 0 14px 0 6px;
+  border-radius: var(--cis-radius-pill);
+}
+
+/* Phones held sideways */
+@media (max-height: 600px) {
+  .menu .panel {
+    max-height: calc(100dvh - var(--cis-header-height) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

@@ -72,7 +72,7 @@ On the stage, which is dark in both modes: `--cis-stage-text`,
 | Black | `#000000` | `#FFFFFF` | Pure Black |
 
 Each theme also has drifting color orbs and a scrim that keeps lyrics readable.
-`StageBackdrop` draws both. In the Present view only choruses use the accent.
+`StageBackdrop` draws both. For lyrics, only choruses use the accent.
 
 ## Type
 
@@ -100,14 +100,32 @@ Pair sizes with `--cis-tracking-display`, `--cis-tracking-heading` or
 
 ### Lyric typefaces
 
-- **Hymn page:** Instrument Sans (default), Gentium, Noto Serif, Andika.
-- **Present view:** EB Garamond (default), Instrument Sans, Gentium, Noto Serif,
-  Andika.
+The hymn page and the Present view offer the same list, in the order of the
+mobile app: SN Pro, Rubik, Lato, Google Sans, **EB Garamond** (default),
+Cormorant Garamond and Baskerville. All are free to use on the web. SN Pro and
+Rubik stand in for the app's SF Rounded and Proxima Nova Soft, which aren't.
+"Baskerville" is Libre Baskerville.
+
+Each entry in `typefaces.ts` has a `reading` style for the hymn page and a `stage`
+style for the Present view. A saved typeface that is no longer offered becomes the
+default.
+
+Some typefaces lack letters for a hymnal. `findTypeface` then uses the entry's
+`substitute` for all of that hymnal's lyrics:
+
+| Typeface | Hymnals | Uses instead |
+| --- | --- | --- |
+| SN Pro, Rubik | Twi | Google Sans |
+| Lato | Russian, Gikuyu, Twi | Carlito, which is drawn from Lato |
+| Cormorant Garamond | Twi | EB Garamond |
+| Baskerville | Russian, Twi | Noto Serif |
+
+Before offering a new typeface, check that Google Fonts serves it with ɔ ɛ ε ḓ ḽ ṋ ṱ
+ĩ ũ and Cyrillic, and in italics for choruses. Then add it to `typefaces.ts`, and
+its weights to the font link in `index.html`.
 
 Instrument Sans has no letters for Russian, Twi, Tshivenda or Gikuyu, so
-`findTypeface` swaps in Inter for those hymnals. Before offering a new typeface,
-check that it has ɔ ɛ ḓ ḽ ṋ ṱ ĩ ũ and Cyrillic, then add it to `typefaces.ts` and to
-the font link in `index.html`.
+`getInterfaceFont` gives Inter for titles in those hymnals.
 
 ## Shape, space and motion
 
@@ -137,7 +155,7 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | Component | What it is |
 | --- | --- |
 | `PageLayout`, `Container` | Page frame with header and footer, and the centered column |
-| `SiteHeader`, `SiteFooter`, `Wordmark` | Site navigation |
+| `SiteHeader`, `SiteFooter`, `Wordmark` | Site navigation. The hymn page uses `<SiteFooter simple />`, with only the copyright and Support |
 | `ColorModeButton` | Light and dark toggle |
 | `Button` | Pill button. `primary`, `soft`, or `glass` on the stage. Give it `to` for a route, `href` for a link |
 | `IconButton` | Round button with one icon and a required `label` |
@@ -151,6 +169,10 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | `HymnalTile` | Card that opens a hymnal |
 | `HymnalsStatus`, `LoadError`, `Skeleton` | Loading and failure states |
 | `MobileAppBanner` | App install banner. Its looks can change, its logic shouldn't |
+| `PresentView` | A hymn full screen, one verse at a time. Mount it to start, unmount it to stop |
+| `TextFormatIcon` | "Aa", for buttons that open text options |
+| `StageLyrics` | One verse or chorus on the stage, for the Present view and the hymn of the day |
+| `VerseDots` | A dot for each verse, between previous and next. Used in the same two places |
 | `StageBackdrop` | Moving background for a stage theme |
 | `DotArt` | Dot mesh: `stars`, `frame`, `staff` or `waves` |
 
@@ -162,8 +184,11 @@ Shared logic in `src/utils`:
 | `useHymnMatches` | Finds hymns by number, title or lyrics, in one hymnal or in `ALL_HYMNALS` |
 | `useAllHymns` | Numbers and titles of every hymnal, for the search on the home page |
 | `getHymnParts`, `getTextFit` | Verses and choruses in singing order, and how big they can be |
+| `useCopyLink` | Copies the address of the page, with a label that says how it went |
 | `useReadingSettings` | Typeface, size and alignment of lyrics on the hymn page |
 | `sortHymnals`, `filterHymnals` | Order of the hymnals, and finding one by title or language |
+| `useStageText` | Typeface and size in the Present view |
+| `useBrowserFullscreen`, `useCoverPage` | For a view that covers the whole page |
 | `useStageTheme` | The stage background the visitor picked |
 
 Icons come from `@tabler/icons-react`, at 18 to 22px with `stroke={1.8}`.
@@ -178,12 +203,33 @@ In `src/Pages/SongPage`. `SongPage.tsx` loads the data and passes it down.
 | `HymnSidebar` | Hymnal picker, search, sort and the hymn list. Up to 900px it is a view of its own |
 | `HymnalPicker` | Panel that switches hymnal and keeps the hymn number |
 | `HymnBanner` | Number, title and hymnal |
-| `HymnTools` | **Text format** and **Copy link**. Up to 900px it floats at the bottom |
+| `HymnTools` | **Text format** and **Copy link**, above the lyrics on wide screens |
+| `HymnMenu` | The "more" button in the top bar up to 900px: text format, copy link, light and dark |
+| `TextFormatOptions` | Typeface, size and alignment. Used by the two above |
 | `HymnLyrics` | Verses and chorus cards |
 | `HymnNeighbors` | Previous and next hymn |
 
 The chorus card is only as wide as its lyrics. Its label sits above it, and the
 slim gray bar sits inside it.
+
+### Present view
+
+In `src/Components/PresentView`, used by the hymn page and the hymn of the day.
+
+- Lyrics come from `StageLyrics`, which the hymn of the day card uses too: white
+  verses, and choruses in italics and the theme's accent. Change it there and both follow.
+- The typeface picked here also applies to the card. The text size doesn't.
+- The last hymn stays up until the next one has loaded.
+- Browsers without full screen, such as Safari on iPhone, still get the view over
+  the whole page.
+
+| Key | What it does |
+| --- | --- |
+| Right, Page Down, space | Next verse. Swipe left on a touch screen |
+| Left, Page Up | Previous verse. Swipe right on a touch screen |
+| Digits, then Enter | Go to another hymn in the hymnal |
+| H | Hide or show the controls. The lyrics and their label, such as "Verse 1", stay. A tap shows the controls again |
+| Escape | Close the open panel, show the controls, or close the view |
 
 ### Adding a component
 
@@ -205,4 +251,4 @@ These are easy to break when restyling a screen.
 | `textSize` is saved as 1.2 for 100%, as it was before the redesign | `src/utils/useReadingSettings.ts` |
 | Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
 | Page addresses: `/songs/:key/:number`, `/support`, `/info`, `/privacy-policy`, `/terms` | `src/App.tsx` |
-| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme` | Keep the names, or people lose their settings |
+| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme`, `stageTypeface`, `stageTextSize` | Keep the names, or people lose their settings |
