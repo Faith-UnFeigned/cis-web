@@ -96,6 +96,28 @@ const SECTIONS: LegalSection[] = [
     ),
   },
   {
+    id: "support-payments",
+    title: "Support payments",
+    content: (
+      <>
+        <p>
+          If you choose to support Christ In Song, your payment is processed by Stripe on a page that
+          Stripe hosts. Stripe collects the details needed to complete it, such as your name, email
+          address and payment information. We do not receive or store your full card number. We can see
+          your name, email address and contribution history in our Stripe account, and we use them only
+          to manage your support, send receipts and keep our financial records.
+        </p>
+        <p>
+          Stripe handles information under its own{" "}
+          <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">
+            Privacy Policy
+          </a>
+          . To update or cancel monthly support, use “Manage my support” on the Support page.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "service-providers-and-external-links",
     title: "Service providers and external links",
     content: (
@@ -140,7 +162,7 @@ const SECTIONS: LegalSection[] = [
           policy on this page and revise the effective date.
         </p>
         <p>
-          This policy is effective as of November 19, 2026.
+          This policy is effective as of December 28, 2026.
         </p>
       </>
     ),
@@ -161,7 +183,7 @@ export default function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      effectiveDate="November 19, 2026"
+      effectiveDate="December 28, 2026"
       introduction={INTRODUCTION}
       sections={SECTIONS}
       showContents
