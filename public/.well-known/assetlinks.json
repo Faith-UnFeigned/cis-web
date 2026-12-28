@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tinashe.christInSong",
+      "sha256_cert_fingerprints": [
+        "67:F7:68:36:48:52:AA:E4:C6:C9:EC:8C:9D:9E:35:80:49:74:D7:56:A3:BD:05:BD:30:35:37:9F:90:4B:A1:5F"
+      ]
+    }
+  }
+]
