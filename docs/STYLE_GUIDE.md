@@ -155,7 +155,7 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | Component | What it is |
 | --- | --- |
 | `PageLayout`, `Container` | Page frame with header and footer, and the centered column |
-| `SiteHeader`, `SiteFooter`, `Wordmark` | Site navigation |
+| `SiteHeader`, `SiteFooter`, `Wordmark` | Site navigation. The hymn page uses `<SiteFooter simple />`, with only the copyright and Support |
 | `ColorModeButton` | Light and dark toggle |
 | `Button` | Pill button. `primary`, `soft`, or `glass` on the stage. Give it `to` for a route, `href` for a link |
 | `IconButton` | Round button with one icon and a required `label` |

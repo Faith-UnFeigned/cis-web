@@ -1,11 +1,19 @@
 .page {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--cis-page);
   color: var(--cis-text);
   font-family: var(--cis-font);
   font-size: var(--cis-text-body);
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+}
+
+/* At the bottom of the screen on a short page. */
+.footer {
+  margin-top: auto;
 }
 
 .container {

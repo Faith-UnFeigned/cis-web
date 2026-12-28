@@ -6,7 +6,7 @@ $slide: 0.42s var(--cis-ease);
   grid-template-columns: $sidebar-width minmax(0, 1fr);
   align-items: start;
   column-gap: 24px;
-  padding: 8px 0 64px;
+  padding: 8px 0 96px;
   transition: grid-template-columns $slide, column-gap $slide;
 
   /* Slides away to the left, like a sidebar on the Mac. */

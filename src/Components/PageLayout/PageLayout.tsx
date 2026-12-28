@@ -34,7 +34,7 @@ export function PageLayout({
     <div className={styles.page}>
       {header}
       {children}
-      {footer}
+      <div className={styles.footer}>{footer}</div>
     </div>
   );
 }

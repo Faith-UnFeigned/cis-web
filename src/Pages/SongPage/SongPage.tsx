@@ -13,6 +13,7 @@ import {
 import { LoadError } from "../../Components/LoadError/LoadError";
 import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
 import { PresentView } from "../../Components/PresentView/PresentView";
+import { SiteFooter } from "../../Components/SiteFooter/SiteFooter";
 import { Skeleton } from "../../Components/Skeleton/Skeleton";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
 import { getSongUrl, LAST_OPENED_HYMNAL_STORAGE_KEY, normalizeHymnalKey } from "../../data/hymnalsConfig";
@@ -108,7 +109,7 @@ export default function SongPage() {
           onPresent={hymn || presenting ? () => setPresenting(true) : undefined}
         />
       }
-      footer={null}
+      footer={<SiteFooter simple />}
     >
       <Container as="main">
         <div

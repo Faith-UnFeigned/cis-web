@@ -11,7 +11,8 @@ const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/christinsong.app", Icon: IconBrandInstagram },
 ];
 
-export function SiteFooter() {
+/** `simple` leaves only the copyright and the Support button. */
+export function SiteFooter({ simple = false }: { simple?: boolean }) {
   return (
     <footer className={styles.footer}>
       <div className={styles.contents}>
@@ -19,16 +20,20 @@ export function SiteFooter() {
           <strong>Christ in Song</strong> · © {new Date().getFullYear()} Faith Unfeigned
         </p>
         <div className={styles.links}>
-          <div className={styles.social}>
-            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-              <IconButton key={label} label={label} href={href} variant="plain" target="_blank" rel="noopener noreferrer">
-                <Icon size={19} stroke={1.8} />
-              </IconButton>
-            ))}
-          </div>
-          <Link to="/info">Info</Link>
-          <Link to="/privacy-policy">Privacy Policy</Link>
-          <Link to="/terms">Terms of Use</Link>
+          {!simple && (
+            <>
+              <div className={styles.social}>
+                {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                  <IconButton key={label} label={label} href={href} variant="plain" target="_blank" rel="noopener noreferrer">
+                    <Icon size={19} stroke={1.8} />
+                  </IconButton>
+                ))}
+              </div>
+              <Link to="/info">Info</Link>
+              <Link to="/privacy-policy">Privacy Policy</Link>
+              <Link to="/terms">Terms of Use</Link>
+            </>
+          )}
           <Button to="/support" icon={<IconHeart size={18} stroke={1.8} />}>
             Support
           </Button>
