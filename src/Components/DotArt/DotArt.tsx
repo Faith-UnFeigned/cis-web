@@ -11,7 +11,7 @@ const DRAWINGS = {
   /** A flowing staff with notes, kept to the right of a title. */
   staff: { viewBox: "0 0 960 300", fit: "xMaxYMid slice", words: 0 },
   /** Waves with words from the hymnals, one word at a time. */
-  waves: { viewBox: "0 0 1440 325", fit: "xMidYMid slice", words: 11 },
+  waves: { viewBox: "0 0 1440 325", fit: "xMidYMid slice", words: 13 },
 } as const;
 
 const SECONDS_PER_WORD = 5;
