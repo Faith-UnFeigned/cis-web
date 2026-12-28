@@ -6,9 +6,9 @@ import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
 
 const SOCIAL_LINKS = [
-  { label: "X", href: "https://x.com/christinsong", Icon: IconBrandX },
-  { label: "Threads", href: "https://www.threads.net/@christinsong", Icon: IconBrandThreads },
-  { label: "Instagram", href: "https://www.instagram.com/christinsong", Icon: IconBrandInstagram },
+  { label: "X", href: "https://x.com/christinsongapp", Icon: IconBrandX },
+  { label: "Threads", href: "https://www.threads.com/@christinsong.app", Icon: IconBrandThreads },
+  { label: "Instagram", href: "https://www.instagram.com/christinsong.app", Icon: IconBrandInstagram },
 ];
 
 export function SiteFooter() {
