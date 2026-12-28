@@ -11,4 +11,8 @@ module.exports = {
   rules: {
     'react-refresh/only-export-components': 'warn',
   },
+  overrides: [
+    // Runs during the build, not in the browser.
+    { files: ['prerender/**'], env: { browser: false, node: true }, rules: { 'react-refresh/only-export-components': 'off' } },
+  ],
 }

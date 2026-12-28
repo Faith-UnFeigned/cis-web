@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useDocumentTitle, useLocalStorage } from "@mantine/hooks";
+import { useLocalStorage } from "@mantine/hooks";
 import { useNavigate, useParams } from "react-router-dom";
 
 import styles from "./SongPage.module.scss";
@@ -17,9 +17,11 @@ import { SiteFooter } from "../../Components/SiteFooter/SiteFooter";
 import { Skeleton } from "../../Components/Skeleton/Skeleton";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
 import { getSongUrl, LAST_OPENED_HYMNAL_STORAGE_KEY, normalizeHymnalKey } from "../../data/hymnalsConfig";
+import { getHymnMeta } from "../../data/pageMeta";
 import { getInterfaceFont } from "../../styles/typefaces";
 import { getHymnParts } from "../../utils/hymnParts";
 import { useApiResource } from "../../utils/useApiResource";
+import { useMissingPageMeta, usePageMeta } from "../../utils/usePageMeta";
 import { useReadingSettings } from "../../utils/useReadingSettings";
 import NotFound from "../NotFound/NotFound";
 import { HymnBanner } from "./HymnBanner/HymnBanner";
@@ -79,7 +81,8 @@ export default function SongPage() {
   const isHymnMissing = !hymnExists || isNotFoundError(hymnError);
 
   const title = hymn?.title ?? selectedSummary?.title;
-  useDocumentTitle([title, hymnal?.title || "Christ in Song"].filter(Boolean).join(" | "));
+  usePageMeta(hymnal && title ? getHymnMeta(hymnal, selectedNumber, title) : undefined);
+  useMissingPageMeta(hymnal && isHymnMissing ? `No hymn ${number} | ${hymnal.title}` : undefined);
 
   const retryHymn = () => {
     reloadHymn();

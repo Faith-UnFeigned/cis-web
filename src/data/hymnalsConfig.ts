@@ -17,7 +17,7 @@ export const FEATURED_HYMNAL_KEYS = ["sdah", "english", "shona", "ndebele", "swa
 export const DEFAULT_REFRAIN_LABEL = "CHORUS";
 
 /** Keys that were renamed, so saved preferences and old links keep working. */
-const HYMNAL_KEY_ALIASES: Record<string, string> = {
+export const HYMNAL_KEY_ALIASES: Record<string, string> = {
   kikuyu: "gikuyu",
 };
 

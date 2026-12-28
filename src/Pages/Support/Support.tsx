@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { IconChevronDown, IconCloud, IconCode, IconDeviceMobile } from "@tabler/icons-react";
-import { useDocumentTitle } from "@mantine/hooks";
 import { useSearchParams } from "react-router-dom";
 
 import styles from "./Support.module.scss";
@@ -9,6 +8,8 @@ import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
 import { Quiet } from "../../Components/Quiet/Quiet";
 import { SiteHeader } from "../../Components/SiteHeader/SiteHeader";
 import { CONTACT_EMAIL, MANAGE_SUPPORT_URL } from "../../data/links";
+import { PAGES } from "../../data/pageMeta";
+import { usePageMeta } from "../../utils/usePageMeta";
 import { SupportCard } from "./SupportCard/SupportCard";
 import { ThankYou } from "./ThankYou/ThankYou";
 
@@ -73,7 +74,7 @@ const QUESTIONS: { question: string; answer: ReactNode; startsOpen?: boolean }[]
 ];
 
 export default function SupportPage() {
-  useDocumentTitle("Support | Christ in Song on the Web");
+  usePageMeta(PAGES.support);
 
   const [searchParams] = useSearchParams();
   const thanks = searchParams.get("thanks");

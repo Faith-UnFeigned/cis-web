@@ -112,6 +112,8 @@ export const TYPEFACE_OPTIONS = TYPEFACES.map(({ id, name, family, reading }) =>
 /** Hymnals with letters that Instrument Sans, the interface typeface, doesn't have. */
 const HYMNALS_NEEDING_INTER = new Set(["venda", "gikuyu", "ru", "twi"]);
 
+export const needsInter = (hymnalKey: string) => HYMNALS_NEEDING_INTER.has(hymnalKey);
+
 /** The interface typeface for text in this hymnal's language, such as titles. */
 export const getInterfaceFont = (hymnalKey: string) =>
-  HYMNALS_NEEDING_INTER.has(hymnalKey) ? "Inter, sans-serif" : "var(--cis-font)";
+  needsInter(hymnalKey) ? "Inter, sans-serif" : "var(--cis-font)";

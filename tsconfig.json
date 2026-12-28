@@ -12,6 +12,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
+    "types": [],
 
     /* Linting */
     "strict": true,
@@ -19,6 +20,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src",  "styles.d.ts"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "include": ["src", "styles.d.ts"]
 }

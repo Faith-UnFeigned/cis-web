@@ -31,14 +31,14 @@ export async function getJson(path: string, signal?: AbortSignal): Promise<unkno
   const abort = () => controller.abort();
   if (signal?.aborted) abort();
   signal?.addEventListener("abort", abort);
-  const timeoutId = window.setTimeout(abort, REQUEST_TIMEOUT_MS);
+  const timeoutId = setTimeout(abort, REQUEST_TIMEOUT_MS);
 
   try {
     const response = await fetch(`${CONTENT_API_BASE_URL}${path}`, { signal: controller.signal });
     if (!response.ok) throw new ContentApiError(path, response.status);
     return await response.json();
   } finally {
-    window.clearTimeout(timeoutId);
+    clearTimeout(timeoutId);
     signal?.removeEventListener("abort", abort);
   }
 }
