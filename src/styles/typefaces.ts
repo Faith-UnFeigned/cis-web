@@ -37,9 +37,13 @@ export const STAGE_TYPEFACES: Typeface[] = [
  */
 const HYMNALS_NEEDING_INTER = new Set(["venda", "gikuyu", "ru", "twi"]);
 
+/** The interface typeface for text in this hymnal's language, such as titles. */
+export const getInterfaceFont = (hymnalKey: string) =>
+  HYMNALS_NEEDING_INTER.has(hymnalKey) ? "Inter, sans-serif" : "var(--cis-font)";
+
 export function findTypeface(typefaces: Typeface[], id: string, hymnalKey: string): Typeface {
   const typeface = typefaces.find((entry) => entry.id === id) ?? typefaces[0];
   return typeface.id === "instrument-sans" && HYMNALS_NEEDING_INTER.has(hymnalKey)
-    ? { ...typeface, family: "Inter, sans-serif" }
+    ? { ...typeface, family: getInterfaceFont(hymnalKey) }
     : typeface;
 }

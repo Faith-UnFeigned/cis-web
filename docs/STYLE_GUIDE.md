@@ -149,7 +149,7 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | `TextSizeStepper` | Smaller and larger text |
 | `HymnalCover` | Small book in the hymnal's color |
 | `HymnalTile` | Card that opens a hymnal |
-| `HymnalsStatus`, `LoadError` | Loading and failure states |
+| `HymnalsStatus`, `LoadError`, `Skeleton` | Loading and failure states |
 | `MobileAppBanner` | App install banner. Its looks can change, its logic shouldn't |
 | `StageBackdrop` | Moving background for a stage theme |
 | `DotArt` | Dot mesh: `stars`, `frame`, `staff` or `waves` |
@@ -159,11 +159,31 @@ Shared logic in `src/utils`:
 | Helper | What it does |
 | --- | --- |
 | `useDismiss` | Closes a menu on Escape or a press outside it |
-| `useHymnMatches` | Finds hymns by number, title or lyrics |
+| `useHymnMatches` | Finds hymns by number, title or lyrics, in one hymnal or in `ALL_HYMNALS` |
+| `useAllHymns` | Numbers and titles of every hymnal, for the search on the home page |
 | `getHymnParts`, `getTextFit` | Verses and choruses in singing order, and how big they can be |
+| `useReadingSettings` | Typeface, size and alignment of lyrics on the hymn page |
+| `sortHymnals`, `filterHymnals` | Order of the hymnals, and finding one by title or language |
 | `useStageTheme` | The stage background the visitor picked |
 
 Icons come from `@tabler/icons-react`, at 18 to 22px with `stroke={1.8}`.
+
+### Parts of the hymn page
+
+In `src/Pages/SongPage`. `SongPage.tsx` loads the data and passes it down.
+
+| Part | What it is |
+| --- | --- |
+| `SongHeader` | Top bar: list toggle, light and dark, **Present** |
+| `HymnSidebar` | Hymnal picker, search, sort and the hymn list. Up to 900px it is a view of its own |
+| `HymnalPicker` | Panel that switches hymnal and keeps the hymn number |
+| `HymnBanner` | Number, title and hymnal |
+| `HymnTools` | **Text format** and **Copy link**. Up to 900px it floats at the bottom |
+| `HymnLyrics` | Verses and chorus cards |
+| `HymnNeighbors` | Previous and next hymn |
+
+The chorus card is only as wide as its lyrics. Its label sits above it, and the
+slim gray bar sits inside it.
 
 ### Adding a component
 
@@ -180,7 +200,9 @@ These are easy to break when restyling a screen.
 | Safari's own "open in app" banner on iPhone and iPad | `apple-itunes-app` tag in `index.html` |
 | App banner on Android, and in other browsers on iPhone and iPad. Closing it hides it for 30 days | `src/Components/MobileAppBanner`, `src/utils/mobileAppBanner.ts` |
 | `/` opens the last hymn for someone who has picked a hymnal. `/#hymnals` and `/#apps` always show the home page | `src/Pages/Homepage` |
+| "Open hymnal" goes to the last hymnal opened, even after "Home". On a first visit it goes to Christ In Song in English | `src/utils/useContinueReadingUrl.ts` |
 | "Home" on the hymn page forgets the picked hymnal, so `/` shows the home page again | `src/Pages/SongPage` |
+| `textSize` is saved as 1.2 for 100%, as it was before the redesign | `src/utils/useReadingSettings.ts` |
 | Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
 | Page addresses: `/songs/:key/:number`, `/support`, `/info`, `/privacy-policy`, `/terms` | `src/App.tsx` |
-| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `colorMode`, `textSize`, `hymnListSortOrder`, `stageTheme` | Keep the names, or people lose their settings |
+| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme` | Keep the names, or people lose their settings |

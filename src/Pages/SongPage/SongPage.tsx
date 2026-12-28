@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { AppShell } from "@mantine/core";
-import { useDisclosure, useLocalStorage } from "@mantine/hooks";
+import { useDocumentTitle, useLocalStorage } from "@mantine/hooks";
 import { useParams } from "react-router-dom";
 
-import { AppHeader } from "./AppHeader/AppHeader";
+import styles from "./SongPage.module.scss";
 import {
   catalogIndexPath,
   hymnContentPath,
@@ -12,29 +11,39 @@ import {
   parseHymnIndex,
 } from "../../api/contentApi";
 import { LoadError } from "../../Components/LoadError/LoadError";
-import { MobileAppBanner } from "../../Components/MobileAppBanner/MobileAppBanner";
+import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
+import { Skeleton } from "../../Components/Skeleton/Skeleton";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
-import { normalizeHymnalKey } from "../../data/hymnalsConfig";
-import NotFound from "../NotFound/NotFound";
+import { LAST_OPENED_HYMNAL_STORAGE_KEY, normalizeHymnalKey } from "../../data/hymnalsConfig";
+import { getInterfaceFont } from "../../styles/typefaces";
+import { getHymnParts } from "../../utils/hymnParts";
+import { isFullscreenSupported } from "../../utils/isFullscreenSupported";
 import { useApiResource } from "../../utils/useApiResource";
-import HymnPreview from "./HymnPreview/HymnPreview";
-import FloatingButtons from "./FloatingButtons/FloatingButtons";
-import { HymnList } from "./HymnList/HymnList";
+import { useReadingSettings } from "../../utils/useReadingSettings";
+import NotFound from "../NotFound/NotFound";
+import { HymnBanner } from "./HymnBanner/HymnBanner";
+import { HymnLyrics } from "./HymnLyrics/HymnLyrics";
+import { HymnNeighbors } from "./HymnNeighbors/HymnNeighbors";
+import { HymnSidebar } from "./HymnSidebar/HymnSidebar";
+import { HymnTools } from "./HymnTools/HymnTools";
 import { PresentationMode } from "./PresentationMode/PresentationMode";
-import { HymnListSkeleton } from "./SongPageSkeletons";
+import { SongHeader } from "./SongHeader/SongHeader";
+
+const SKELETON_LINES = ["62%", "55%", "60%", "50%", "58%", "64%", "52%", "60%"];
 
 export default function SongPage() {
-  const [drawerOpened, { toggle, close }] = useDisclosure();
+  const [listOpen, setListOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useLocalStorage({ key: "hymnListOpen", defaultValue: true });
   const [presenting, setPresenting] = useState(false);
-  const [textSize, setTextSize] = useLocalStorage({
-    key: "textSize",
-    defaultValue: 1.2,
-    deserialize: (value) => Number(value),
-  });
+  const settings = useReadingSettings();
 
   const [, setLastOpenedHymn] = useLocalStorage<number>({
     key: "lastOpenedHymn",
     defaultValue: 1,
+  });
+  const [, setLastOpenedHymnal] = useLocalStorage<string>({
+    key: LAST_OPENED_HYMNAL_STORAGE_KEY,
+    defaultValue: "",
   });
 
   const { number, key = "" } = useParams();
@@ -47,6 +56,12 @@ export default function SongPage() {
   const { findHymnal, status: hymnalsStatus, refresh: refreshHymnals } = useHymnalsConfig();
   const hymnal = findHymnal(key);
   const hymnalKey = hymnal?.key ?? normalizeHymnalKey(key);
+  const knownHymnalKey = hymnal?.key;
+  useEffect(() => {
+    if (knownHymnalKey) {
+      setLastOpenedHymnal(knownHymnalKey);
+    }
+  }, [knownHymnalKey, setLastOpenedHymnal]);
 
   const index = useApiResource(catalogIndexPath(hymnalKey), parseHymnIndex);
   const hymns = index.data;
@@ -62,17 +77,13 @@ export default function SongPage() {
   } = useApiResource(hymnExists ? hymnContentPath(hymnalKey, selectedNumber) : null, parseHymn);
   const isHymnMissing = !hymnExists || isNotFoundError(hymnError);
 
-  const previousNumber = hymns?.filter((entry) => entry.number < selectedNumber).pop()?.number;
-  const nextNumber = hymns?.find((entry) => entry.number > selectedNumber)?.number;
+  const title = hymn?.title ?? selectedSummary?.title;
+  useDocumentTitle([title, hymnal?.title || "Christ in Song"].filter(Boolean).join(" | "));
 
   const retryHymn = () => {
     reloadHymn();
     if (index.error) index.reload();
   };
-
-  useEffect(() => {
-    document.body.scrollIntoView({ behavior: "smooth" });
-  }, [number]);
 
   // An unknown key may be a hymnal added since the list was cached.
   useEffect(() => {
@@ -86,61 +97,74 @@ export default function SongPage() {
   }
 
   return (
-    <>
-      <AppShell
-        header={{ height: 60 }}
-        navbar={{
-          width: 300,
-          breakpoint: "sm",
-          collapsed: { mobile: !drawerOpened },
-        }}
-        padding="md"
-      >
-        <AppHeader
-          drawerOpened={drawerOpened}
-          toggle={toggle}
-          selectedItem={selectedNumber}
-          previousNumber={previousNumber}
-          nextNumber={nextNumber}
+    <PageLayout
+      header={
+        <SongHeader
+          sidebarOpen={sidebarOpen}
+          onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+          listOpen={listOpen}
+          onOpenList={() => setListOpen(true)}
+          onPresent={hymn && isFullscreenSupported() ? () => setPresenting(true) : undefined}
         />
-        <AppShell.Navbar p="md" style={{ overflow: "scroll" }}>
-          {hymns ? (
-            <HymnList
+      }
+      footer={null}
+    >
+      <Container as="main">
+        <div
+          className={styles.columns}
+          data-sidebar-open={sidebarOpen}
+          data-list-open={listOpen}
+          style={{ fontFamily: getInterfaceFont(hymnalKey) }}
+        >
+          <div className={styles.sidebar}>
+            <HymnSidebar
               key={hymnalKey}
               hymnalKey={hymnalKey}
-              list={hymns}
-              selectedItem={selectedNumber}
-              handleItemClick={() => close()}
+              hymns={hymns}
+              failed={Boolean(index.error)}
+              onRetry={index.reload}
+              selectedNumber={selectedNumber}
+              listOpen={listOpen}
+              onOpenHymn={() => {
+                setListOpen(false);
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }}
             />
-          ) : index.error ? (
-            <LoadError message="The list of hymns couldn’t be loaded." onRetry={index.reload} />
-          ) : (
-            <HymnListSkeleton />
-          )}
-        </AppShell.Navbar>
-        <AppShell.Main>
-          <MobileAppBanner variant="embedded" />
-          <HymnPreview
-            hymn={hymn}
-            title={hymn?.title ?? selectedSummary?.title}
-            status={isHymnMissing ? "missing" : hymnError ? "failed" : "loading"}
-            onRetry={retryHymn}
-            textSize={textSize}
-          />
-          <FloatingButtons
-            textSize={textSize}
-            setTextSize={setTextSize}
-            togglePresentationMode={() => setPresenting((value) => hymn !== null && !value)}
-          />
-        </AppShell.Main>
-      </AppShell>
-      {hymn && (
-        <PresentationMode
-          selectedHymn={hymn}
-          presenting={presenting}
-          setPresenting={setPresenting}
-        />
-      )}
-    </>
+          </div>
+
+          <article className={styles.hymn}>
+            {isHymnMissing ? (
+              <div className={styles.missing}>
+                <h1>No hymn {number} here</h1>
+                <p>
+                  {hymnal?.title ?? "This hymnal"} has no hymn with this number. Pick another one from the list.
+                </p>
+              </div>
+            ) : (
+              <>
+                <HymnBanner number={selectedNumber} title={title} hymnalTitle={hymnal?.title} />
+                <HymnTools settings={settings} />
+                {hymn ? (
+                  <HymnLyrics parts={getHymnParts(hymn, hymnal)} hymnalKey={hymnalKey} settings={settings} />
+                ) : hymnError ? (
+                  <LoadError message="This hymn couldn’t be loaded." onRetry={retryHymn} />
+                ) : (
+                  <div className={styles.loading}>
+                    <Skeleton label="Loading hymn" lines={SKELETON_LINES} height={24} />
+                  </div>
+                )}
+                <HymnTools settings={settings} floating />
+              </>
+            )}
+            <HymnNeighbors
+              hymnalKey={hymnalKey}
+              previous={hymns?.filter((entry) => entry.number < selectedNumber).pop()}
+              next={hymns?.find((entry) => entry.number > selectedNumber)}
+            />
+          </article>
+        </div>
+      </Container>
+      {hymn && <PresentationMode selectedHymn={hymn} presenting={presenting} setPresenting={setPresenting} />}
+    </PageLayout>
   );
 }

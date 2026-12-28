@@ -1,0 +1,98 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--cis-header-height) - 32px);
+  border-radius: var(--cis-radius-card);
+  background: var(--cis-card);
+}
+
+.controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 12px;
+}
+
+.list {
+  padding: 0 10px 14px;
+  overflow-y: auto;
+  border-radius: 0 0 var(--cis-radius-card) var(--cis-radius-card);
+  scrollbar-width: thin;
+  scrollbar-color: var(--cis-text-muted) transparent;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 50px;
+  padding: 13px 14px;
+  border-radius: var(--cis-radius-row);
+  font-size: var(--cis-text-label);
+  font-weight: 600;
+  line-height: 1.35;
+
+  &:hover {
+    background: var(--cis-raised);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cis-text);
+    outline-offset: -2px;
+  }
+
+  small {
+    display: block;
+    color: var(--cis-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &[aria-current="page"] {
+    background: var(--cis-primary);
+    color: var(--cis-on-primary);
+
+    .number,
+    small {
+      color: inherit;
+    }
+  }
+}
+
+.number {
+  flex: none;
+  width: 32px;
+  color: var(--cis-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 0;
+  padding: 14px;
+  color: var(--cis-text-secondary);
+  font-size: var(--cis-text-small);
+  font-weight: 600;
+}
+
+.loading {
+  padding: 14px;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    max-height: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .controls {
+    padding-inline: 0;
+  }
+
+  .list {
+    padding-inline: 0;
+    overflow: visible;
+  }
+}

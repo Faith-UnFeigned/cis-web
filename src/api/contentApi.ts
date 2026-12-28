@@ -109,16 +109,17 @@ function limitSearchWords(query: string) {
   return words.size > MAX_SEARCH_WORDS ? [...words].slice(0, MAX_SEARCH_WORDS).join(" ") : query;
 }
 
+/** Searches one hymnal or, without a key, all of them. */
 export async function searchHymns(
-  catalogKey: string,
+  catalogKey: string | null,
   query: string,
   offset: number,
   signal?: AbortSignal,
 ): Promise<HymnSearchPage> {
   const params = new URLSearchParams({
     q: limitSearchWords(query),
-    catalog: catalogKey,
     offset: String(offset),
+    ...(catalogKey ? { catalog: catalogKey } : {}),
   });
   const json = (await getJson(`/search?${params}`, signal)) as Partial<HymnSearchPage> | null;
   if (!Array.isArray(json?.hymns) || typeof json.count !== "number") {

@@ -1,0 +1,185 @@
+.lyrics {
+  padding-top: 6px;
+  font-size: var(--size);
+  line-height: var(--leading);
+}
+
+.line {
+  margin: 0;
+  /* A line that wraps continues with an indent, as in a printed hymnal. */
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+.verse {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  padding-bottom: 1.35em;
+}
+
+/* Centers the number on the first line of the verse. */
+.verse-number {
+  display: flex;
+  align-items: center;
+  height: calc(var(--size) * var(--leading));
+}
+
+.disc {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--cis-raised);
+  color: var(--cis-text-secondary);
+  font-family: var(--cis-font);
+  font-size: var(--cis-text-small);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.chorus {
+  margin: 0 0 1.75em 60px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: var(--cis-font);
+  font-size: var(--cis-text-card-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--cis-tracking-card-title);
+
+  .disc {
+    color: var(--cis-text);
+  }
+}
+
+/* Only as wide as the lyrics, with a slim bar inside its left edge. */
+.card {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: 28px 34px 28px 50px;
+  border-radius: 30px;
+  background: var(--cis-card);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 36px;
+    bottom: 36px;
+    left: 18px;
+    width: 3px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--cis-text) 34%, var(--cis-card));
+  }
+}
+
+.left {
+  text-align: left;
+}
+
+.center,
+.right {
+  .line {
+    padding-left: 0;
+    text-indent: 0;
+    text-wrap: balance;
+  }
+}
+
+.center {
+  text-align: center;
+
+  .verse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .verse-number,
+  .label {
+    justify-content: center;
+  }
+
+  .chorus {
+    margin-left: 0;
+  }
+
+  .card {
+    margin: 0 auto;
+  }
+}
+
+.right {
+  text-align: right;
+
+  .verse {
+    grid-template-columns: minmax(0, 1fr) 60px;
+  }
+
+  .verse-number {
+    order: 2;
+    justify-content: flex-end;
+  }
+
+  .chorus {
+    margin-right: 60px;
+    margin-left: 0;
+  }
+
+  .label {
+    flex-direction: row-reverse;
+  }
+
+  .card {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .lyrics {
+    padding-top: 36px;
+  }
+
+  .verse,
+  .right .verse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .verse-number {
+    height: auto;
+  }
+
+  .verse-number:empty {
+    display: none;
+  }
+
+  .right .verse-number {
+    order: 0;
+  }
+
+  .chorus,
+  .right .chorus {
+    margin-inline: 0;
+  }
+
+  .card {
+    padding: 20px 14px 20px 32px;
+    border-radius: 26px;
+    font-size: 0.9em;
+
+    &::before {
+      top: 26px;
+      bottom: 26px;
+      left: 11px;
+    }
+  }
+}

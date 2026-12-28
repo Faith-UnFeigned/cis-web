@@ -1,0 +1,23 @@
+.skeleton {
+  display: grid;
+  gap: calc(var(--line-height) * 0.9);
+
+  span {
+    height: var(--line-height);
+    border-radius: 8px;
+    background: var(--cis-raised);
+    animation: pulse 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton span {
+    animation: none;
+  }
+}

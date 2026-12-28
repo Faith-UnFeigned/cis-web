@@ -5,6 +5,7 @@ export interface HymnPart {
   /** "Verse 2", or the hymnal's own word for chorus. Null if a verse has no number. */
   label: string | null;
   isRefrain: boolean;
+  verseNumber?: number;
   lines: string[];
 }
 
@@ -13,7 +14,10 @@ export function getHymnParts(hymn: Hymn, hymnal: HymnalConfig | undefined): Hymn
   const refrainLabel = getRefrainLabel(hymnal);
   return hymn.lyrics.map(({ type, index, lines }) => {
     const isRefrain = type === "refrain";
-    return { isRefrain, lines, label: isRefrain ? refrainLabel : index ? `Verse ${index}` : null };
+    if (isRefrain) return { isRefrain, lines, label: refrainLabel };
+    return index
+      ? { isRefrain, lines, label: `Verse ${index}`, verseNumber: index }
+      : { isRefrain, lines, label: null };
   });
 }
 

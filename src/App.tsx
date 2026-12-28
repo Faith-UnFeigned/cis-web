@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { MantineProvider } from "@mantine/core";
 import "@mantine/core/styles.css";
-import { Navigate, Route, Routes, useMatch, useParams } from "react-router-dom";
+import { Navigate, Route, Routes, useParams } from "react-router-dom";
 
 import "./styles/tokens.css";
 import "./App.css";
@@ -38,14 +38,13 @@ function LegacySongRedirect() {
 
 function App() {
   const { colorMode } = useColorMode();
-  const isSongPage = Boolean(useMatch("/songs/:key/:number"));
 
   return (
     <MantineProvider
       forceColorScheme={colorMode}
       theme={{ primaryColor: "green" }}
     >
-      {!isSongPage && <MobileAppBanner />}
+      <MobileAppBanner />
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/songs/:key/:number" element={<SongPage />} />

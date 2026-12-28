@@ -13,10 +13,12 @@ import { PanelSection, PopoverPanel } from "../../Components/PopoverPanel/Popove
 import { Quiet } from "../../Components/Quiet/Quiet";
 import { SearchField } from "../../Components/SearchField/SearchField";
 import { SegmentedControl } from "../../Components/SegmentedControl/SegmentedControl";
+import { Skeleton } from "../../Components/Skeleton/Skeleton";
 import { StageBackdrop } from "../../Components/StageBackdrop/StageBackdrop";
 import { TextSizeStepper } from "../../Components/TextSizeStepper/TextSizeStepper";
 import { STAGE_THEMES } from "../../styles/stageThemes";
 import { READING_TYPEFACES, STAGE_TYPEFACES } from "../../styles/typefaces";
+import { READING_SIZES } from "../../utils/useReadingSettings";
 
 const COLORS = [
   "page",
@@ -144,7 +146,7 @@ export default function StyleGuide() {
               />
             </PanelSection>
             <PanelSection title="Text size">
-              <TextSizeStepper steps={[0.84, 1, 1.18, 1.4]} value={size} onChange={setSize} />
+              <TextSizeStepper steps={READING_SIZES} value={size} onChange={setSize} />
             </PanelSection>
             <PanelSection title="Alignment">
               <SegmentedControl
@@ -167,6 +169,10 @@ export default function StyleGuide() {
             <HymnalCover hymnalKey="shona" />
             <HymnalCover hymnalKey="ndebele" size="large" />
           </div>
+        </Section>
+
+        <Section title="Skeleton">
+          <Skeleton label="Loading example" lines={["60%", "45%", "52%"]} />
         </Section>
 
         <Section title="Stage themes">
