@@ -15,20 +15,18 @@ export function StageLyrics({
   hymnalKey,
   fit,
   scale = 1,
-  labelClassName,
 }: {
   part: HymnPart;
   hymnalKey: string;
   /** What the text has to fit: the hymn of the day `card`, or the whole `screen`. */
   fit: "card" | "screen";
   scale?: number;
-  labelClassName?: string;
 }) {
   const typeface = findTypeface(useStageText().typefaceId, hymnalKey, "stage");
 
   return (
     <div className={`${styles.lyrics} ${styles[fit]}`} data-refrain={part.isRefrain}>
-      <p className={[styles.label, labelClassName].filter(Boolean).join(" ")}>{part.label ?? "\u00a0"}</p>
+      <p className={styles.label}>{part.label ?? "\u00a0"}</p>
       <div
         className={`${styles.lines} ${styles[getTextFit(part.lines)]}`}
         style={

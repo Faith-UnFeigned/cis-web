@@ -308,7 +308,6 @@ export function PresentView({
             hymnalKey={hymnalKey}
             fit="screen"
             scale={text.size * (panel === "theme" ? THEME_PICKER_TEXT_SCALE : 1)}
-            labelClassName={styles.controls}
           />
         )}
         {error !== null && (

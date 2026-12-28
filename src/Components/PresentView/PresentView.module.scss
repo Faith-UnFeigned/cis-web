@@ -12,7 +12,7 @@
   color: var(--cis-stage-text);
   font-family: var(--cis-font);
 
-  /* Only the lyrics stay, for a clean projector screen. */
+  /* Only the lyrics and their label stay, for a clean projector screen. */
   &[data-controls-hidden="true"] {
     cursor: none;
 

@@ -228,7 +228,7 @@ In `src/Components/PresentView`, used by the hymn page and the hymn of the day.
 | Right, Page Down, space | Next verse. Swipe left on a touch screen |
 | Left, Page Up | Previous verse. Swipe right on a touch screen |
 | Digits, then Enter | Go to another hymn in the hymnal |
-| H | Hide or show the controls. A tap shows them too |
+| H | Hide or show the controls. The lyrics and their label, such as "Verse 1", stay. A tap shows the controls again |
 | Escape | Close the open panel, show the controls, or close the view |
 
 ### Adding a component
