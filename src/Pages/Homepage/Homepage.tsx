@@ -12,8 +12,8 @@ import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
 import { Quiet } from "../../Components/Quiet/Quiet";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
 import { FEATURED_HYMNAL_KEYS, getSongUrl, PREFERRED_HYMNAL_STORAGE_KEY } from "../../data/hymnalsConfig";
+import { sortHymnals } from "../../utils/hymnals";
 import { ANDROID_PLAY_STORE_URL, IOS_APP_STORE_URL } from "../../utils/mobileAppBanner";
-import type { HymnalConfig } from "../../utils/types";
 import { HymnOfTheDay } from "./HymnOfTheDay/HymnOfTheDay";
 import { HymnSearch } from "./HymnSearch/HymnSearch";
 
@@ -26,14 +26,6 @@ const APPS = [
 
 /** Links to these sections show the home page even after a hymnal was picked. */
 const SECTION_HASHES = ["#hymnals", "#apps"];
-
-function sortHymnals(hymnals: HymnalConfig[]): HymnalConfig[] {
-  const rank = ({ key }: HymnalConfig) => {
-    const position = FEATURED_HYMNAL_KEYS.indexOf(key);
-    return position === -1 ? FEATURED_HYMNAL_KEYS.length : position;
-  };
-  return [...hymnals].sort((a, b) => rank(a) - rank(b) || (a.title < b.title ? -1 : 1));
-}
 
 export function Homepage() {
   useDocumentTitle("Christ in Song on the Web");

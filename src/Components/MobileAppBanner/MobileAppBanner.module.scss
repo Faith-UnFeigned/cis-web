@@ -6,11 +6,6 @@
     color: var(--cis-text);
 }
 
-.embedded {
-    margin: calc(var(--app-shell-padding, 1rem) * -1)
-        calc(var(--app-shell-padding, 1rem) * -1) var(--mantine-spacing-md);
-}
-
 .inner {
     max-width: var(--cis-page-width);
     width: 100%;

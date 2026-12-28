@@ -15,16 +15,7 @@ import {
   isMobileAppBannerDismissed,
 } from "../../utils/mobileAppBanner";
 
-export interface MobileAppBannerProps {
-  /**
-   * `"top"` renders flush at the top of standard scrolling pages.
-   * `"embedded"` renders inside Mantine's `AppShell.Main` right beneath the
-   * fixed header so it scrolls away naturally while reading a hymn.
-   */
-  variant?: "top" | "embedded";
-}
-
-export function MobileAppBanner({ variant = "top" }: MobileAppBannerProps) {
+export function MobileAppBanner() {
   const [platform] = useState(() => detectMobileAppBannerPlatform());
   const [dismissed, setDismissed] = useState(() =>
     isMobileAppBannerDismissed(),
@@ -70,12 +61,7 @@ export function MobileAppBanner({ variant = "top" }: MobileAppBannerProps) {
 
   return (
     <aside
-      className={
-        variant === "embedded"
-          ? `${styles.banner} ${styles.embedded}`
-          : styles.banner
-      }
-      aria-label="Mobile app promotion"
+      className={styles.banner} aria-label="Mobile app promotion"
     >
       <div className={styles.inner}>
         <button
