@@ -1,0 +1,70 @@
+.track {
+  display: flex;
+  padding: 4px;
+  border-radius: var(--cis-radius-pill);
+
+  button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: var(--cis-radius-pill);
+    background: transparent;
+    color: var(--cis-text-secondary);
+    font-size: var(--cis-text-small);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--cis-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cis-text);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.strong {
+  background: var(--cis-card);
+
+  button[aria-pressed="true"] {
+    background: var(--cis-primary);
+    color: var(--cis-on-primary);
+  }
+}
+
+.subtle {
+  background: var(--cis-raised);
+
+  button[aria-pressed="true"] {
+    background: var(--cis-page);
+    color: var(--cis-text);
+  }
+}
+
+.stage {
+  background: rgba(0, 0, 0, 0.34);
+
+  button {
+    color: #d4d4d8;
+
+    &:hover {
+      color: var(--cis-stage-text);
+    }
+
+    &:focus-visible {
+      outline-color: var(--cis-stage-text);
+    }
+  }
+
+  button[aria-pressed="true"] {
+    background: var(--accent, var(--cis-stage-text));
+    color: #0d0d0d;
+  }
+}

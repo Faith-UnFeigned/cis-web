@@ -1,0 +1,61 @@
+.button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--cis-control-height);
+  height: var(--cis-control-height);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+
+  &:focus-visible {
+    outline: 2px solid var(--cis-text);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+.soft {
+  background: var(--cis-raised);
+  color: var(--cis-text);
+  box-shadow: inset 0 0 0 1px var(--cis-line);
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+
+.glass {
+  background: var(--cis-glass);
+  color: var(--cis-stage-text);
+  box-shadow: inset 0 0 0 1px var(--cis-glass-line);
+
+  &:hover:not(:disabled) {
+    background: var(--cis-glass-hover);
+  }
+
+  &:focus-visible {
+    outline-color: var(--cis-stage-text);
+  }
+}
+
+.plain {
+  background: transparent;
+  color: var(--cis-text);
+
+  &:hover {
+    background: var(--cis-raised);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

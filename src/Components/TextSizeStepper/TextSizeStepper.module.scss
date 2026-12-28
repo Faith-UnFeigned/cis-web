@@ -1,0 +1,53 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--cis-radius-pill);
+  background: var(--cis-card);
+
+  > span {
+    min-width: 72px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border: 0;
+    border-radius: var(--cis-radius-pill);
+    background: transparent;
+    color: var(--cis-text);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--cis-raised);
+    }
+
+    &:disabled {
+      color: var(--cis-text-secondary);
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cis-text);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.small-letter {
+  font-size: 15px;
+}
+
+.large-letter {
+  font-size: 24px;
+}

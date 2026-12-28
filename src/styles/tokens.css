@@ -1,0 +1,91 @@
+/*
+ * Design tokens. Change a value here and every screen follows.
+ * What each token is for, and when to add one: docs/STYLE_GUIDE.md
+ */
+:root {
+  /* Type */
+  --cis-font: "Instrument Sans", Inter, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --cis-text-display: clamp(39px, 4.7vw, 66px);
+  --cis-text-title: clamp(36px, 4vw, 56px);
+  --cis-text-heading: clamp(34px, 3.6vw, 46px);
+  --cis-text-subheading: 26px;
+  --cis-text-card-title: 20px;
+  --cis-text-lead: 18.5px;
+  --cis-text-body: 17px;
+  --cis-text-label: 16px;
+  --cis-text-small: 15px;
+  --cis-tracking-display: -0.035em;
+  --cis-tracking-heading: -0.024em;
+  --cis-tracking-card-title: -0.015em;
+
+  /* Shape */
+  --cis-radius-row: 16px;
+  --cis-radius-card: 28px;
+  --cis-radius-hero: 32px;
+  --cis-radius-pill: 999px;
+
+  /* Layout */
+  --cis-page-width: 1264px;
+  --cis-gutter: 24px;
+  --cis-grid-gap: 16px;
+  --cis-section-gap: 120px;
+  --cis-header-height: 84px;
+  --cis-control-height: 46px;
+
+  /* Motion */
+  --cis-ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* The stage: hymn of the day and Present. The same in light and dark. */
+  --cis-stage-text: #f5f5f5;
+  --cis-stage-text-secondary: #b4b4b8;
+  --cis-glass: rgba(255, 255, 255, 0.11);
+  --cis-glass-hover: rgba(255, 255, 255, 0.2);
+  --cis-glass-line: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --cis-section-gap: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --cis-gutter: 16px;
+  }
+}
+
+/*
+ * Mantine puts data-mantine-color-scheme on <html>, driven by Context/ColorMode.
+ * data-theme="dark" keeps one element dark in both modes, e.g. the stage.
+ */
+[data-mantine-color-scheme="light"] {
+  --cis-page: #f5f5f5;
+  --cis-card: #ebebeb;
+  --cis-raised: #e3e3e3;
+  --cis-text: #0d0d0d;
+  --cis-text-secondary: #5d5d5d;
+  --cis-text-muted: #6b6b70;
+  --cis-line: rgba(0, 0, 0, 0.09);
+  --cis-primary: #0d0d0d;
+  --cis-on-primary: #ffffff;
+  --cis-bar: rgba(245, 245, 245, 0.84);
+  --cis-dots: #3a3a3a;
+  --cis-shadow-popover: 0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+[data-mantine-color-scheme="dark"],
+[data-theme="dark"] {
+  --cis-page: #000000;
+  --cis-card: #121214;
+  --cis-raised: #1c1c1e;
+  --cis-text: #f5f5f5;
+  --cis-text-secondary: #a3a3a3;
+  --cis-text-muted: #8e8e93;
+  --cis-line: rgba(255, 255, 255, 0.1);
+  --cis-primary: #f5f5f5;
+  --cis-on-primary: #0d0d0d;
+  --cis-bar: rgba(0, 0, 0, 0.84);
+  --cis-dots: #d6d6d6;
+  --cis-shadow-popover: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
