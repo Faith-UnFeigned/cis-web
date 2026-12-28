@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 import styles from "./StageLyrics.module.scss";
-import { findTypeface, STAGE_TYPEFACES } from "../../styles/typefaces";
+import { findTypeface } from "../../styles/typefaces";
 import { getTextFit, type HymnPart } from "../../utils/hymnParts";
 import { useStageText } from "../../utils/useStageText";
 
@@ -24,7 +24,7 @@ export function StageLyrics({
   scale?: number;
   labelClassName?: string;
 }) {
-  const typeface = findTypeface(STAGE_TYPEFACES, useStageText().typefaceId, hymnalKey);
+  const typeface = findTypeface(useStageText().typefaceId, hymnalKey, "stage");
 
   return (
     <div className={`${styles.lyrics} ${styles[fit]}`} data-refrain={part.isRefrain}>

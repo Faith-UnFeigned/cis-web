@@ -4,7 +4,7 @@ import { Dropdown } from "../../../Components/Dropdown/Dropdown";
 import { PanelSection } from "../../../Components/PopoverPanel/PopoverPanel";
 import { SegmentedControl } from "../../../Components/SegmentedControl/SegmentedControl";
 import { TextSizeStepper } from "../../../Components/TextSizeStepper/TextSizeStepper";
-import { READING_TYPEFACES } from "../../../styles/typefaces";
+import { TYPEFACE_OPTIONS } from "../../../styles/typefaces";
 import { READING_SIZES, type ReadingSettings } from "../../../utils/useReadingSettings";
 
 /** Typeface, size and alignment of the lyrics. Goes inside a `PopoverPanel`. */
@@ -16,11 +16,7 @@ export function TextFormatOptions({ settings }: { settings: ReadingSettings }) {
           label="Typeface"
           value={settings.typefaceId}
           onChange={settings.setTypefaceId}
-          options={READING_TYPEFACES.map(({ id, name, family }) => ({
-            value: id,
-            label: name,
-            fontFamily: family,
-          }))}
+          options={TYPEFACE_OPTIONS}
         />
       </PanelSection>
       <PanelSection title="Text size">

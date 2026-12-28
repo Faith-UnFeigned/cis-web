@@ -1,6 +1,6 @@
 import { useLocalStorage } from "@mantine/hooks";
 
-import { READING_TYPEFACES } from "../styles/typefaces";
+import { DEFAULT_TYPEFACE_ID, getTypefaceId } from "../styles/typefaces";
 
 export type Alignment = "left" | "center" | "right";
 
@@ -17,9 +17,9 @@ export function useReadingSettings() {
     defaultValue: STORED_DEFAULT_SIZE,
     deserialize: (value) => Number(value) || STORED_DEFAULT_SIZE,
   });
-  const [typefaceId, setTypefaceId] = useLocalStorage({
+  const [savedTypefaceId, setTypefaceId] = useLocalStorage({
     key: "lyricsTypeface",
-    defaultValue: READING_TYPEFACES[0].id,
+    defaultValue: DEFAULT_TYPEFACE_ID,
   });
   const [alignment, setAlignment] = useLocalStorage<Alignment>({
     key: "lyricsAlignment",
@@ -29,7 +29,7 @@ export function useReadingSettings() {
   return {
     size: storedSize / STORED_DEFAULT_SIZE,
     setSize: (size: number) => setStoredSize(size * STORED_DEFAULT_SIZE),
-    typefaceId,
+    typefaceId: getTypefaceId(savedTypefaceId),
     setTypefaceId,
     alignment,
     setAlignment,

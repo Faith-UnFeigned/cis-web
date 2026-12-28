@@ -100,14 +100,32 @@ Pair sizes with `--cis-tracking-display`, `--cis-tracking-heading` or
 
 ### Lyric typefaces
 
-- **Hymn page:** Instrument Sans (default), Gentium, Noto Serif, Andika.
-- **Present view:** EB Garamond (default), Instrument Sans, Gentium, Noto Serif,
-  Andika.
+The hymn page and the Present view offer the same list, in the order of the
+mobile app: SN Pro, Rubik, Lato, Google Sans, **EB Garamond** (default),
+Cormorant Garamond and Baskerville. All are free to use on the web. SN Pro and
+Rubik stand in for the app's SF Rounded and Proxima Nova Soft, which aren't.
+"Baskerville" is Libre Baskerville.
+
+Each entry in `typefaces.ts` has a `reading` style for the hymn page and a `stage`
+style for the Present view. A saved typeface that is no longer offered becomes the
+default.
+
+Some typefaces lack letters for a hymnal. `findTypeface` then uses the entry's
+`substitute` for all of that hymnal's lyrics:
+
+| Typeface | Hymnals | Uses instead |
+| --- | --- | --- |
+| SN Pro, Rubik | Twi | Google Sans |
+| Lato | Russian, Gikuyu, Twi | Carlito, which is drawn from Lato |
+| Cormorant Garamond | Twi | EB Garamond |
+| Baskerville | Russian, Twi | Noto Serif |
+
+Before offering a new typeface, check that Google Fonts serves it with ɔ ɛ ε ḓ ḽ ṋ ṱ
+ĩ ũ and Cyrillic, and in italics for choruses. Then add it to `typefaces.ts`, and
+its weights to the font link in `index.html`.
 
 Instrument Sans has no letters for Russian, Twi, Tshivenda or Gikuyu, so
-`findTypeface` swaps in Inter for those hymnals. Before offering a new typeface,
-check that it has ɔ ɛ ḓ ḽ ṋ ṱ ĩ ũ and Cyrillic, then add it to `typefaces.ts` and to
-the font link in `index.html`.
+`getInterfaceFont` gives Inter for titles in those hymnals.
 
 ## Shape, space and motion
 

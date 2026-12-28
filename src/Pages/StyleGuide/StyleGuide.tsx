@@ -17,7 +17,7 @@ import { Skeleton } from "../../Components/Skeleton/Skeleton";
 import { StageBackdrop } from "../../Components/StageBackdrop/StageBackdrop";
 import { TextSizeStepper } from "../../Components/TextSizeStepper/TextSizeStepper";
 import { STAGE_THEMES } from "../../styles/stageThemes";
-import { READING_TYPEFACES, STAGE_TYPEFACES } from "../../styles/typefaces";
+import { DEFAULT_TYPEFACE_ID, TYPEFACE_OPTIONS, TYPEFACES } from "../../styles/typefaces";
 import { READING_SIZES } from "../../utils/useReadingSettings";
 
 const COLORS = [
@@ -56,7 +56,7 @@ export default function StyleGuide() {
   const [sort, setSort] = useState("number");
   const [alignment, setAlignment] = useState<Alignment>("left");
   const [size, setSize] = useState(1);
-  const [typeface, setTypeface] = useState(READING_TYPEFACES[0].id);
+  const [typeface, setTypeface] = useState(DEFAULT_TYPEFACE_ID);
 
   return (
     <PageLayout>
@@ -85,9 +85,9 @@ export default function StyleGuide() {
         </Section>
 
         <Section title="Lyric typefaces">
-          {[...STAGE_TYPEFACES.slice(0, 1), ...READING_TYPEFACES].map((face) => (
-            <p key={face.id} style={{ fontFamily: face.family, fontWeight: face.weight, fontSize: 27 * face.scale }}>
-              {face.name}: Ndi a Mu tenda, ɔdɔ, ḓivha
+          {TYPEFACES.map(({ id, name, family, reading }) => (
+            <p key={id} style={{ fontFamily: family, fontWeight: reading.weight, fontSize: 27 * reading.scale }}>
+              {name}: Ndi a Mu tenda, ɔdɔ, ḓivha
             </p>
           ))}
         </Section>
@@ -142,7 +142,7 @@ export default function StyleGuide() {
                 label="Typeface"
                 value={typeface}
                 onChange={setTypeface}
-                options={READING_TYPEFACES.map(({ id, name, family }) => ({ value: id, label: name, fontFamily: family }))}
+                options={TYPEFACE_OPTIONS}
               />
             </PanelSection>
             <PanelSection title="Text size">

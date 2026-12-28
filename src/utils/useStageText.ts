@@ -1,6 +1,6 @@
 import { useLocalStorage } from "@mantine/hooks";
 
-import { STAGE_TYPEFACES } from "../styles/typefaces";
+import { DEFAULT_TYPEFACE_ID, getTypefaceId } from "../styles/typefaces";
 
 /** Text sizes in the Present view, where 1 is 100%. */
 export const STAGE_SIZES = [0.7, 0.85, 1, 1.2, 1.4];
@@ -12,9 +12,9 @@ export function useStageText() {
     defaultValue: 1,
     deserialize: (value) => Number(value) || 1,
   });
-  const [typefaceId, setTypefaceId] = useLocalStorage({
+  const [savedTypefaceId, setTypefaceId] = useLocalStorage({
     key: "stageTypeface",
-    defaultValue: STAGE_TYPEFACES[0].id,
+    defaultValue: DEFAULT_TYPEFACE_ID,
   });
-  return { size, setSize, typefaceId, setTypefaceId };
+  return { size, setSize, typefaceId: getTypefaceId(savedTypefaceId), setTypefaceId };
 }

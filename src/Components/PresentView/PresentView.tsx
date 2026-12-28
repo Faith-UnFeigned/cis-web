@@ -7,7 +7,7 @@ import { GoToHymn } from "./GoToHymn";
 import { ThemePicker } from "./ThemePicker";
 import { catalogIndexPath, hymnContentPath, parseHymn, parseHymnIndex } from "../../api/contentApi";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
-import { findTypeface, getInterfaceFont, STAGE_TYPEFACES } from "../../styles/typefaces";
+import { findTypeface, getInterfaceFont, TYPEFACE_OPTIONS } from "../../styles/typefaces";
 import { formatHymnTitle } from "../../utils/formatHymnTitle";
 import { getHymnParts } from "../../utils/hymnParts";
 import type { Hymn } from "../../utils/types";
@@ -64,7 +64,7 @@ export function PresentView({
 }) {
   const [theme, setTheme] = useStageTheme();
   const text = useStageText();
-  const typeface = findTypeface(STAGE_TYPEFACES, text.typefaceId, hymnalKey);
+  const typeface = findTypeface(text.typefaceId, hymnalKey, "stage");
 
   const hymnal = useHymnalsConfig().findHymnal(hymnalKey);
   const hymns = useApiResource(catalogIndexPath(hymnalKey), parseHymnIndex).data;
@@ -272,11 +272,7 @@ export function PresentView({
                     label="Typeface"
                     value={text.typefaceId}
                     onChange={text.setTypefaceId}
-                    options={STAGE_TYPEFACES.map(({ id, name, family }) => ({
-                      value: id,
-                      label: name,
-                      fontFamily: family,
-                    }))}
+                    options={TYPEFACE_OPTIONS}
                   />
                 </PanelSection>
                 <PanelSection title="Text size">

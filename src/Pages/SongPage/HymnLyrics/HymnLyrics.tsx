@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { IconMusic } from "@tabler/icons-react";
 
 import styles from "./HymnLyrics.module.scss";
-import { findTypeface, READING_TYPEFACES } from "../../../styles/typefaces";
+import { findTypeface } from "../../../styles/typefaces";
 import type { HymnPart } from "../../../utils/hymnParts";
 import type { ReadingSettings } from "../../../utils/useReadingSettings";
 
@@ -16,7 +16,7 @@ export function HymnLyrics({
   hymnalKey: string;
   settings: Pick<ReadingSettings, "size" | "typefaceId" | "alignment">;
 }) {
-  const typeface = findTypeface(READING_TYPEFACES, settings.typefaceId, hymnalKey);
+  const typeface = findTypeface(settings.typefaceId, hymnalKey, "reading");
 
   return (
     <div

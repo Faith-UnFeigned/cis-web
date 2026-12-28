@@ -5,9 +5,6 @@
 .menu .panel {
   top: calc(100% + 10px);
   right: 0;
-  max-height: calc(100dvh - var(--cis-header-height) - 16px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
   transform-origin: 100% 0;
 
   > button {
@@ -65,4 +62,13 @@
   margin: -8px 0 10px -8px;
   padding: 0 14px 0 6px;
   border-radius: var(--cis-radius-pill);
+}
+
+/* Phones held sideways */
+@media (max-height: 600px) {
+  .menu .panel {
+    max-height: calc(100dvh - var(--cis-header-height) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
