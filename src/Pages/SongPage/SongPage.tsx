@@ -14,7 +14,7 @@ import { LoadError } from "../../Components/LoadError/LoadError";
 import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
 import { Skeleton } from "../../Components/Skeleton/Skeleton";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
-import { normalizeHymnalKey } from "../../data/hymnalsConfig";
+import { LAST_OPENED_HYMNAL_STORAGE_KEY, normalizeHymnalKey } from "../../data/hymnalsConfig";
 import { getInterfaceFont } from "../../styles/typefaces";
 import { getHymnParts } from "../../utils/hymnParts";
 import { isFullscreenSupported } from "../../utils/isFullscreenSupported";
@@ -41,6 +41,10 @@ export default function SongPage() {
     key: "lastOpenedHymn",
     defaultValue: 1,
   });
+  const [, setLastOpenedHymnal] = useLocalStorage<string>({
+    key: LAST_OPENED_HYMNAL_STORAGE_KEY,
+    defaultValue: "",
+  });
 
   const { number, key = "" } = useParams();
   useEffect(() => {
@@ -52,6 +56,12 @@ export default function SongPage() {
   const { findHymnal, status: hymnalsStatus, refresh: refreshHymnals } = useHymnalsConfig();
   const hymnal = findHymnal(key);
   const hymnalKey = hymnal?.key ?? normalizeHymnalKey(key);
+  const knownHymnalKey = hymnal?.key;
+  useEffect(() => {
+    if (knownHymnalKey) {
+      setLastOpenedHymnal(knownHymnalKey);
+    }
+  }, [knownHymnalKey, setLastOpenedHymnal]);
 
   const index = useApiResource(catalogIndexPath(hymnalKey), parseHymnIndex);
   const hymns = index.data;

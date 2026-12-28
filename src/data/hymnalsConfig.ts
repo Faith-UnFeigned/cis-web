@@ -1,9 +1,15 @@
 import type { HymnalConfig } from "../utils/types";
 
+/** The hymnal that `/` goes straight to. "Home" on the hymn page clears it. */
 export const PREFERRED_HYMNAL_STORAGE_KEY = "preferredHymnal";
+/** The hymnal that "Open hymnal" goes to. It's kept when someone goes home. */
+export const LAST_OPENED_HYMNAL_STORAGE_KEY = "lastOpenedHymnal";
 
-/** Used where the visitor hasn't picked a hymnal yet. */
-export const DEFAULT_HYMNAL_KEY = "sdah";
+/** "Christ In Song", in English. "Open hymnal" goes here on a first visit. */
+export const DEFAULT_HYMNAL_KEY = "english";
+
+/** The SDA Hymnal. */
+export const HYMN_OF_THE_DAY_HYMNAL_KEY = "sdah";
 
 /** Shown first on the home page. The rest follow by title. */
 export const FEATURED_HYMNAL_KEYS = ["sdah", "english", "shona", "ndebele", "swahili", "chichewa"];

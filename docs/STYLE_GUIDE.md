@@ -200,8 +200,9 @@ These are easy to break when restyling a screen.
 | Safari's own "open in app" banner on iPhone and iPad | `apple-itunes-app` tag in `index.html` |
 | App banner on Android, and in other browsers on iPhone and iPad. Closing it hides it for 30 days | `src/Components/MobileAppBanner`, `src/utils/mobileAppBanner.ts` |
 | `/` opens the last hymn for someone who has picked a hymnal. `/#hymnals` and `/#apps` always show the home page | `src/Pages/Homepage` |
+| "Open hymnal" goes to the last hymnal opened, even after "Home". On a first visit it goes to Christ In Song in English | `src/utils/useContinueReadingUrl.ts` |
 | "Home" on the hymn page forgets the picked hymnal, so `/` shows the home page again | `src/Pages/SongPage` |
 | `textSize` is saved as 1.2 for 100%, as it was before the redesign | `src/utils/useReadingSettings.ts` |
 | Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
 | Page addresses: `/songs/:key/:number`, `/support`, `/info`, `/privacy-policy`, `/terms` | `src/App.tsx` |
-| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme` | Keep the names, or people lose their settings |
+| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme` | Keep the names, or people lose their settings |

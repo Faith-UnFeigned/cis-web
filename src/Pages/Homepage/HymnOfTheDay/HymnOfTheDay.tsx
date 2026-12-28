@@ -11,7 +11,7 @@ import { SegmentedControl } from "../../../Components/SegmentedControl/Segmented
 import { StageBackdrop } from "../../../Components/StageBackdrop/StageBackdrop";
 import { useColorMode } from "../../../Context/ColorMode";
 import { useHymnalsConfig } from "../../../Context/HymnalsConfig";
-import { DEFAULT_HYMNAL_KEY, getSongUrl } from "../../../data/hymnalsConfig";
+import { getSongUrl, HYMN_OF_THE_DAY_HYMNAL_KEY } from "../../../data/hymnalsConfig";
 import { STAGE_THEMES } from "../../../styles/stageThemes";
 import { formatHymnTitle } from "../../../utils/formatHymnTitle";
 import { getHymnParts, getTextFit } from "../../../utils/hymnParts";
@@ -23,8 +23,8 @@ const MAX_DOTS = 10;
 export function HymnOfTheDay() {
   const { colorMode } = useColorMode();
   const [theme, setTheme] = useStageTheme();
-  const { hymn, failed, retry } = useHymnOfTheDay(DEFAULT_HYMNAL_KEY);
-  const hymnal = useHymnalsConfig().findHymnal(DEFAULT_HYMNAL_KEY);
+  const { hymn, failed, retry } = useHymnOfTheDay(HYMN_OF_THE_DAY_HYMNAL_KEY);
+  const hymnal = useHymnalsConfig().findHymnal(HYMN_OF_THE_DAY_HYMNAL_KEY);
   const [position, setPosition] = useState(0);
 
   const parts = hymn ? getHymnParts(hymn, hymnal) : [];
@@ -52,7 +52,7 @@ export function HymnOfTheDay() {
             <p className={styles.label}>Hymn of the day</p>
             {hymn && (
               <>
-                <Link className={styles.title} to={getSongUrl(DEFAULT_HYMNAL_KEY, hymn.number)}>
+                <Link className={styles.title} to={getSongUrl(HYMN_OF_THE_DAY_HYMNAL_KEY, hymn.number)}>
                   {hymn.number} · {formatHymnTitle(hymn.title)}
                 </Link>
                 <p className={styles.hymnal}>{hymnal?.title}</p>
