@@ -7,6 +7,7 @@ import { Dropdown } from "../../../Components/Dropdown/Dropdown";
 import { IconButton } from "../../../Components/IconButton/IconButton";
 import { PanelSection, PopoverPanel } from "../../../Components/PopoverPanel/PopoverPanel";
 import { SegmentedControl } from "../../../Components/SegmentedControl/SegmentedControl";
+import { TextFormatIcon } from "../../../Components/TextFormatIcon/TextFormatIcon";
 import { TextSizeStepper } from "../../../Components/TextSizeStepper/TextSizeStepper";
 import { READING_TYPEFACES } from "../../../styles/typefaces";
 import { useDismiss } from "../../../utils/useDismiss";
@@ -41,11 +42,6 @@ export function HymnTools({ settings, floating = false }: { settings: ReadingSet
     }
   };
 
-  const letters = (
-    <span className={styles.letters} aria-hidden="true">
-      A<small>a</small>
-    </span>
-  );
   const toggle = { "aria-expanded": open, onClick: () => setOpen(!open) };
 
   return (
@@ -53,10 +49,10 @@ export function HymnTools({ settings, floating = false }: { settings: ReadingSet
       <div ref={ref} className={styles.format}>
         {floating ? (
           <IconButton label="Text format" {...toggle}>
-            {letters}
+            <TextFormatIcon />
           </IconButton>
         ) : (
-          <Button variant="soft" icon={letters} {...toggle}>
+          <Button variant="soft" icon={<TextFormatIcon />} {...toggle}>
             Text format
           </Button>
         )}

@@ -151,6 +151,8 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | `HymnalTile` | Card that opens a hymnal |
 | `HymnalsStatus`, `LoadError`, `Skeleton` | Loading and failure states |
 | `MobileAppBanner` | App install banner. Its looks can change, its logic shouldn't |
+| `PresentView` | A hymn full screen, one verse at a time. Mount it to start, unmount it to stop |
+| `TextFormatIcon` | "Aa", for buttons that open text options |
 | `StageBackdrop` | Moving background for a stage theme |
 | `DotArt` | Dot mesh: `stars`, `frame`, `staff` or `waves` |
 
@@ -164,6 +166,8 @@ Shared logic in `src/utils`:
 | `getHymnParts`, `getTextFit` | Verses and choruses in singing order, and how big they can be |
 | `useReadingSettings` | Typeface, size and alignment of lyrics on the hymn page |
 | `sortHymnals`, `filterHymnals` | Order of the hymnals, and finding one by title or language |
+| `useStageText` | Typeface and size in the Present view |
+| `useBrowserFullscreen`, `useCoverPage` | For a view that covers the whole page |
 | `useStageTheme` | The stage background the visitor picked |
 
 Icons come from `@tabler/icons-react`, at 18 to 22px with `stroke={1.8}`.
@@ -185,6 +189,23 @@ In `src/Pages/SongPage`. `SongPage.tsx` loads the data and passes it down.
 The chorus card is only as wide as its lyrics. Its label sits above it, and the
 slim gray bar sits inside it.
 
+### Present view
+
+In `src/Components/PresentView`, used by the hymn page and the hymn of the day.
+
+- Only choruses use the theme's accent, and only choruses are italic.
+- The last hymn stays up until the next one has loaded.
+- Browsers without full screen, such as Safari on iPhone, still get the view over
+  the whole page.
+
+| Key | What it does |
+| --- | --- |
+| Right, Page Down, space | Next verse. Swipe left on a touch screen |
+| Left, Page Up | Previous verse. Swipe right on a touch screen |
+| Digits, then Enter | Go to another hymn in the hymnal |
+| H | Hide or show the controls. A tap shows them too |
+| Escape | Close the open panel, show the controls, or close the view |
+
 ### Adding a component
 
 1. Create `src/Components/<Name>/<Name>.tsx` and `<Name>.module.scss`.
@@ -205,4 +226,4 @@ These are easy to break when restyling a screen.
 | `textSize` is saved as 1.2 for 100%, as it was before the redesign | `src/utils/useReadingSettings.ts` |
 | Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
 | Page addresses: `/songs/:key/:number`, `/support`, `/info`, `/privacy-policy`, `/terms` | `src/App.tsx` |
-| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme` | Keep the names, or people lose their settings |
+| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme`, `stageTypeface`, `stageTextSize` | Keep the names, or people lose their settings |

@@ -1,0 +1,58 @@
+.dots {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--cis-control-height);
+  padding: 0 10px;
+  border-radius: var(--cis-radius-pill);
+  background: var(--cis-glass);
+  box-shadow: inset 0 0 0 1px var(--cis-glass-line);
+
+  button {
+    /* Long hymns squeeze the dots together to fit a phone. */
+    flex: 0 1 auto;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+
+    span {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--cis-radius-pill);
+      background: rgba(255, 255, 255, 0.5);
+      transition: width 0.3s var(--cis-ease), background-color 0.3s;
+    }
+
+    &:hover span {
+      background: var(--cis-stage-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cis-stage-text);
+      outline-offset: -4px;
+    }
+
+    &[aria-current="true"] {
+      flex: none;
+      width: 38px;
+
+      span {
+        width: 24px;
+        background: var(--accent);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots button span {
+    transition: none;
+  }
+}

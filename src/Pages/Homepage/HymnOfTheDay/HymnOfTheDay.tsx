@@ -1,12 +1,14 @@
 import { useState, type CSSProperties } from "react";
-import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { IconChevronLeft, IconChevronRight, IconMaximize } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 
 import styles from "./HymnOfTheDay.module.scss";
 import { useHymnOfTheDay } from "./useHymnOfTheDay";
+import { Button } from "../../../Components/Button/Button";
 import { DotArt } from "../../../Components/DotArt/DotArt";
 import { IconButton } from "../../../Components/IconButton/IconButton";
 import { LoadError } from "../../../Components/LoadError/LoadError";
+import { PresentView } from "../../../Components/PresentView/PresentView";
 import { SegmentedControl } from "../../../Components/SegmentedControl/SegmentedControl";
 import { StageBackdrop } from "../../../Components/StageBackdrop/StageBackdrop";
 import { useColorMode } from "../../../Context/ColorMode";
@@ -26,6 +28,7 @@ export function HymnOfTheDay() {
   const { hymn, failed, retry } = useHymnOfTheDay(HYMN_OF_THE_DAY_HYMNAL_KEY);
   const hymnal = useHymnalsConfig().findHymnal(HYMN_OF_THE_DAY_HYMNAL_KEY);
   const [position, setPosition] = useState(0);
+  const [presentedNumber, setPresentedNumber] = useState<number | null>(null);
 
   const parts = hymn ? getHymnParts(hymn, hymnal) : [];
   const part = parts[position];
@@ -83,6 +86,16 @@ export function HymnOfTheDay() {
         )}
 
         <div className={styles.controls}>
+          {hymn && (
+            <Button
+              variant="glass"
+              size="small"
+              icon={<IconMaximize size={18} stroke={1.8} />}
+              onClick={() => setPresentedNumber(hymn.number)}
+            >
+              Full screen
+            </Button>
+          )}
           {parts.length > 0 && (
             <div className={styles.verses}>
               <IconButton
@@ -112,6 +125,16 @@ export function HymnOfTheDay() {
           )}
         </div>
       </section>
+
+      {presentedNumber !== null && (
+        <PresentView
+          hymnalKey={HYMN_OF_THE_DAY_HYMNAL_KEY}
+          number={presentedNumber}
+          initialPosition={position}
+          onNumberChange={setPresentedNumber}
+          onClose={() => setPresentedNumber(null)}
+        />
+      )}
     </div>
   );
 }

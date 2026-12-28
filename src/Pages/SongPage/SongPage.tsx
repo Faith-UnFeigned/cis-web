@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDocumentTitle, useLocalStorage } from "@mantine/hooks";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import styles from "./SongPage.module.scss";
 import {
@@ -12,12 +12,12 @@ import {
 } from "../../api/contentApi";
 import { LoadError } from "../../Components/LoadError/LoadError";
 import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
+import { PresentView } from "../../Components/PresentView/PresentView";
 import { Skeleton } from "../../Components/Skeleton/Skeleton";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
-import { LAST_OPENED_HYMNAL_STORAGE_KEY, normalizeHymnalKey } from "../../data/hymnalsConfig";
+import { getSongUrl, LAST_OPENED_HYMNAL_STORAGE_KEY, normalizeHymnalKey } from "../../data/hymnalsConfig";
 import { getInterfaceFont } from "../../styles/typefaces";
 import { getHymnParts } from "../../utils/hymnParts";
-import { isFullscreenSupported } from "../../utils/isFullscreenSupported";
 import { useApiResource } from "../../utils/useApiResource";
 import { useReadingSettings } from "../../utils/useReadingSettings";
 import NotFound from "../NotFound/NotFound";
@@ -26,7 +26,6 @@ import { HymnLyrics } from "./HymnLyrics/HymnLyrics";
 import { HymnNeighbors } from "./HymnNeighbors/HymnNeighbors";
 import { HymnSidebar } from "./HymnSidebar/HymnSidebar";
 import { HymnTools } from "./HymnTools/HymnTools";
-import { PresentationMode } from "./PresentationMode/PresentationMode";
 import { SongHeader } from "./SongHeader/SongHeader";
 
 const SKELETON_LINES = ["62%", "55%", "60%", "50%", "58%", "64%", "52%", "60%"];
@@ -36,6 +35,7 @@ export default function SongPage() {
   const [sidebarOpen, setSidebarOpen] = useLocalStorage({ key: "hymnListOpen", defaultValue: true });
   const [presenting, setPresenting] = useState(false);
   const settings = useReadingSettings();
+  const navigate = useNavigate();
 
   const [, setLastOpenedHymn] = useLocalStorage<number>({
     key: "lastOpenedHymn",
@@ -104,7 +104,7 @@ export default function SongPage() {
           onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
           listOpen={listOpen}
           onOpenList={() => setListOpen(true)}
-          onPresent={hymn && isFullscreenSupported() ? () => setPresenting(true) : undefined}
+          onPresent={hymn || presenting ? () => setPresenting(true) : undefined}
         />
       }
       footer={null}
@@ -164,7 +164,14 @@ export default function SongPage() {
           </article>
         </div>
       </Container>
-      {hymn && <PresentationMode selectedHymn={hymn} presenting={presenting} setPresenting={setPresenting} />}
+      {presenting && (
+        <PresentView
+          hymnalKey={hymnalKey}
+          number={selectedNumber}
+          onNumberChange={(next) => navigate(getSongUrl(hymnalKey, next), { replace: true })}
+          onClose={() => setPresenting(false)}
+        />
+      )}
     </PageLayout>
   );
 }
