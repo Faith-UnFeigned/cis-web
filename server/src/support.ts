@@ -8,7 +8,12 @@ export interface SupportRequest {
   frequency: Frequency;
 }
 
+/** IDs of products in Stripe's catalog, whose name and image Stripe then shows. */
+export type SupportProducts = Partial<Record<Frequency, string>>;
+
 const CURRENCY = "usd";
+/** Shown when there is no catalog product. Stripe needs a public address. */
+const DEFAULT_IMAGE_URL = "https://www.christinsong.app/icons/icon-512.png";
 
 // The Support page has the same limits, in src/Pages/Support/SupportCard/giving.ts.
 export const MINIMUM_CENTS = 100;
@@ -29,8 +34,10 @@ export function parseSupportRequest(body: unknown): SupportRequest | null {
 export function getCheckoutParams(
   { amount, frequency }: SupportRequest,
   siteOrigin: string,
+  products: SupportProducts = {},
 ): Stripe.Checkout.SessionCreateParams {
   const isMonthly = frequency === "monthly";
+  const product = products[frequency];
 
   return {
     mode: isMonthly ? "subscription" : "payment",
@@ -42,7 +49,14 @@ export function getCheckoutParams(
         price_data: {
           currency: CURRENCY,
           unit_amount: amount,
-          product_data: { name: isMonthly ? "Monthly support for Christ in Song" : "Support for Christ in Song" },
+          ...(product
+            ? { product }
+            : {
+                product_data: {
+                  name: isMonthly ? "Monthly support for Christ in Song" : "Support for Christ in Song",
+                  images: [DEFAULT_IMAGE_URL],
+                },
+              }),
           ...(isMonthly ? { recurring: { interval: "month" as const } } : {}),
         },
       },

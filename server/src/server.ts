@@ -2,12 +2,13 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import type Stripe from "stripe";
 
 import { createRateLimit } from "./rateLimit.ts";
-import { getCheckoutParams, parseSupportRequest } from "./support.ts";
+import { getCheckoutParams, parseSupportRequest, type SupportProducts } from "./support.ts";
 
 const MAX_BODY_BYTES = 1000;
 
 export interface ServerOptions {
   siteOrigins: string[];
+  products?: SupportProducts;
   createCheckout: (params: Stripe.Checkout.SessionCreateParams) => Promise<{ url: string | null }>;
 }
 
@@ -16,7 +17,7 @@ export interface ServerOptions {
  * - `POST /checkout` takes `{ amount, frequency }` and answers with the `url`
  *   of a Stripe payment page.
  */
-export function createSupportServer({ siteOrigins, createCheckout }: ServerOptions) {
+export function createSupportServer({ siteOrigins, products, createCheckout }: ServerOptions) {
   const isWithinLimit = createRateLimit();
 
   const startCheckout = async (request: IncomingMessage, response: ServerResponse, siteOrigin: string) => {
@@ -27,7 +28,7 @@ export function createSupportServer({ siteOrigins, createCheckout }: ServerOptio
     if (!support) return sendJson(response, 400, { error: "invalid_request" });
 
     try {
-      const { url } = await createCheckout(getCheckoutParams(support, siteOrigin));
+      const { url } = await createCheckout(getCheckoutParams(support, siteOrigin, products));
       if (!url) throw new Error("Stripe returned no payment page");
       return sendJson(response, 200, { url });
     } catch (error) {
