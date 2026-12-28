@@ -14,7 +14,7 @@ export default function NotFound() {
         <h1>
           404 <Quiet>Not Found</Quiet>
         </h1>
-        <p>There was nothing found at this URL.</p>
+        <p>There was no hymn found at this URL.</p>
         <Button to="/">Go to the homepage</Button>
       </Container>
     </PageLayout>
