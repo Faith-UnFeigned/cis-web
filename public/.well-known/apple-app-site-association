@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["E7Y77TZ7V4.com.tinashe.ChristInSong"],
+        "components": [{ "/": "/songs/?*/?*" }]
+      }
+    ]
+  }
+}
