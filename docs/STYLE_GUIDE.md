@@ -159,7 +159,8 @@ Shared logic in `src/utils`:
 | Helper | What it does |
 | --- | --- |
 | `useDismiss` | Closes a menu on Escape or a press outside it |
-| `useHymnMatches` | Finds hymns by number, title or lyrics |
+| `useHymnMatches` | Finds hymns by number, title or lyrics, in one hymnal or in `ALL_HYMNALS` |
+| `useAllHymns` | Numbers and titles of every hymnal, for the search on the home page |
 | `getHymnParts`, `getTextFit` | Verses and choruses in singing order, and how big they can be |
 | `useReadingSettings` | Typeface, size and alignment of lyrics on the hymn page |
 | `sortHymnals`, `filterHymnals` | Order of the hymnals, and finding one by title or language |

@@ -14,7 +14,8 @@ const IDLE: SearchState = { query: "", status: "idle", results: [], nextOffset: 
 
 const isSearchable = (query: string) => query.length >= 2 && /\p{L}/u.test(query);
 
-export function useHymnSearch(hymnalKey: string, text: string) {
+/** Searches lyrics with the API, in one hymnal or, with `null`, in all of them. */
+export function useHymnSearch(hymnalKey: string | null, text: string) {
   const trimmedText = text.trim();
   const [query] = useDebouncedValue(trimmedText, 300);
   const [state, setState] = useState<SearchState>(IDLE);
@@ -39,7 +40,7 @@ export function useHymnSearch(hymnalKey: string, text: string) {
         }));
       } catch (error) {
         if (controller.signal.aborted) return;
-        console.error("Could not search the hymnal:", error);
+        console.error("Could not search the lyrics:", error);
         setState((previous) => ({ ...previous, status: "failed", nextOffset: offset }));
       }
     },

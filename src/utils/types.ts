@@ -23,6 +23,8 @@ export interface Hymn extends HymnSummary {
 }
 
 export interface HymnSearchResult extends HymnSummary {
+  /** The key of its hymnal. */
+  catalog?: string;
   excerpt?: string;
 }
 

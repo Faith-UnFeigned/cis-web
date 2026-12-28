@@ -1,6 +1,9 @@
 .hero {
   position: relative;
+  z-index: 1;
   overflow: hidden;
+  /* Search results may reach below. Browsers without `clip` keep the line above. */
+  overflow: clip visible;
 }
 
 .stars {
