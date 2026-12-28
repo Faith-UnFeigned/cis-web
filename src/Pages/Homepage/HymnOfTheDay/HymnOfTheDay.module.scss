@@ -1,0 +1,162 @@
+.frame {
+  position: relative;
+}
+
+.dots {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 134%;
+  height: 142%;
+  transform: translate(-50%, -50%);
+  color: var(--dots);
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 580px;
+  padding: 32px;
+  border-radius: var(--cis-radius-hero);
+  background: var(--base);
+  color: var(--cis-stage-text);
+  box-shadow: 0 0 0 1px var(--edge), 0 0 110px var(--glow), 0 30px 70px rgba(0, 0, 0, 0.35);
+
+  > :not(:first-child) {
+    position: relative;
+  }
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.heading {
+  flex: 1 1 200px;
+
+  p {
+    margin: 0;
+  }
+
+  .label {
+    margin-bottom: 6px;
+    color: var(--accent);
+    font-size: var(--cis-text-small);
+    font-weight: 700;
+  }
+
+  .hymnal {
+    margin-top: 2px;
+    color: var(--cis-stage-text-secondary);
+    font-size: var(--cis-text-small);
+    font-weight: 500;
+  }
+}
+
+.title {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: var(--cis-tracking-card-title);
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cis-stage-text);
+    outline-offset: 3px;
+  }
+}
+
+.lyrics {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-align: center;
+
+  p {
+    margin: 0;
+    text-wrap: balance;
+  }
+}
+
+.part {
+  padding: 9px 16px;
+  border-radius: var(--cis-radius-pill);
+  background: var(--cis-glass);
+  font-size: var(--cis-text-small);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.long {
+  font-size: clamp(17px, 1.6vw, 21px);
+}
+
+.medium {
+  font-size: clamp(20px, 2.1vw, 29px);
+}
+
+.short {
+  font-size: clamp(24px, 2.5vw, 36px);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--cis-control-height);
+}
+
+.verses {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.position {
+  display: flex;
+  gap: 6px;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.32);
+    transition: width 0.3s var(--cis-ease);
+
+    &[data-active="true"] {
+      width: 20px;
+      background: var(--accent);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .position span {
+    transition: none;
+  }
+}

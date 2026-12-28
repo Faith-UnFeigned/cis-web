@@ -148,10 +148,20 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | `Dropdown` | Menu that picks one option, such as a typeface |
 | `TextSizeStepper` | Smaller and larger text |
 | `HymnalCover` | Small book in the hymnal's color |
+| `HymnalTile` | Card that opens a hymnal |
+| `HymnalsStatus`, `LoadError` | Loading and failure states |
+| `MobileAppBanner` | App install banner. Its looks can change, its logic shouldn't |
 | `StageBackdrop` | Moving background for a stage theme |
 | `DotArt` | Dot mesh: `stars`, `frame`, `staff` or `waves` |
 
-`useDismiss` in `src/utils` closes a menu on Escape or a press outside it.
+Shared logic in `src/utils`:
+
+| Helper | What it does |
+| --- | --- |
+| `useDismiss` | Closes a menu on Escape or a press outside it |
+| `useHymnMatches` | Finds hymns by number, title or lyrics |
+| `getHymnParts`, `getTextFit` | Verses and choruses in singing order, and how big they can be |
+| `useStageTheme` | The stage background the visitor picked |
 
 Icons come from `@tabler/icons-react`, at 18 to 22px with `stroke={1.8}`.
 
@@ -169,8 +179,8 @@ These are easy to break when restyling a screen.
 | --- | --- |
 | Safari's own "open in app" banner on iPhone and iPad | `apple-itunes-app` tag in `index.html` |
 | App banner on Android, and in other browsers on iPhone and iPad. Closing it hides it for 30 days | `src/Components/MobileAppBanner`, `src/utils/mobileAppBanner.ts` |
-| `/` opens the last hymn for someone who has picked a hymnal | `src/Pages/Homepage` |
+| `/` opens the last hymn for someone who has picked a hymnal. `/#hymnals` and `/#apps` always show the home page | `src/Pages/Homepage` |
 | "Home" on the hymn page forgets the picked hymnal, so `/` shows the home page again | `src/Pages/SongPage` |
 | Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
 | Page addresses: `/songs/:key/:number`, `/support`, `/info`, `/privacy-policy`, `/terms` | `src/App.tsx` |
-| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `colorMode`, `textSize`, `hymnListSortOrder` | Keep the names, or people lose their settings |
+| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `colorMode`, `textSize`, `hymnListSortOrder`, `stageTheme` | Keep the names, or people lose their settings |
