@@ -1,0 +1,17 @@
+# The service that opens Stripe's payment page. See server/README.md.
+# The website itself is a separate static site, set up in Render's dashboard.
+services:
+  - type: web
+    name: cis-web-support
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # Render asks for this when it creates the service.
+      - key: STRIPE_SECRET_KEY
+        sync: false

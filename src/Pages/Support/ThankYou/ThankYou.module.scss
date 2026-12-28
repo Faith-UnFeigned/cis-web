@@ -1,0 +1,39 @@
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(640px, 70vh);
+  padding-block: 88px 40px;
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    font-size: var(--cis-text-display);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: var(--cis-tracking-display);
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 28em;
+    margin: 24px 0 32px;
+    color: var(--cis-text-secondary);
+    font-size: var(--cis-text-lead);
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.waves {
+  height: 325px;
+  color: var(--cis-dots);
+}

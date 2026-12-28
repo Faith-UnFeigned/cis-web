@@ -41,6 +41,11 @@ Hymnals, hymn lists, lyrics and search come from the
 so content changes show up without a new deploy. The base URL and all requests
 are in [`src/api/contentApi.ts`](src/api/contentApi.ts).
 
+## Support payments
+
+The Support page takes payments through Stripe, with a small service in
+[`server/`](server/README.md). Without it, the page uses PayPal.
+
 ## Features
 
 - Song listing

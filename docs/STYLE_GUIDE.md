@@ -248,9 +248,12 @@ since people may have linked to it.
 
 ## Changing how people give
 
-Amounts and the payment address are in `src/Pages/Support/SupportCard/giving.ts`.
-Payments go through PayPal for now. When Stripe replaces it, change `getPaymentUrl`,
-the note in `SupportCard.tsx`, and the safety answer in `Support.tsx`.
+Amounts are in `src/Pages/Support/SupportCard/giving.ts`. The smallest and largest
+are also in `server/src/support.ts`, so change both.
+
+Payments go through Stripe once `VITE_SUPPORT_SERVICE_URL` is set, and through
+PayPal, one time only, until then. The small service that opens Stripe's payment
+page is in `server/`, and [its README](../server/README.md) has the setup.
 
 The page says "support" or "contribution", never "donation", since Faith Unfeigned
 isn't a charity.
