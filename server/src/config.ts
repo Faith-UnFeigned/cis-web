@@ -1,8 +1,11 @@
+import type { SupportProducts } from "./support.ts";
+
 /** Where the website runs. Only these pages may start a payment. */
 const DEFAULT_SITE_ORIGINS = "https://www.christinsong.app,https://christinsong.app";
 
 export interface Config {
   stripeKey: string;
+  products: SupportProducts;
   siteOrigins: string[];
   port: number;
 }
@@ -24,5 +27,17 @@ export function readConfig(env: NodeJS.ProcessEnv): Config {
     }
   }
 
-  return { stripeKey, siteOrigins, port: Number(env.PORT) || 10000 };
+  const products = {
+    monthly: readProductId(env, "STRIPE_MONTHLY_PRODUCT"),
+    once: readProductId(env, "STRIPE_ONE_TIME_PRODUCT"),
+  };
+
+  return { stripeKey, products, siteOrigins, port: Number(env.PORT) || 10000 };
+}
+
+function readProductId(env: NodeJS.ProcessEnv, name: string): string | undefined {
+  const id = env[name]?.trim();
+  if (!id) return undefined;
+  if (!id.startsWith("prod_")) throw new Error(`${name} must be a Stripe product ID, starting with prod_.`);
+  return id;
 }

@@ -33,11 +33,25 @@ Do this in a sandbox first, then again in live mode.
 | --- | --- | --- |
 | `STRIPE_SECRET_KEY` | This service | The restricted key, `rk_test_…` or `rk_live_…`. Never put it in the repository or on the static site |
 | `SITE_ORIGINS` | This service, optional | Addresses that may start a payment, separated by commas. Default: `https://www.christinsong.app,https://christinsong.app` |
+| `STRIPE_MONTHLY_PRODUCT`, `STRIPE_ONE_TIME_PRODUCT` | This service, optional | Product IDs, `prod_…`. See [Name and image](#name-and-image) |
 | `VITE_SUPPORT_SERVICE_URL` | The static site | For example `https://cis-web-support.onrender.com` |
 
 On Render's free plan, the service sleeps after 15 minutes without visitors and
 takes about a minute to wake. The Support page wakes it on opening. A paid plan
 never sleeps.
+
+## Name and image
+
+Without the product variables, Stripe shows the app icon and the names in
+`src/support.ts`. To manage them in Stripe instead:
+
+1. In the [product catalog](https://dashboard.stripe.com/products), add one product
+   for monthly support and one for one-time support, each with a name and an image.
+   Stripe asks for a price, but it isn't used: supporters pick their own amount.
+2. Copy each product's ID into the matching variable on this service, and deploy.
+
+Later changes to the name or image need only Stripe. Test and live products have
+different IDs, which must match the key. Don't archive a product that is in use here.
 
 ## If something doesn't work
 

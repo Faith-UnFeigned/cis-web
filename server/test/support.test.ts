@@ -48,6 +48,24 @@ test("asks Stripe for a subscription only when monthly, always in US dollars", (
   }
 });
 
+test("uses the catalog product when there is one, or else the app icon", () => {
+  const products = { monthly: "prod_monthly" };
+  const monthly = getCheckoutParams({ amount: 1000, frequency: "monthly" }, SITE, products).line_items?.[0].price_data;
+  assert.equal(monthly?.product, "prod_monthly");
+  assert.equal(monthly?.product_data, undefined);
+  assert.equal(monthly?.unit_amount, 1000);
+
+  const single = getCheckoutParams({ amount: 2500, frequency: "once" }, SITE, products).line_items?.[0].price_data;
+  assert.equal(single?.product, undefined);
+  assert.deepEqual(single?.product_data?.images, [`${SITE}/icons/icon-512.png`]);
+});
+
+test("reads product IDs, and refuses anything else", () => {
+  const env = { STRIPE_SECRET_KEY: "rk_test_example", STRIPE_MONTHLY_PRODUCT: " prod_a " };
+  assert.deepEqual(readConfig(env).products, { monthly: "prod_a", once: undefined });
+  assert.throws(() => readConfig({ ...env, STRIPE_ONE_TIME_PRODUCT: "price_b" }), /STRIPE_ONE_TIME_PRODUCT/);
+});
+
 test("needs a secret or restricted key, and full addresses", () => {
   const key = "rk_test_example";
   assert.deepEqual(readConfig({ STRIPE_SECRET_KEY: key }).siteOrigins, [SITE, "https://christinsong.app"]);
