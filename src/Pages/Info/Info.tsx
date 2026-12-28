@@ -10,7 +10,7 @@ import { useDocumentTitle } from "@mantine/hooks";
 import styles from "./Info.module.scss";
 import { LinkCard, type LinkCardItem } from "../../Components/LinkCard/LinkCard";
 import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
-import { ANDROID_PLAY_STORE_URL, IOS_APP_STORE_URL } from "../../utils/mobileAppBanner";
+import { ANDROID_PLAY_STORE_URL, FEEDBACK_EMAIL, GITHUB_URL, IOS_APP_STORE_URL } from "../../data/links";
 
 const shareWebsite = async () => {
   try {
@@ -26,12 +26,12 @@ export default function InfoPage() {
   const links: LinkCardItem[] = [
     {
       label: "View Source Code",
-      href: "https://github.com/Faith-UnFeigned/cis-web",
+      href: GITHUB_URL,
       Icon: IconBrandGithub,
     },
     {
       label: "Help or Feedback",
-      href: "mailto:tmzon08@gmail.com?subject=Christ in Song Web App",
+      href: `mailto:${FEEDBACK_EMAIL}?subject=Christ in Song Web App`,
       Icon: IconHelp,
     },
     // Some browsers can't share.

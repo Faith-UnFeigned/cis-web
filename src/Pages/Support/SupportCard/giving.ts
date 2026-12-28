@@ -1,9 +1,9 @@
+import { PAYPAL_URL } from "../../../data/links";
+
 /** Suggested contributions in US dollars. */
 export const AMOUNTS = [10, 25, 50, 100];
 export const DEFAULT_AMOUNT = 25;
 export const MINIMUM_AMOUNT = 1;
-
-const PAYPAL_URL = "https://www.paypal.com/paypalme/TinasheMzondiwa";
 
 /** Where to pay. Stripe will replace PayPal here. */
 export const getPaymentUrl = (amount: number) => `${PAYPAL_URL}/${amount}USD`;

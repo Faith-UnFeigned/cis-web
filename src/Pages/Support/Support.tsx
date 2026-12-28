@@ -6,6 +6,7 @@ import styles from "./Support.module.scss";
 import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
 import { Quiet } from "../../Components/Quiet/Quiet";
 import { SiteHeader } from "../../Components/SiteHeader/SiteHeader";
+import { CONTACT_EMAIL } from "../../data/links";
 import { SupportCard } from "./SupportCard/SupportCard";
 
 const COSTS = [
@@ -46,7 +47,7 @@ const QUESTIONS: { question: string; answer: ReactNode; startsOpen?: boolean }[]
     answer: (
       <>
         Yes. Volunteers contribute hymnals, transcribe lyrics and proofread hymns. Write to{" "}
-        <a href="mailto:mobile@faithunfeigned.com">mobile@faithunfeigned.com</a>.
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </>
     ),
   },

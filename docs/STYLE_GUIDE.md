@@ -20,6 +20,7 @@ token and shared component, in light and dark. It isn't in the production build.
 | The Pine, Slate and Black backgrounds | `src/styles/stageThemes.ts` |
 | The typefaces offered for lyrics | `src/styles/typefaces.ts` and the font link in `index.html` |
 | The color of a hymnal's cover | `src/styles/hymnalCovers.ts` |
+| Social, app store, contact, GitHub and PayPal addresses | `src/data/links.ts` |
 | The header or footer links | `src/Components/SiteHeader`, `src/Components/SiteFooter` |
 | How a button looks, everywhere | `src/Components/Button/Button.module.scss` |
 | The dot drawings | `public/images/dots/*.svg` |
