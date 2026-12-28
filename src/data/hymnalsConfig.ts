@@ -2,6 +2,9 @@ import type { HymnalConfig } from "../utils/types";
 
 export const PREFERRED_HYMNAL_STORAGE_KEY = "preferredHymnal";
 
+/** Used where the visitor hasn't picked a hymnal yet. */
+export const DEFAULT_HYMNAL_KEY = "sdah";
+
 export const DEFAULT_REFRAIN_LABEL = "CHORUS";
 
 /** Keys that were renamed, so saved preferences and old links keep working. */

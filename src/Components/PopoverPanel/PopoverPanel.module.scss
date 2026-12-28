@@ -1,0 +1,38 @@
+.panel {
+  position: absolute;
+  z-index: 6;
+  width: 320px;
+  max-width: calc(100vw - 2 * var(--cis-gutter));
+  padding: 18px;
+  border-radius: var(--cis-radius-card);
+  background: var(--cis-raised);
+  color: var(--cis-text);
+  box-shadow: inset 0 0 0 1px var(--cis-line), var(--cis-shadow-popover);
+  animation: pop 0.22s var(--cis-ease);
+}
+
+.section {
+  & + & {
+    margin-top: 18px;
+  }
+
+  > p {
+    margin: 0 0 10px 4px;
+    color: var(--cis-text-secondary);
+    font-size: var(--cis-text-small);
+    font-weight: 600;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

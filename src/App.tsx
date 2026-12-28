@@ -1,7 +1,9 @@
+import { lazy, Suspense } from "react";
 import { MantineProvider } from "@mantine/core";
 import "@mantine/core/styles.css";
 import { Navigate, Route, Routes, useMatch, useParams } from "react-router-dom";
 
+import "./styles/tokens.css";
 import "./App.css";
 import SongPage from "./Pages/SongPage/SongPage";
 import { ColorModeProvider, useColorMode } from "./Context/ColorMode";
@@ -14,6 +16,9 @@ import InfoPage from "./Pages/Info/Info";
 import NotFound from "./Pages/NotFound/NotFound";
 import PrivacyPolicy from "./Pages/PrivacyPolicy/PrivacyPolicy";
 import Terms from "./Pages/Terms/Terms";
+
+// The living style guide. It isn't part of the production build.
+const StyleGuide = import.meta.env.DEV ? lazy(() => import("./Pages/StyleGuide/StyleGuide")) : null;
 
 function AppWithColorModeProvider() {
   return (
@@ -49,6 +54,16 @@ function App() {
         <Route path="/info" element={<InfoPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<Terms />} />
+        {StyleGuide && (
+          <Route
+            path="/style-guide"
+            element={
+              <Suspense>
+                <StyleGuide />
+              </Suspense>
+            }
+          />
+        )}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </MantineProvider>

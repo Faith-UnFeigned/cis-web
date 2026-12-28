@@ -28,6 +28,12 @@ Start the dev server
   npm run dev
 ```
 
+## Design
+
+Colors, type and shared components are described in the
+[style guide](docs/STYLE_GUIDE.md). With the dev server running, see them live at
+`/style-guide`.
+
 ## Content
 
 Hymnals, hymn lists, lyrics and search come from the

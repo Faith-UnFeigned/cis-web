@@ -1,0 +1,39 @@
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.word {
+  opacity: 0;
+  animation: word var(--cycle) ease-in-out infinite;
+}
+
+/* Each word shows for one eleventh of the cycle, then waits its turn. */
+@keyframes word {
+  0% {
+    opacity: 0;
+  }
+  3%,
+  6.5% {
+    opacity: 1;
+  }
+  9.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
+  }
+
+  .word:nth-of-type(2) {
+    opacity: 0.8;
+  }
+}

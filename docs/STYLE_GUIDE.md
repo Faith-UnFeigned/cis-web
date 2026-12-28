@@ -1,0 +1,176 @@
+# Style guide
+
+How the Christ in Song web app looks, and where to change it.
+
+The look is black, white and grey: large bold headlines in two tones, white pill
+buttons, borderless cards with big round corners, and a dot mesh with music
+notes. Color appears in three places only: hymnal covers, the hymn of the day
+card, and the Present view.
+
+**See it live:** run `npm run dev` and open
+[localhost:5173/style-guide](http://localhost:5173/style-guide). It shows every
+token and shared component, in light and dark. It isn't in the production build.
+
+## I want to change…
+
+| What | Where |
+| --- | --- |
+| A color, for light or dark mode | `src/styles/tokens.css` |
+| Text sizes, corner sizes, page width, spacing | `src/styles/tokens.css` |
+| The Pine, Slate and Black backgrounds | `src/styles/stageThemes.ts` |
+| The typefaces offered for lyrics | `src/styles/typefaces.ts` and the font link in `index.html` |
+| The color of a hymnal's cover | `src/styles/hymnalCovers.ts` |
+| The header or footer links | `src/Components/SiteHeader`, `src/Components/SiteFooter` |
+| How a button looks, everywhere | `src/Components/Button/Button.module.scss` |
+| The dot drawings | `public/images/dots/*.svg` |
+
+## Rules
+
+1. **Use tokens, not raw values.** Write `var(--cis-card)`, not `#121214`. A raw
+   color in a component breaks one of the two modes.
+2. **No accent color on pages.** Gold and green accents were tried and rejected.
+   Something important is white on black, or black on white in light mode.
+3. **Pine, Slate and Black belong to the stage.** Only the hymn of the day card
+   and the Present view use them.
+4. **One primary button per view.** Everything else is `soft`.
+5. **Cards have no border.** Depth comes from `page` → `card` → `raised`.
+6. **Reuse before you build.** Check the component list below first. If two
+   screens need the same thing, move it to `src/Components`.
+7. **Check both modes, a phone width, and the keyboard** before opening a pull
+   request.
+
+## Colors
+
+The values follow `data-mantine-color-scheme` on `<html>`, which
+`src/Context/ColorMode.tsx` controls. To keep one element dark in both modes,
+give it `data-theme="dark"`.
+
+| Token | Dark | Light | Use |
+| --- | --- | --- | --- |
+| `--cis-page` | `#000000` | `#f5f5f5` | Page background |
+| `--cis-card` | `#121214` | `#ebebeb` | Cards, tiles, sidebar |
+| `--cis-raised` | `#1c1c1e` | `#e3e3e3` | Fields, soft buttons, menus, hover |
+| `--cis-text` | `#f5f5f5` | `#0d0d0d` | Main text and icons |
+| `--cis-text-secondary` | `#a3a3a3` | `#5d5d5d` | Supporting text |
+| `--cis-text-muted` | `#8e8e93` | `#6b6b70` | Quiet half of a headline. Large text only |
+| `--cis-line` | 10% white | 9% black | Hairlines |
+| `--cis-primary` | `#f5f5f5` | `#0d0d0d` | Primary button, selected row |
+| `--cis-on-primary` | `#0d0d0d` | `#ffffff` | Text on `--cis-primary` |
+| `--cis-bar` | 84% page | 84% page | Sticky header, over a blur |
+| `--cis-dots` | `#d6d6d6` | `#3a3a3a` | Dot art |
+
+On the stage, which is dark in both modes: `--cis-stage-text`,
+`--cis-stage-text-secondary`, `--cis-glass`, `--cis-glass-hover` and
+`--cis-glass-line`.
+
+### Stage themes
+
+| Theme | Base | Accent | Name in the picker |
+| --- | --- | --- | --- |
+| Pine (default) | `#040906` | `#FFEFB3` | Sacred Pine & Bronze |
+| Slate | `#060911` | `#CEE0F5` | Midnight Slate |
+| Black | `#000000` | `#FFFFFF` | Pure Black |
+
+Each theme also has drifting color orbs and a scrim that keeps lyrics readable.
+`StageBackdrop` draws both. In the Present view only choruses use the accent.
+
+## Type
+
+Everything is set in **Instrument Sans**. Headlines are bold and tightly spaced,
+and usually in two tones:
+
+```tsx
+<h1>Sing together <Quiet block>in spirit and truth.</Quiet></h1>
+```
+
+| Token | Size | Use |
+| --- | --- | --- |
+| `--cis-text-display` | 39 to 66px | Hero headline |
+| `--cis-text-title` | 36 to 56px | Hymn and page titles |
+| `--cis-text-heading` | 34 to 46px | Section headings |
+| `--cis-text-subheading` | 26px | Headings inside text |
+| `--cis-text-card-title` | 20px | Card and panel titles |
+| `--cis-text-lead` | 18.5px | Text under a headline |
+| `--cis-text-body` | 17px | Body text |
+| `--cis-text-label` | 16px | Navigation, list rows |
+| `--cis-text-small` | 15px | Buttons, captions |
+
+Pair sizes with `--cis-tracking-display`, `--cis-tracking-heading` or
+`--cis-tracking-card-title` for letter spacing.
+
+### Lyric typefaces
+
+- **Hymn page:** Instrument Sans (default), Gentium, Noto Serif, Andika.
+- **Present view:** EB Garamond (default), Instrument Sans, Gentium, Noto Serif,
+  Andika.
+
+Instrument Sans has no letters for Russian, Twi, Tshivenda or Gikuyu, so
+`findTypeface` swaps in Inter for those hymnals. Before offering a new typeface,
+check that it has ɔ ɛ ḓ ḽ ṋ ṱ ĩ ũ and Cyrillic, then add it to `typefaces.ts` and to
+the font link in `index.html`.
+
+## Shape, space and motion
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--cis-radius-row` | 16px | Rows in a list |
+| `--cis-radius-card` | 28px | Cards, menus |
+| `--cis-radius-hero` | 32px | The largest cards |
+| `--cis-radius-pill` | 999px | Buttons, fields, segmented controls |
+| `--cis-page-width` | 1264px | Content width, including gutters |
+| `--cis-gutter` | 24px, 16px on phones | Space at the page's sides |
+| `--cis-grid-gap` | 16px | Between cards |
+| `--cis-section-gap` | 120px, 72px up to 900px | Between page sections |
+| `--cis-header-height` | 84px | Sticky header |
+| `--cis-control-height` | 46px | Smallest button, comfortable to tap |
+| `--cis-ease` | `cubic-bezier(0.32, 0.72, 0, 1)` | Panels and slides |
+
+Two breakpoints: **900px** (one column) and **640px** (phone). CSS variables
+don't work in media queries, so write the numbers.
+
+Every animation needs a `prefers-reduced-motion` rule that turns it off.
+
+## Components
+
+All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
+
+| Component | What it is |
+| --- | --- |
+| `PageLayout`, `Container` | Page frame with header and footer, and the centered column |
+| `SiteHeader`, `SiteFooter`, `Wordmark` | Site navigation |
+| `ColorModeButton` | Light and dark toggle |
+| `Button` | Pill button. `primary`, `soft`, or `glass` on the stage. Give it `to` for a route, `href` for a link |
+| `IconButton` | Round button with one icon and a required `label` |
+| `Quiet` | The muted half of a headline |
+| `SearchField` | Search box with a clear button |
+| `SegmentedControl` | One choice of a few. `strong`, `subtle` or `stage` |
+| `PopoverPanel`, `PanelSection` | Raised panel for menus and options |
+| `Dropdown` | Menu that picks one option, such as a typeface |
+| `TextSizeStepper` | Smaller and larger text |
+| `HymnalCover` | Small book in the hymnal's color |
+| `StageBackdrop` | Moving background for a stage theme |
+| `DotArt` | Dot mesh: `stars`, `frame`, `staff` or `waves` |
+
+`useDismiss` in `src/utils` closes a menu on Escape or a press outside it.
+
+Icons come from `@tabler/icons-react`, at 18 to 22px with `stroke={1.8}`.
+
+### Adding a component
+
+1. Create `src/Components/<Name>/<Name>.tsx` and `<Name>.module.scss`.
+2. Style it with tokens only.
+3. Add it to `src/Pages/StyleGuide/StyleGuide.tsx` and to the table above.
+
+## Behavior to keep
+
+These are easy to break when restyling a screen.
+
+| Behavior | Where |
+| --- | --- |
+| Safari's own "open in app" banner on iPhone and iPad | `apple-itunes-app` tag in `index.html` |
+| App banner on Android, and in other browsers on iPhone and iPad. Closing it hides it for 30 days | `src/Components/MobileAppBanner`, `src/utils/mobileAppBanner.ts` |
+| `/` opens the last hymn for someone who has picked a hymnal | `src/Pages/Homepage` |
+| "Home" on the hymn page forgets the picked hymnal, so `/` shows the home page again | `src/Pages/SongPage` |
+| Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
+| Page addresses: `/songs/:key/:number`, `/support`, `/info`, `/privacy-policy`, `/terms` | `src/App.tsx` |
+| Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `colorMode`, `textSize`, `hymnListSortOrder` | Keep the names, or people lose their settings |

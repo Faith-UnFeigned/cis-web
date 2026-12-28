@@ -1,0 +1,69 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 50px;
+  padding: 0 4px 0 18px;
+  border-radius: var(--cis-radius-pill);
+  color: var(--cis-text);
+
+  > svg {
+    flex: none;
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--cis-text);
+    outline-offset: 3px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    /* Below 16px, iOS zooms the page when the field gets focus. */
+    font-size: 16px;
+    font-weight: 500;
+
+    &::placeholder {
+      color: var(--cis-text-secondary);
+      opacity: 1;
+    }
+  }
+
+  button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cis-text-secondary);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--cis-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cis-text);
+      outline-offset: -4px;
+    }
+  }
+}
+
+.raised {
+  background: var(--cis-raised);
+}
+
+.card {
+  background: var(--cis-card);
+}
