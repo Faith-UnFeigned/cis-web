@@ -1,11 +1,23 @@
-.container {
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 64vh;
+  padding-block: 56px;
+  text-align: center;
 
-    h1,
-    h2 {
-        margin: 0;
-    }
+  h1 {
+    margin: 0;
+    font-size: var(--cis-text-display);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: var(--cis-tracking-display);
+  }
 
-    a {
-        color: #0B6138;
-    }
+  p {
+    margin: 20px 0 32px;
+    color: var(--cis-text-secondary);
+    font-size: var(--cis-text-lead);
+  }
 }

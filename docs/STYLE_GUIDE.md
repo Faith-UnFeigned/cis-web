@@ -163,7 +163,7 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | `SearchField` | Search box with a clear button |
 | `SegmentedControl` | One choice of a few. `strong`, `subtle` or `stage` |
 | `LegalPage` | Layout of the Privacy Policy and Terms of Use. Pass the text as `sections` |
-| `LinkCard` | Card with links to other sites |
+| `LinkCard` | Card with links to other sites, or with actions |
 | `PopoverPanel`, `PanelSection` | Raised panel for menus and options |
 | `Dropdown` | Menu that picks one option, such as a typeface |
 | `TextSizeStepper` | Smaller and larger text |
@@ -244,6 +244,15 @@ In `src/Components/PresentView`, used by the hymn page and the hymn of the day.
 The text is in `src/Pages/PrivacyPolicy` and `src/Pages/Terms`. When it changes,
 update `effectiveDate` and the same date inside the text. Keep each section's `id`,
 since people may have linked to it.
+
+## Changing how people give
+
+Amounts and the payment address are in `src/Pages/Support/SupportCard/giving.ts`.
+Payments go through PayPal for now. When Stripe replaces it, change `getPaymentUrl`,
+the note in `SupportCard.tsx`, and the safety answer in `Support.tsx`.
+
+The page says "support" or "contribution", never "donation", since Faith Unfeigned
+isn't a charity.
 
 ## Behavior to keep
 

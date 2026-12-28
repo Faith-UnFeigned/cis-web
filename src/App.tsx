@@ -40,10 +40,7 @@ function App() {
   const { colorMode } = useColorMode();
 
   return (
-    <MantineProvider
-      forceColorScheme={colorMode}
-      theme={{ primaryColor: "green" }}
-    >
+    <MantineProvider forceColorScheme={colorMode}>
       <MobileAppBanner />
       <Routes>
         <Route path="/" element={<Homepage />} />
