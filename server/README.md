@@ -25,8 +25,9 @@ Do this in a sandbox first, then again in live mode.
 1. Choose **New > Blueprint** and this repository. Render reads `render.yaml`,
    asks for `STRIPE_SECRET_KEY`, and creates `cis-web-support`.
 2. On the website's static site, add the variable `VITE_SUPPORT_SERVICE_URL` with
-   the address of the new service, then deploy it again. The Support page now uses
-   Stripe. Remove the variable to go back to PayPal.
+   the address of the new service, and choose **Save, rebuild, and deploy**. The
+   variable is read when the site is built, so saving alone changes nothing. The
+   Support page now uses Stripe. Remove the variable and rebuild to go back to PayPal.
 
 | Variable | Where | Value |
 | --- | --- | --- |
@@ -37,6 +38,13 @@ Do this in a sandbox first, then again in live mode.
 On Render's free plan, the service sleeps after 15 minutes without visitors and
 takes about a minute to wake. The Support page wakes it on opening. A paid plan
 never sleeps.
+
+## If something doesn't work
+
+| What you see | Cause |
+| --- | --- |
+| The Support page still offers only PayPal | The site was built without `VITE_SUPPORT_SERVICE_URL`. Rebuild it. A sleeping or failing service never causes this |
+| "The payment page couldn't be opened" | See the service's logs. "Refused a request" means the site's address isn't in `SITE_ORIGINS`. Anything else is Stripe's own message, often about the key |
 
 ## Test a payment
 

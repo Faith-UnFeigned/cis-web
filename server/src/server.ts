@@ -48,7 +48,10 @@ export function createSupportServer({ siteOrigins, createCheckout }: ServerOptio
       return sendJson(response, 200, { status: "ok" });
     }
     if (path !== "/checkout") return sendJson(response, 404, { error: "not_found" });
-    if (!isAllowedOrigin) return sendJson(response, 403, { error: "forbidden" });
+    if (!isAllowedOrigin) {
+      console.warn(`Refused a request from ${JSON.stringify(origin ?? "no address")}, which isn't in SITE_ORIGINS`);
+      return sendJson(response, 403, { error: "forbidden" });
+    }
 
     if (request.method === "OPTIONS") {
       response.setHeader("Access-Control-Allow-Methods", "POST");
