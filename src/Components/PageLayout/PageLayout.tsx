@@ -18,7 +18,7 @@ export function PageLayout({
   footer?: ReactNode;
   children: ReactNode;
 }) {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key: locationKey } = useLocation();
   const navigationType = useNavigationType();
 
   // Going back keeps the browser's restored position.
@@ -29,6 +29,11 @@ export function PageLayout({
     // Only a new page scrolls up, not a change of hash on the same page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
+
+  // The browser can't do this itself on a first visit, before the page has rendered.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, locationKey]);
 
   return (
     <div className={styles.page}>

@@ -162,6 +162,8 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | `Quiet` | The muted half of a headline |
 | `SearchField` | Search box with a clear button |
 | `SegmentedControl` | One choice of a few. `strong`, `subtle` or `stage` |
+| `LegalPage` | Layout of the Privacy Policy and Terms of Use. Pass the text as `sections` |
+| `LinkCard` | Card with links to other sites |
 | `PopoverPanel`, `PanelSection` | Raised panel for menus and options |
 | `Dropdown` | Menu that picks one option, such as a typeface |
 | `TextSizeStepper` | Smaller and larger text |
@@ -236,6 +238,12 @@ In `src/Components/PresentView`, used by the hymn page and the hymn of the day.
 1. Create `src/Components/<Name>/<Name>.tsx` and `<Name>.module.scss`.
 2. Style it with tokens only.
 3. Add it to `src/Pages/StyleGuide/StyleGuide.tsx` and to the table above.
+
+## Changing the Privacy Policy or Terms
+
+The text is in `src/Pages/PrivacyPolicy` and `src/Pages/Terms`. When it changes,
+update `effectiveDate` and the same date inside the text. Keep each section's `id`,
+since people may have linked to it.
 
 ## Behavior to keep
 
