@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { IconDeviceMobile, IconDeviceDesktop } from "@tabler/icons-react";
-import { useDocumentTitle, useLocalStorage } from "@mantine/hooks";
+import { useLocalStorage } from "@mantine/hooks";
 import { Navigate, useLocation } from "react-router-dom";
 
 import styles from "./Homepage.module.scss";
@@ -13,7 +13,9 @@ import { Quiet } from "../../Components/Quiet/Quiet";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
 import { FEATURED_HYMNAL_KEYS, getSongUrl, PREFERRED_HYMNAL_STORAGE_KEY } from "../../data/hymnalsConfig";
 import { ANDROID_PLAY_STORE_URL, IOS_APP_STORE_URL } from "../../data/links";
+import { PAGES } from "../../data/pageMeta";
 import { sortHymnals } from "../../utils/hymnals";
+import { usePageMeta } from "../../utils/usePageMeta";
 import { HymnOfTheDay } from "./HymnOfTheDay/HymnOfTheDay";
 import { HymnSearch } from "./HymnSearch/HymnSearch";
 
@@ -28,7 +30,7 @@ const APPS = [
 const SECTION_HASHES = ["#hymnals", "#apps"];
 
 export function Homepage() {
-  useDocumentTitle("Christ in Song on the Web");
+  usePageMeta(PAGES.home);
 
   const { hash } = useLocation();
   const [preferredHymnal, setPreferredHymnal] = useLocalStorage<string>({

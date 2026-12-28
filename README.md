@@ -38,8 +38,13 @@ Colors, type and shared components are described in the
 
 Hymnals, hymn lists, lyrics and search come from the
 [Christ In Song Content API](https://faith-unfeigned.github.io/cis-content-api/),
-so content changes show up without a new deploy. The base URL and all requests
+so content changes show up without a new deploy, apart from link previews. The base URL and all requests
 are in [`src/api/contentApi.ts`](src/api/contentApi.ts).
+
+## Link previews and SEO
+
+Each build also writes a page, with its own title and preview image, for every
+hymn. See [`prerender/`](prerender/README.md).
 
 ## Support payments
 

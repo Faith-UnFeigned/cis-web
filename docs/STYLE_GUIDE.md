@@ -20,9 +20,10 @@ token and shared component, in light and dark. It isn't in the production build.
 | The Pine, Slate and Black backgrounds | `src/styles/stageThemes.ts` |
 | The typefaces offered for lyrics | `src/styles/typefaces.ts` and the font link in `index.html` |
 | The color of a hymnal's cover | `src/styles/hymnalCovers.ts` |
-| Social, app store, contact, GitHub and PayPal addresses | `src/data/links.ts` |
+| Social, app store, contact and PayPal addresses | `src/data/links.ts` |
 | The header or footer links | `src/Components/SiteHeader`, `src/Components/SiteFooter` |
 | How a button looks, everywhere | `src/Components/Button/Button.module.scss` |
+| Page titles and descriptions, and link previews | `src/data/pageMeta.ts` and [`prerender/`](../prerender/README.md) |
 | The dot drawings | `public/images/dots/*.svg` |
 
 ## Rules
@@ -272,5 +273,6 @@ These are easy to break when restyling a screen.
 | `textSize` is saved as 1.2 for 100%, as it was before the redesign | `src/utils/useReadingSettings.ts` |
 | `/info`, a page the redesign removed, goes to `/` | `src/App.tsx` |
 | Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
+| Each page sets its title, description and canonical address with `usePageMeta`. Safari shares the canonical address | `src/utils/usePageMeta.ts` |
 | Page addresses: `/songs/:key/:number`, `/support`, `/privacy-policy`, `/terms` | `src/App.tsx` |
 | Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme`, `stageTypeface`, `stageTextSize` | Keep the names, or people lose their settings |

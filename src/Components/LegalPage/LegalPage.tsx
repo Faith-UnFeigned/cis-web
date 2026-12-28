@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { useDocumentTitle } from "@mantine/hooks";
 import { NavLink } from "react-router-dom";
 
 import styles from "./LegalPage.module.scss";
+import { PAGES } from "../../data/pageMeta";
+import { usePageMeta } from "../../utils/usePageMeta";
 import { Container, PageLayout } from "../PageLayout/PageLayout";
 
 export interface LegalSection {
@@ -14,26 +15,26 @@ export interface LegalSection {
 
 /** The layout of the Privacy Policy and the Terms of Use. */
 export function LegalPage({
-  title,
+  page,
   effectiveDate,
   introduction,
   sections,
   showContents = false,
 }: {
-  title: string;
+  page: (typeof PAGES)["privacyPolicy" | "terms"];
   effectiveDate: string;
   introduction: ReactNode;
   sections: LegalSection[];
   /** Lists the sections beside the text. Not shown up to 900px. */
   showContents?: boolean;
 }) {
-  useDocumentTitle(`${title} | Christ in Song`);
+  usePageMeta(page);
 
   return (
     <PageLayout>
       <Container as="main" className={styles.page}>
         <div className={styles.side}>
-          <h1>{title}</h1>
+          <h1>{page.heading}</h1>
           <p>Effective {effectiveDate}</p>
           <nav className={styles.switch} aria-label="Legal pages">
             <NavLink to="/privacy-policy">Privacy Policy</NavLink>

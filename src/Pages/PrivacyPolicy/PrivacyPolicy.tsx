@@ -1,6 +1,7 @@
 import { LegalPage, type LegalSection } from "../../Components/LegalPage/LegalPage";
 import { LinkCard } from "../../Components/LinkCard/LinkCard";
 import { CONTACT_EMAIL } from "../../data/links";
+import { PAGES } from "../../data/pageMeta";
 
 const INTRODUCTION = (
   <>
@@ -182,7 +183,7 @@ const SECTIONS: LegalSection[] = [
 export default function PrivacyPolicy() {
   return (
     <LegalPage
-      title="Privacy Policy"
+      page={PAGES.privacyPolicy}
       effectiveDate="December 28, 2026"
       introduction={INTRODUCTION}
       sections={SECTIONS}

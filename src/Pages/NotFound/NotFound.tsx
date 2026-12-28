@@ -1,12 +1,11 @@
-import { useDocumentTitle } from "@mantine/hooks";
-
 import styles from "./NotFound.module.scss";
 import { Button } from "../../Components/Button/Button";
 import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
 import { Quiet } from "../../Components/Quiet/Quiet";
+import { useMissingPageMeta } from "../../utils/usePageMeta";
 
 export default function NotFound() {
-  useDocumentTitle("404 - Not found");
+  useMissingPageMeta("404 - Not found");
 
   return (
     <PageLayout>
