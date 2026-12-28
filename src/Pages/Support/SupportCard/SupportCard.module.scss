@@ -23,6 +23,17 @@
   box-shadow: 0 0 0 1px var(--cis-line), 0 30px 70px rgba(0, 0, 0, 0.25);
 }
 
+.card fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.frequency {
+  margin-bottom: 20px;
+}
+
 .amounts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -106,6 +117,26 @@
   line-height: 1.5;
   text-align: center;
   text-wrap: balance;
+}
+
+.note a,
+.manage a {
+  color: var(--cis-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.manage {
+  margin: 4px 0 -10px;
+  font-size: var(--cis-text-small);
+  text-align: center;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 @media (max-width: 640px) {

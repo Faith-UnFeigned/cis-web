@@ -1,13 +1,16 @@
 import type { ReactNode } from "react";
 import { IconChevronDown, IconCloud, IconCode, IconDeviceMobile } from "@tabler/icons-react";
 import { useDocumentTitle } from "@mantine/hooks";
+import { useSearchParams } from "react-router-dom";
 
 import styles from "./Support.module.scss";
+import { isStripeReady } from "../../api/supportApi";
 import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
 import { Quiet } from "../../Components/Quiet/Quiet";
 import { SiteHeader } from "../../Components/SiteHeader/SiteHeader";
-import { CONTACT_EMAIL } from "../../data/links";
+import { CONTACT_EMAIL, MANAGE_SUPPORT_URL } from "../../data/links";
 import { SupportCard } from "./SupportCard/SupportCard";
+import { ThankYou } from "./ThankYou/ThankYou";
 
 const COSTS = [
   {
@@ -33,13 +36,29 @@ const QUESTIONS: { question: string; answer: ReactNode; startsOpen?: boolean }[]
     answer: "No. Giving is not required for any feature. Everything is available for free, and always will be.",
     startsOpen: true,
   },
+  ...(isStripeReady
+    ? [
+        {
+          question: "How do I change or stop my monthly support?",
+          answer: (
+            <>
+              Choose <a href={MANAGE_SUPPORT_URL}>Manage my support</a> and enter your email. You can update your card
+              or stop at any time. To give a different amount, stop and start again with the new one.
+            </>
+          ),
+        },
+      ]
+    : []),
   {
     question: "Is it safe to give here?",
-    answer: "Yes. You pay on PayPal’s own secure page, so your card details never reach Christ in Song.",
+    answer: `Yes. You pay on ${isStripeReady ? "Stripe" : "PayPal"}’s own secure page, so your card details never reach Christ in Song.`,
   },
   {
     question: "Are contributions tax deductible?",
-    answer: "No. Christ in Song is made by Faith Unfeigned, which is a corporation and not a registered charity.",
+    // PayPal pays Tinashe's own account.
+    answer: isStripeReady
+      ? "No. Contributions go to Faith Unfeigned, which is a corporation and not a registered charity."
+      : "No. Christ in Song is made by Faith Unfeigned, which is a corporation and not a registered charity.",
     startsOpen: true,
   },
   {
@@ -55,6 +74,17 @@ const QUESTIONS: { question: string; answer: ReactNode; startsOpen?: boolean }[]
 
 export default function SupportPage() {
   useDocumentTitle("Support | Christ in Song on the Web");
+
+  const [searchParams] = useSearchParams();
+  const thanks = searchParams.get("thanks");
+  if (thanks === "monthly" || thanks === "once") {
+    const cents = Number(searchParams.get("amount"));
+    return (
+      <PageLayout header={<SiteHeader quietAction />}>
+        <ThankYou frequency={thanks} amount={Number.isInteger(cents) && cents > 0 ? cents / 100 : null} />
+      </PageLayout>
+    );
+  }
 
   return (
     <PageLayout header={<SiteHeader quietAction />}>

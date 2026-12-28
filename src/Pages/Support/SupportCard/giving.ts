@@ -1,12 +1,19 @@
+import type { Frequency } from "../../../api/supportApi";
 import { PAYPAL_URL } from "../../../data/links";
 
 /** Suggested contributions in US dollars. */
-export const AMOUNTS = [10, 25, 50, 100];
-export const DEFAULT_AMOUNT = 25;
-export const MINIMUM_AMOUNT = 1;
+export const AMOUNTS: Record<Frequency, number[]> = {
+  monthly: [5, 10, 25, 50],
+  once: [10, 25, 50, 100],
+};
+export const DEFAULT_AMOUNTS: Record<Frequency, number> = { monthly: 10, once: 25 };
 
-/** Where to pay. Stripe will replace PayPal here. */
-export const getPaymentUrl = (amount: number) => `${PAYPAL_URL}/${amount}USD`;
+// The service checks the same limits, in server/src/support.ts.
+export const MINIMUM_AMOUNT = 1;
+export const MAXIMUM_AMOUNT = 10_000;
+
+/** Where to pay without Stripe. */
+export const getPayPalUrl = (amount: number) => `${PAYPAL_URL}/${amount}USD`;
 
 /** "$25", or "$12.50" */
 export const formatAmount = (amount: number) =>

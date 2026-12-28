@@ -13,6 +13,8 @@ export const IOS_APP_STORE_URL = "https://apps.apple.com/us/app/christ-in-song-m
 export const ANDROID_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.tinashe.christInSong";
 
 export const PAYPAL_URL = "https://www.paypal.com/paypalme/TinasheMzondiwa";
+/** Stripe's page where monthly supporters update their card or stop. */
+export const MANAGE_SUPPORT_URL = "https://billing.stripe.com/p/login/eVq14ogE6gSH5TW9gm0VO00";
 
 /** Shown on the support and legal pages. */
 export const CONTACT_EMAIL = "mobile@faithunfeigned.com";
