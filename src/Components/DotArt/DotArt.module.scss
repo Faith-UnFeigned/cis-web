@@ -13,16 +13,16 @@
   animation: word var(--cycle) ease-in-out infinite;
 }
 
-/* Each word shows for one eleventh of the cycle, then waits its turn. */
+/* Each word shows for one thirteenth of the cycle, then waits its turn. */
 @keyframes word {
   0% {
     opacity: 0;
   }
-  3%,
-  6.5% {
+  2.5%,
+  5.5% {
     opacity: 1;
   }
-  9.5%,
+  8%,
   100% {
     opacity: 0;
   }

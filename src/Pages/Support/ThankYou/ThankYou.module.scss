@@ -34,6 +34,7 @@
 }
 
 .waves {
-  height: 325px;
+  /* Shorter on phones, so the drawing shrinks and its longest word fits. */
+  height: min(325px, 82vw);
   color: var(--cis-dots);
 }
