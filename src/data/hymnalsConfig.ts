@@ -5,6 +5,9 @@ export const PREFERRED_HYMNAL_STORAGE_KEY = "preferredHymnal";
 /** Used where the visitor hasn't picked a hymnal yet. */
 export const DEFAULT_HYMNAL_KEY = "sdah";
 
+/** Shown first on the home page. The rest follow by title. */
+export const FEATURED_HYMNAL_KEYS = ["sdah", "english", "shona", "ndebele", "swahili", "chichewa"];
+
 export const DEFAULT_REFRAIN_LABEL = "CHORUS";
 
 /** Keys that were renamed, so saved preferences and old links keep working. */

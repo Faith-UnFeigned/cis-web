@@ -1,123 +1,141 @@
-import { NavLink, useMantineTheme } from "@mantine/core";
-import { Link, Navigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { IconDeviceMobile, IconDeviceDesktop } from "@tabler/icons-react";
 import { useDocumentTitle, useLocalStorage } from "@mantine/hooks";
-import {
-  IconArrowsMove,
-  IconDeviceMobile,
-  IconLanguage,
-  IconSearch,
-} from "@tabler/icons-react";
+import { Navigate, useLocation } from "react-router-dom";
 
 import styles from "./Homepage.module.scss";
-import { describeHymnal, getSongUrl, PREFERRED_HYMNAL_STORAGE_KEY } from "../../data/hymnalsConfig";
-import { useHymnalsConfig } from "../../Context/HymnalsConfig";
-import { useColorMode } from "../../Context/ColorMode";
-import { Feature } from "./Feature/Feature";
+import { Button } from "../../Components/Button/Button";
+import { DotArt } from "../../Components/DotArt/DotArt";
 import { HymnalsStatus } from "../../Components/HymnalsStatus/HymnalsStatus";
-import { Footer } from "../../Components/Footer/Footer";
-import { FLoatingColorModeButton } from "../../Components/FLoatingColorModeButton/FLoatingColorModeButton";
+import { HymnalTile } from "../../Components/HymnalTile/HymnalTile";
+import { Container, PageLayout } from "../../Components/PageLayout/PageLayout";
+import { Quiet } from "../../Components/Quiet/Quiet";
+import { useHymnalsConfig } from "../../Context/HymnalsConfig";
+import { FEATURED_HYMNAL_KEYS, getSongUrl, PREFERRED_HYMNAL_STORAGE_KEY } from "../../data/hymnalsConfig";
+import { ANDROID_PLAY_STORE_URL, IOS_APP_STORE_URL } from "../../utils/mobileAppBanner";
+import type { HymnalConfig } from "../../utils/types";
+import { HymnOfTheDay } from "./HymnOfTheDay/HymnOfTheDay";
+import { HymnSearch } from "./HymnSearch/HymnSearch";
+
+const APPS = [
+  { name: "iOS", url: IOS_APP_STORE_URL, Icon: IconDeviceMobile },
+  { name: "Android", url: ANDROID_PLAY_STORE_URL, Icon: IconDeviceMobile },
+  { name: "tvOS", url: IOS_APP_STORE_URL, Icon: IconDeviceDesktop },
+  { name: "Android TV", url: ANDROID_PLAY_STORE_URL, Icon: IconDeviceDesktop },
+];
+
+/** Links to these sections show the home page even after a hymnal was picked. */
+const SECTION_HASHES = ["#hymnals", "#apps"];
+
+function sortHymnals(hymnals: HymnalConfig[]): HymnalConfig[] {
+  const rank = ({ key }: HymnalConfig) => {
+    const position = FEATURED_HYMNAL_KEYS.indexOf(key);
+    return position === -1 ? FEATURED_HYMNAL_KEYS.length : position;
+  };
+  return [...hymnals].sort((a, b) => rank(a) - rank(b) || (a.title < b.title ? -1 : 1));
+}
 
 export function Homepage() {
   useDocumentTitle("Christ in Song on the Web");
 
+  const { hash, key: locationKey } = useLocation();
   const [preferredHymnal, setPreferredHymnal] = useLocalStorage<string>({
     key: PREFERRED_HYMNAL_STORAGE_KEY,
     defaultValue: "",
   });
-  const { hymnals, findHymnal } = useHymnalsConfig();
-  const savedHymnal = findHymnal(preferredHymnal);
   const [lastOpenedHymn] = useLocalStorage<number>({
     key: "lastOpenedHymn",
     defaultValue: 1,
   });
+  const { hymnals, findHymnal } = useHymnalsConfig();
+  const [showAll, setShowAll] = useState(false);
 
-  const theme = useMantineTheme();
-  const { colorMode } = useColorMode();
+  useEffect(() => {
+    if (SECTION_HASHES.includes(hash)) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
+  }, [hash, locationKey]);
 
-  if (savedHymnal) {
-    return (
-      <Navigate
-        replace
-        to={getSongUrl(savedHymnal.key, lastOpenedHymn)}
-      />
-    );
+  const savedHymnal = findHymnal(preferredHymnal);
+  if (savedHymnal && !SECTION_HASHES.includes(hash)) {
+    return <Navigate replace to={getSongUrl(savedHymnal.key, lastOpenedHymn)} />;
   }
 
+  const sortedHymnals = sortHymnals(hymnals);
+  const shownHymnals = showAll ? sortedHymnals : sortedHymnals.slice(0, FEATURED_HYMNAL_KEYS.length);
+
   return (
-    <div className={styles.container}>
-      <header>
-        <div className={styles.titleContainer}>
-          <h1>Christ in Song on the Web</h1>
-          <div className={styles.links}>
-            <a className={styles.getStarted} href="#languages">
-              Get Started
-            </a>
-            <a className={styles.features} href="#features">
-              Features →
-            </a>
+    <PageLayout>
+      <main>
+        <section className={styles.hero}>
+          <DotArt name="stars" className={styles.stars} />
+          <Container className={styles.heroContents}>
+            <div className={styles.intro}>
+              <h1>
+                Sing together <Quiet block>in spirit and truth.</Quiet>
+              </h1>
+              <p>
+                Explore a collection of Seventh‑day Adventist hymnals for worship, devotion, and congregational
+                singing.
+              </p>
+              <HymnSearch />
+            </div>
+            <HymnOfTheDay />
+          </Container>
+        </section>
+
+        <Container as="section" id="hymnals" className={styles.hymnals}>
+          <div className={styles.sectionHeading}>
+            <h2>Pick a hymnal</h2>
+            {hymnals.length > 0 && <span>{hymnals.length} hymnals</span>}
           </div>
-        </div>
-      </header>
-      <section className={styles.languagesContainer} id="languages">
-        <div className={styles.languages}>
-          <h2>Pick a Hymnal Version</h2>
-          <p className={styles.preferenceHint}>
-            We’ll remember your choice on this device. You can switch languages
-            whenever you need to.
-          </p>
-          <div
-            className={styles.links}
-            style={{
-              borderColor: theme.colors.gray[colorMode === "dark" ? 8 : 2],
-              backgroundColor:
-                colorMode === "dark" ? "hsl(0, 0%, 16%)" : "hsl(0, 0%, 99%)",
-            }}
-          >
-            <HymnalsStatus />
-            {[...hymnals]
-              .sort((a, b) => (a.title < b.title ? -1 : 1))
-              .map((value) => (
-                <Link
-                  key={value.key}
-                  className={styles.link}
-                  to={getSongUrl(value.key, 1)}
-                  onClick={() => setPreferredHymnal(value.key)}
+          <HymnalsStatus />
+          <div className={styles.shelf}>
+            {shownHymnals.map((hymnal) => (
+              <HymnalTile key={hymnal.key} hymnal={hymnal} onPick={setPreferredHymnal} />
+            ))}
+          </div>
+          {sortedHymnals.length > FEATURED_HYMNAL_KEYS.length && (
+            <Button
+              variant="soft"
+              className={styles.showAll}
+              aria-expanded={showAll}
+              onClick={() => setShowAll(!showAll)}
+            >
+              {showAll ? "Show fewer" : `Show all ${hymnals.length} hymnals`}
+            </Button>
+          )}
+        </Container>
+
+        <Container as="section" id="apps" className={styles.apps}>
+          <div>
+            <h2>Available on</h2>
+            <div className={styles.appLinks}>
+              {APPS.map(({ name, url, Icon }) => (
+                <Button
+                  key={name}
+                  variant="soft"
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  icon={<Icon size={19} stroke={1.8} />}
                 >
-                  <NavLink label={value.title} description={describeHymnal(value)} />
-                </Link>
+                  {name}
+                </Button>
               ))}
+            </div>
           </div>
-        </div>
-      </section>
-      <section className={styles.featuresContainer} id="features">
-        <div className={styles.features}>
-          <h2>Features</h2>
-          <div className={styles.featuresList}>
-            <Feature
-              icon={<IconLanguage />}
-              title="Multiple Hymnal Versions"
-              subtext="Access hymnals in various languages"
-            />
-            <Feature
-              icon={<IconArrowsMove />}
-              title="Easy Navigation"
-              subtext="Quickly find and browse through hymns"
-            />
-            <Feature
-              icon={<IconSearch />}
-              title="Search Functionality"
-              subtext="Effortlessly search for specific hymns or keywords"
-            />
-            <Feature
-              icon={<IconDeviceMobile />}
-              title="Responsive Design"
-              subtext="Enjoy a seamless experience on any device"
-            />
-          </div>
-        </div>
-      </section>
-      <Footer />
-      <FLoatingColorModeButton />
-    </div>
+        </Container>
+
+        <section className={styles.thanks}>
+          <p>
+            Christ in Song is made possible by volunteers who contribute hymnals, transcribe lyrics, and carefully
+            proofread hymns.{" "}
+            <Quiet>We’re grateful to everyone who helps preserve this collection for worshippers around the world.</Quiet>
+          </p>
+          <DotArt name="waves" className={styles.waves} />
+        </section>
+      </main>
+    </PageLayout>
   );
 }

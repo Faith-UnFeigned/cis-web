@@ -11,7 +11,7 @@ export function HymnalsStatus() {
   }
   return (
     <Center p="xl">
-      <Loader aria-label="Loading hymnals" />
+      <Loader color="var(--cis-text-secondary)" aria-label="Loading hymnals" />
     </Center>
   );
 }
