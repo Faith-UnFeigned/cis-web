@@ -72,7 +72,7 @@ On the stage, which is dark in both modes: `--cis-stage-text`,
 | Black | `#000000` | `#FFFFFF` | Pure Black |
 
 Each theme also has drifting color orbs and a scrim that keeps lyrics readable.
-`StageBackdrop` draws both. In the Present view only choruses use the accent.
+`StageBackdrop` draws both. For lyrics, only choruses use the accent.
 
 ## Type
 
@@ -153,6 +153,8 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | `MobileAppBanner` | App install banner. Its looks can change, its logic shouldn't |
 | `PresentView` | A hymn full screen, one verse at a time. Mount it to start, unmount it to stop |
 | `TextFormatIcon` | "Aa", for buttons that open text options |
+| `StageLyrics` | One verse or chorus on the stage, for the Present view and the hymn of the day |
+| `VerseDots` | A dot for each verse, between previous and next. Used in the same two places |
 | `StageBackdrop` | Moving background for a stage theme |
 | `DotArt` | Dot mesh: `stars`, `frame`, `staff` or `waves` |
 
@@ -193,7 +195,9 @@ slim gray bar sits inside it.
 
 In `src/Components/PresentView`, used by the hymn page and the hymn of the day.
 
-- Only choruses use the theme's accent, and only choruses are italic.
+- Lyrics come from `StageLyrics`, which the hymn of the day card uses too: white
+  verses, and choruses in italics and the theme's accent. Change it there and both follow.
+- The typeface picked here also applies to the card. The text size doesn't.
 - The last hymn stays up until the next one has loaded.
 - Browsers without full screen, such as Safari on iPhone, still get the view over
   the whole page.

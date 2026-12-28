@@ -124,54 +124,12 @@
   > * {
     width: 100%;
     margin: auto;
-    text-align: center;
-  }
-
-  p {
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  .label {
-    margin-bottom: 22px;
-    color: var(--cis-stage-text-secondary);
-    font-size: var(--cis-text-card-title);
-    font-weight: 700;
-  }
-
-  /* The accent is for choruses only. */
-  [data-refrain="true"] {
-    .label,
-    .lines {
-      color: var(--accent);
-    }
-
-    .lines {
-      font-style: italic;
-    }
   }
 }
 
-.lines {
-  font-size: calc(var(--fit) * var(--scale));
-}
-
-.long {
-  --fit: clamp(22px, 3.3vw, 52px);
-}
-
-.medium {
-  --fit: clamp(26px, 4.2vw, 68px);
-}
-
-.short {
-  --fit: clamp(32px, 5.4vw, 92px);
-}
-
-.lyrics .error {
+.error {
   display: flex;
   justify-content: center;
-  text-align: left;
 }
 
 .bottom {

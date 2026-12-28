@@ -5,12 +5,11 @@ import { IconChevronDown, IconEyeOff, IconPalette, IconX } from "@tabler/icons-r
 import styles from "./PresentView.module.scss";
 import { GoToHymn } from "./GoToHymn";
 import { ThemePicker } from "./ThemePicker";
-import { VerseDots } from "./VerseDots";
 import { catalogIndexPath, hymnContentPath, parseHymn, parseHymnIndex } from "../../api/contentApi";
 import { useHymnalsConfig } from "../../Context/HymnalsConfig";
 import { findTypeface, getInterfaceFont, STAGE_TYPEFACES } from "../../styles/typefaces";
 import { formatHymnTitle } from "../../utils/formatHymnTitle";
-import { getHymnParts, getTextFit } from "../../utils/hymnParts";
+import { getHymnParts } from "../../utils/hymnParts";
 import type { Hymn } from "../../utils/types";
 import { useApiResource } from "../../utils/useApiResource";
 import { useBrowserFullscreen } from "../../utils/useBrowserFullscreen";
@@ -23,8 +22,10 @@ import { IconButton } from "../IconButton/IconButton";
 import { LoadError } from "../LoadError/LoadError";
 import { PanelSection, PopoverPanel } from "../PopoverPanel/PopoverPanel";
 import { StageBackdrop } from "../StageBackdrop/StageBackdrop";
+import { StageLyrics } from "../StageLyrics/StageLyrics";
 import { TextFormatIcon } from "../TextFormatIcon/TextFormatIcon";
 import { TextSizeStepper } from "../TextSizeStepper/TextSizeStepper";
+import { VerseDots } from "../VerseDots/VerseDots";
 
 type Panel = "hymn" | "theme" | "text";
 
@@ -203,8 +204,6 @@ export function PresentView({
     goTo(position + (x < 0 ? 1 : -1));
   };
 
-  const textScale = typeface.scale * text.size * (panel === "theme" ? THEME_PICKER_TEXT_SCALE : 1);
-
   return createPortal(
     <section
       ref={stageRef}
@@ -308,25 +307,13 @@ export function PresentView({
 
       <div ref={lyricsRef} className={styles.lyrics} aria-live="polite" aria-busy={!part && !error}>
         {part && (
-          <div data-refrain={part.isRefrain}>
-            <p className={`${styles.label} ${styles.controls}`}>{part.label ?? "\u00a0"}</p>
-            <div
-              className={`${styles.lines} ${styles[getTextFit(part.lines)]}`}
-              style={
-                {
-                  "--scale": textScale.toFixed(3),
-                  fontFamily: typeface.family,
-                  fontWeight: typeface.weight,
-                  lineHeight: typeface.lineHeight,
-                  letterSpacing: typeface.letterSpacing,
-                } as CSSProperties
-              }
-            >
-              {part.lines.map((line, index) => (
-                <p key={index}>{line}</p>
-              ))}
-            </div>
-          </div>
+          <StageLyrics
+            part={part}
+            hymnalKey={hymnalKey}
+            fit="screen"
+            scale={text.size * (panel === "theme" ? THEME_PICKER_TEXT_SCALE : 1)}
+            labelClassName={styles.controls}
+          />
         )}
         {error !== null && (
           <div className={styles.error}>

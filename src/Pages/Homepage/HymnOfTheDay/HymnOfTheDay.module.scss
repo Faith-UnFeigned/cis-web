@@ -78,44 +78,6 @@
   }
 }
 
-.lyrics {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  color: var(--accent);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  text-align: center;
-
-  p {
-    margin: 0;
-    text-wrap: balance;
-  }
-}
-
-.part {
-  padding: 9px 16px;
-  border-radius: var(--cis-radius-pill);
-  background: var(--cis-glass);
-  font-size: var(--cis-text-small);
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.long {
-  font-size: clamp(17px, 1.6vw, 21px);
-}
-
-.medium {
-  font-size: clamp(20px, 2.1vw, 29px);
-}
-
-.short {
-  font-size: clamp(24px, 2.5vw, 36px);
-}
-
 .controls {
   display: flex;
   align-items: center;
@@ -128,35 +90,23 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
   margin-left: auto;
-}
-
-.position {
-  display: flex;
-  gap: 6px;
-
-  span {
-    width: 7px;
-    height: 7px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.32);
-    transition: width 0.3s var(--cis-ease);
-
-    &[data-active="true"] {
-      width: 20px;
-      background: var(--accent);
-    }
-  }
 }
 
 @media (max-width: 640px) {
   .stage {
     padding: 24px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .position span {
-    transition: none;
+  /* The dots need the full width. */
+  .controls {
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+
+  .verses {
+    max-width: 100%;
+    margin: 0;
   }
 }
