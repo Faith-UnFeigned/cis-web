@@ -12,10 +12,7 @@ export const SOCIAL_URLS = {
 export const IOS_APP_STORE_URL = "https://apps.apple.com/us/app/christ-in-song-multi-language/id1067718185";
 export const ANDROID_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.tinashe.christInSong";
 
-export const GITHUB_URL = "https://github.com/Faith-UnFeigned/cis-web";
 export const PAYPAL_URL = "https://www.paypal.com/paypalme/TinasheMzondiwa";
 
 /** Shown on the support and legal pages. */
 export const CONTACT_EMAIL = "mobile@faithunfeigned.com";
-/** For feedback about this web app, on the info page. */
-export const FEEDBACK_EMAIL = "tmzon08@gmail.com";

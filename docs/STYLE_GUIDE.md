@@ -164,7 +164,7 @@ All in `src/Components/<Name>/<Name>.tsx`, each with its own `.module.scss`.
 | `SearchField` | Search box with a clear button |
 | `SegmentedControl` | One choice of a few. `strong`, `subtle` or `stage` |
 | `LegalPage` | Layout of the Privacy Policy and Terms of Use. Pass the text as `sections` |
-| `LinkCard` | Card with links to other sites, or with actions |
+| `LinkCard` | Card with links to other sites |
 | `PopoverPanel`, `PanelSection` | Raised panel for menus and options |
 | `Dropdown` | Menu that picks one option, such as a typeface |
 | `TextSizeStepper` | Smaller and larger text |
@@ -267,6 +267,7 @@ These are easy to break when restyling a screen.
 | "Open hymnal" goes to the last hymnal opened, even after "Home". On a first visit it goes to Christ In Song in English | `src/utils/useContinueReadingUrl.ts` |
 | "Home" on the hymn page forgets the picked hymnal, so `/` shows the home page again | `src/Pages/SongPage` |
 | `textSize` is saved as 1.2 for 100%, as it was before the redesign | `src/utils/useReadingSettings.ts` |
+| `/info`, a page the redesign removed, goes to `/` | `src/App.tsx` |
 | Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
-| Page addresses: `/songs/:key/:number`, `/support`, `/info`, `/privacy-policy`, `/terms` | `src/App.tsx` |
+| Page addresses: `/songs/:key/:number`, `/support`, `/privacy-policy`, `/terms` | `src/App.tsx` |
 | Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme`, `stageTypeface`, `stageTextSize` | Keep the names, or people lose their settings |

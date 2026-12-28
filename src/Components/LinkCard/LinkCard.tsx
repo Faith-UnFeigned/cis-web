@@ -1,38 +1,24 @@
-import { IconArrowUpRight, type Icon as TablerIcon } from "@tabler/icons-react";
+import { IconArrowUpRight } from "@tabler/icons-react";
 
 import styles from "./LinkCard.module.scss";
 
-export type LinkCardItem = { label: string; Icon?: TablerIcon } & (
-  | { href: string; onClick?: never }
-  | { onClick: () => void; href?: never }
-);
+export interface LinkCardItem {
+  label: string;
+  href: string;
+}
 
-/** A list of links to other sites, or of actions with `onClick`. */
+/** A list of links to other sites. */
 export function LinkCard({ links }: { links: LinkCardItem[] }) {
   return (
     <ul className={styles.card}>
-      {links.map(({ label, Icon, href, onClick }) => {
-        const content = (
-          <>
-            {Icon && <Icon size={22} stroke={1.8} aria-hidden="true" />}
+      {links.map(({ label, href }) => (
+        <li key={label}>
+          <a href={href} target="_blank" rel="noopener noreferrer">
             <span>{label}</span>
-          </>
-        );
-        return (
-          <li key={label}>
-            {href !== undefined ? (
-              <a href={href} target="_blank" rel="noopener noreferrer">
-                {content}
-                <IconArrowUpRight size={20} stroke={1.8} aria-hidden="true" />
-              </a>
-            ) : (
-              <button type="button" onClick={onClick}>
-                {content}
-              </button>
-            )}
-          </li>
-        );
-      })}
+            <IconArrowUpRight size={20} stroke={1.8} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

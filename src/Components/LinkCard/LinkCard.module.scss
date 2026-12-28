@@ -5,23 +5,17 @@
   background: var(--cis-card);
   list-style: none;
 
-  a,
-  button {
+  a {
     display: flex;
     align-items: center;
-    width: 100%;
     gap: 16px;
     min-height: 56px;
     padding: 12px 18px;
-    border: 0;
     border-radius: 20px;
-    background: transparent;
     color: var(--cis-text);
     font-size: var(--cis-text-body);
     font-weight: 600;
     line-height: 1.35;
-    text-align: left;
-    cursor: pointer;
 
     &:hover {
       background: var(--cis-raised);

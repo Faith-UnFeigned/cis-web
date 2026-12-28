@@ -30,7 +30,6 @@ export function SiteFooter({ simple = false }: { simple?: boolean }) {
                   </IconButton>
                 ))}
               </div>
-              <Link to="/info">Info</Link>
               <Link to="/privacy-policy">Privacy Policy</Link>
               <Link to="/terms">Terms of Use</Link>
             </>
