@@ -104,6 +104,7 @@ export default function SongPage() {
           onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
           listOpen={listOpen}
           onOpenList={() => setListOpen(true)}
+          settings={isHymnMissing ? undefined : settings}
           onPresent={hymn || presenting ? () => setPresenting(true) : undefined}
         />
       }
@@ -153,7 +154,6 @@ export default function SongPage() {
                     <Skeleton label="Loading hymn" lines={SKELETON_LINES} height={24} />
                   </div>
                 )}
-                <HymnTools settings={settings} floating />
               </>
             )}
             <HymnNeighbors

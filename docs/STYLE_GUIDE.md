@@ -166,6 +166,7 @@ Shared logic in `src/utils`:
 | `useHymnMatches` | Finds hymns by number, title or lyrics, in one hymnal or in `ALL_HYMNALS` |
 | `useAllHymns` | Numbers and titles of every hymnal, for the search on the home page |
 | `getHymnParts`, `getTextFit` | Verses and choruses in singing order, and how big they can be |
+| `useCopyLink` | Copies the address of the page, with a label that says how it went |
 | `useReadingSettings` | Typeface, size and alignment of lyrics on the hymn page |
 | `sortHymnals`, `filterHymnals` | Order of the hymnals, and finding one by title or language |
 | `useStageText` | Typeface and size in the Present view |
@@ -184,7 +185,9 @@ In `src/Pages/SongPage`. `SongPage.tsx` loads the data and passes it down.
 | `HymnSidebar` | Hymnal picker, search, sort and the hymn list. Up to 900px it is a view of its own |
 | `HymnalPicker` | Panel that switches hymnal and keeps the hymn number |
 | `HymnBanner` | Number, title and hymnal |
-| `HymnTools` | **Text format** and **Copy link**. Up to 900px it floats at the bottom |
+| `HymnTools` | **Text format** and **Copy link**, above the lyrics on wide screens |
+| `HymnMenu` | The "more" button in the top bar up to 900px: text format, copy link, light and dark |
+| `TextFormatOptions` | Typeface, size and alignment. Used by the two above |
 | `HymnLyrics` | Verses and chorus cards |
 | `HymnNeighbors` | Previous and next hymn |
 
