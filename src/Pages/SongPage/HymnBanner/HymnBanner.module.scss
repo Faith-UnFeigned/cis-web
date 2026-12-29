@@ -14,7 +14,8 @@
     position: relative;
   }
 
-  h1 {
+  h1,
+  h2 {
     max-width: 13em;
     margin: 0;
     font-size: var(--cis-text-title);
@@ -51,5 +52,20 @@
   .banner {
     min-height: 300px;
     padding: 24px;
+  }
+}
+
+/* After the phone sizes, so that it wins there too. */
+.compact {
+  gap: 16px;
+  min-height: 0;
+
+  h2 {
+    font-size: clamp(26px, 2.8vw, 38px);
+    line-height: 1.1;
+  }
+
+  .number {
+    font-size: clamp(44px, 4.6vw, 64px);
   }
 }

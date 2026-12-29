@@ -78,9 +78,9 @@ export function PresentView({
     setShownHymn(loadedHymn);
   }
 
-  const heading = error ? hymns?.find((hymn) => hymn.number === number) : shownHymn;
   const parts = shownHymn && !error ? getHymnParts(shownHymn, hymnal) : [];
   const part = parts[Math.min(position, parts.length - 1)];
+  const heading = error ? hymns?.find((hymn) => hymn.number === number) : (part?.subHymn ?? shownHymn);
   const goTo = (next: number) => {
     if (next >= 0 && next < parts.length) setPosition(next);
   };

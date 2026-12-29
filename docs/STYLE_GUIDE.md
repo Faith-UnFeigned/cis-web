@@ -187,7 +187,7 @@ Shared logic in `src/utils`:
 | `useDismiss` | Closes a menu on Escape or a press outside it |
 | `useHymnMatches` | Finds hymns by number, title or lyrics, in one hymnal or in `ALL_HYMNALS` |
 | `useAllHymns` | Numbers and titles of every hymnal, for the search on the home page |
-| `getHymnParts`, `getTextFit` | Verses and choruses in singing order, and how big they can be |
+| `getHymnParts`, `getStageLabel`, `getTextFit` | Verses and choruses in singing order, their label on the stage, and how big they can be |
 | `useCopyLink` | Copies the address of the page, with a label that says how it went |
 | `useReadingSettings` | Typeface, size and alignment of lyrics on the hymn page |
 | `sortHymnals`, `filterHymnals` | Order of the hymnals, and finding one by title or language |
@@ -206,15 +206,22 @@ In `src/Pages/SongPage`. `SongPage.tsx` loads the data and passes it down.
 | `SongHeader` | Top bar: list toggle, light and dark, **Present** |
 | `HymnSidebar` | Hymnal picker, search, sort and the hymn list. Up to 900px it is a view of its own |
 | `HymnalPicker` | Panel that switches hymnal and keeps the hymn number |
-| `HymnBanner` | Number, title and hymnal |
+| `HymnBanner` | Number, title and hymnal. Also marks a second hymn, such as 84a, without the hymnal |
 | `HymnTools` | **Text format** and **Copy link**, above the lyrics on wide screens |
 | `HymnMenu` | The "more" button in the top bar up to 900px: text format, copy link, light and dark |
 | `TextFormatOptions` | Typeface, size and alignment. Used by the two above |
-| `HymnLyrics` | Verses and chorus cards |
+| `HymnLyrics` | Verses, chorus cards, and the banner of a second hymn |
 | `HymnNeighbors` | Previous and next hymn |
 
 The chorus card is only as wide as its lyrics. Its label sits above it, and the
 slim gray bar sits inside it.
+
+Some numbers hold two hymns, such as 84 and 84a. The API marks the second one
+with a `heading` block, and `getHymnParts` sets `subHymn` on the parts after it.
+The hymn page shows it in the same `HymnBanner` as the main hymn, with `isSubHymn`:
+smaller text, and only as tall as its number and title.
+The Present view has no slide for it: the top bar shows its number and title,
+and the label reads "84a · Verse 1".
 
 ### Present view
 

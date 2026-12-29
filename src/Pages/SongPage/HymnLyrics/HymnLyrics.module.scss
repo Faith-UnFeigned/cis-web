@@ -11,6 +11,12 @@
   text-indent: -1em;
 }
 
+/* Another hymn under the same number, such as 84a. Text settings don't change it. */
+.banner {
+  margin: 28px 0 52px;
+  text-align: left;
+}
+
 .verse {
   display: grid;
   grid-template-columns: 60px minmax(0, 1fr);
@@ -146,6 +152,10 @@
 @media (max-width: 900px) {
   .lyrics {
     padding-top: 36px;
+  }
+
+  .banner {
+    margin: 12px 0 36px;
   }
 
   .verse,

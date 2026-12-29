@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import styles from "./StageLyrics.module.scss";
 import { findTypeface } from "../../styles/typefaces";
-import { getTextFit, type HymnPart } from "../../utils/hymnParts";
+import { getStageLabel, getTextFit, type HymnPart } from "../../utils/hymnParts";
 import { useStageText } from "../../utils/useStageText";
 
 /**
@@ -26,7 +26,7 @@ export function StageLyrics({
 
   return (
     <div className={`${styles.lyrics} ${styles[fit]}`} data-refrain={part.isRefrain}>
-      <p className={styles.label}>{part.label ?? "\u00a0"}</p>
+      <p className={styles.label}>{getStageLabel(part) ?? "\u00a0"}</p>
       <div
         className={`${styles.lines} ${styles[getTextFit(part.lines)]}`}
         style={
