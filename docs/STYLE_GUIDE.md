@@ -206,11 +206,11 @@ In `src/Pages/SongPage`. `SongPage.tsx` loads the data and passes it down.
 | `SongHeader` | Top bar: list toggle, light and dark, **Present** |
 | `HymnSidebar` | Hymnal picker, search, sort and the hymn list. Up to 900px it is a view of its own |
 | `HymnalPicker` | Panel that switches hymnal and keeps the hymn number |
-| `HymnBanner` | Number, title and hymnal |
+| `HymnBanner` | Number, title and hymnal. Also marks a second hymn, such as 84a, without the hymnal |
 | `HymnTools` | **Text format** and **Copy link**, above the lyrics on wide screens |
 | `HymnMenu` | The "more" button in the top bar up to 900px: text format, copy link, light and dark |
 | `TextFormatOptions` | Typeface, size and alignment. Used by the two above |
-| `HymnLyrics` | Verses, chorus cards, and the heading of a second hymn |
+| `HymnLyrics` | Verses, chorus cards, and the banner of a second hymn |
 | `HymnNeighbors` | Previous and next hymn |
 
 The chorus card is only as wide as its lyrics. Its label sits above it, and the
@@ -218,7 +218,7 @@ slim gray bar sits inside it.
 
 Some numbers hold two hymns, such as 84 and 84a. The API marks the second one
 with a `heading` block, and `getHymnParts` sets `subHymn` on the parts after it.
-The hymn page shows it as a heading that follows the text size and alignment.
+The hymn page shows it in the same `HymnBanner` as the main hymn.
 The Present view has no slide for it: the top bar shows its number and title,
 and the label reads "84a · Verse 1".
 

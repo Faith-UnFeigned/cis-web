@@ -11,19 +11,10 @@
   text-indent: -1em;
 }
 
-/* Starts another hymn under the same number, such as 84a. */
-.heading {
-  margin: 1.4em 0 0.9em;
-  font-size: calc(var(--size) * 1.3);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: var(--cis-tracking-heading);
-  text-wrap: balance;
-
-  span {
-    margin-right: 0.3em;
-    color: var(--cis-text-secondary);
-  }
+/* Another hymn under the same number, such as 84a. Text settings don't change it. */
+.banner {
+  margin: 28px 0 52px;
+  text-align: left;
 }
 
 .verse {
@@ -161,6 +152,10 @@
 @media (max-width: 900px) {
   .lyrics {
     padding-top: 36px;
+  }
+
+  .banner {
+    margin: 12px 0 36px;
   }
 
   .verse,

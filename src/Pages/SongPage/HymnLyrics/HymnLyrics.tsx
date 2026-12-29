@@ -3,13 +3,13 @@ import { IconMusic } from "@tabler/icons-react";
 
 import styles from "./HymnLyrics.module.scss";
 import { findTypeface, getInterfaceFont } from "../../../styles/typefaces";
-import { formatHymnTitle } from "../../../utils/formatHymnTitle";
 import type { HymnPart } from "../../../utils/hymnParts";
 import type { ReadingSettings } from "../../../utils/useReadingSettings";
+import { HymnBanner } from "../HymnBanner/HymnBanner";
 
 /**
  * Verses with their number, and each chorus in a card under its label. Another
- * hymn under the same number, such as 84a, starts with a heading.
+ * hymn under the same number, such as 84a, starts with a banner.
  */
 export function HymnLyrics({
   parts,
@@ -38,9 +38,9 @@ export function HymnLyrics({
       {parts.map((part, index) => (
         <Fragment key={index}>
           {part.subHymn && part.subHymn !== parts[index - 1]?.subHymn && (
-            <h2 className={styles.heading} style={{ fontFamily: getInterfaceFont(hymnalKey) }}>
-              <span>{part.subHymn.number}</span> {formatHymnTitle(part.subHymn.title)}
-            </h2>
+            <div className={styles.banner} style={{ fontFamily: getInterfaceFont(hymnalKey) }}>
+              <HymnBanner number={part.subHymn.number} title={part.subHymn.title} titleAs="h2" />
+            </div>
           )}
           <Part part={part} />
         </Fragment>
