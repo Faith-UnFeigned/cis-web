@@ -187,7 +187,7 @@ Shared logic in `src/utils`:
 | `useDismiss` | Closes a menu on Escape or a press outside it |
 | `useHymnMatches` | Finds hymns by number, title or lyrics, in one hymnal or in `ALL_HYMNALS` |
 | `useAllHymns` | Numbers and titles of every hymnal, for the search on the home page |
-| `getHymnParts`, `getTextFit` | Verses and choruses in singing order, and how big they can be |
+| `getHymnParts`, `getStageLabel`, `getTextFit` | Verses and choruses in singing order, their label on the stage, and how big they can be |
 | `useCopyLink` | Copies the address of the page, with a label that says how it went |
 | `useReadingSettings` | Typeface, size and alignment of lyrics on the hymn page |
 | `sortHymnals`, `filterHymnals` | Order of the hymnals, and finding one by title or language |
@@ -210,11 +210,17 @@ In `src/Pages/SongPage`. `SongPage.tsx` loads the data and passes it down.
 | `HymnTools` | **Text format** and **Copy link**, above the lyrics on wide screens |
 | `HymnMenu` | The "more" button in the top bar up to 900px: text format, copy link, light and dark |
 | `TextFormatOptions` | Typeface, size and alignment. Used by the two above |
-| `HymnLyrics` | Verses and chorus cards |
+| `HymnLyrics` | Verses, chorus cards, and the heading of a second hymn |
 | `HymnNeighbors` | Previous and next hymn |
 
 The chorus card is only as wide as its lyrics. Its label sits above it, and the
 slim gray bar sits inside it.
+
+Some numbers hold two hymns, such as 84 and 84a. The API marks the second one
+with a `heading` block, and `getHymnParts` sets `subHymn` on the parts after it.
+The hymn page shows it as a heading that follows the text size and alignment.
+The Present view has no slide for it: the top bar shows its number and title,
+and the label reads "84a · Verse 1".
 
 ### Present view
 

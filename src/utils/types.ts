@@ -7,8 +7,11 @@ export interface HymnalConfig {
 }
 
 export interface HymnLyricBlock {
-  type: "verse" | "refrain";
+  /** A heading starts another hymn under the same number, such as 84a after 84. */
+  type: "verse" | "refrain" | "heading";
   index?: number;
+  /** Only headings have one, such as "84a". */
+  number?: string;
   lines: string[];
 }
 
