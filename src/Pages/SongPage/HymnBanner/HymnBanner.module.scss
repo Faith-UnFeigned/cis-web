@@ -54,3 +54,9 @@
     padding: 24px;
   }
 }
+
+/* After the phone sizes, so that it wins there too. */
+.compact {
+  gap: 20px;
+  min-height: 0;
+}

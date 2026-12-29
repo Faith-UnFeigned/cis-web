@@ -7,15 +7,18 @@ export function HymnBanner({
   number,
   title,
   hymnalTitle,
-  titleAs: Title = "h1",
+  isSubHymn = false,
 }: {
   number: number | string;
   title: string | undefined;
   hymnalTitle?: string;
-  titleAs?: "h1" | "h2";
+  /** Another hymn under the same number: only as tall as its number and title. */
+  isSubHymn?: boolean;
 }) {
+  const Title = isSubHymn ? "h2" : "h1";
+
   return (
-    <section className={styles.banner}>
+    <section className={`${styles.banner} ${isSubHymn ? styles.compact : ""}`}>
       <DotArt name="staff" className={styles.dots} />
       <div className={styles.number}>{number}</div>
       <div>

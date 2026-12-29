@@ -39,7 +39,7 @@ export function HymnLyrics({
         <Fragment key={index}>
           {part.subHymn && part.subHymn !== parts[index - 1]?.subHymn && (
             <div className={styles.banner} style={{ fontFamily: getInterfaceFont(hymnalKey) }}>
-              <HymnBanner number={part.subHymn.number} title={part.subHymn.title} titleAs="h2" />
+              <HymnBanner number={part.subHymn.number} title={part.subHymn.title} isSubHymn />
             </div>
           )}
           <Part part={part} />
