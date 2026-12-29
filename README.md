@@ -33,12 +33,13 @@ Then open [localhost:5173](http://localhost:5173). No keys or settings are neede
 | `npm run build` | Checks types and builds the site into `dist/` |
 | `npm run preview` | Serves the built site |
 | `npm run lint` | Checks the code style |
+| `npm test` | Runs the tests, which need no internet connection |
 
 ## Contributing
 
 Bug reports and pull requests are welcome. For a larger change, please open an
-issue first. Before you open a pull request, run `npm run build` and
-`npm run lint`. If you changed `server/`, run its tests too.
+issue first. Before you open a pull request, run `npm run build`, `npm run lint`
+and `npm test`. If you changed `server/`, run its tests too.
 
 Lyrics aren't in this repository. Report a mistake in a hymn at
 [christinsong.userjot.com](https://christinsong.userjot.com), with the hymnal
