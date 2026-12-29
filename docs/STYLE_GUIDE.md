@@ -219,7 +219,7 @@ slim gray bar sits inside it.
 Some numbers hold two hymns, such as 84 and 84a. The API marks the second one
 with a `heading` block, and `getHymnParts` sets `subHymn` on the parts after it.
 The hymn page shows it in the same `HymnBanner` as the main hymn, with `isSubHymn`:
-only as tall as its number and title.
+smaller text, and only as tall as its number and title.
 The Present view has no slide for it: the top bar shows its number and title,
 and the label reads "84a · Verse 1".
 

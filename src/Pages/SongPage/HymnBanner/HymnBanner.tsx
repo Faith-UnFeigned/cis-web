@@ -12,7 +12,7 @@ export function HymnBanner({
   number: number | string;
   title: string | undefined;
   hymnalTitle?: string;
-  /** Another hymn under the same number: only as tall as its number and title. */
+  /** Another hymn under the same number: smaller text, and only as tall as its number and title. */
   isSubHymn?: boolean;
 }) {
   const Title = isSubHymn ? "h2" : "h1";
