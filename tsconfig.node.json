@@ -3,5 +3,5 @@
   "compilerOptions": {
     "types": ["node", "vite/client"]
   },
-  "include": ["vite.config.ts", "prerender"]
+  "include": ["vite.config.ts", "vitest.config.ts", "prerender"]
 }

@@ -21,10 +21,10 @@ export function useDebouncedAction() {
     const delayAction = useCallback(
         (performAction: () => void, milliseconds: number) => {
             if (lastAction !== null) {
-                clearTimeout(lastAction.timeOutId);
+                window.clearTimeout(lastAction.timeOutId);
             }
             setLastAction({
-                timeOutId: setTimeout(() => {
+                timeOutId: window.setTimeout(() => {
                     setLastAction(null);
                     performAction();
                 }, milliseconds),
