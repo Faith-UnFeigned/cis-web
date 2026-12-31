@@ -1,0 +1,272 @@
+.illustration {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  height: 340px;
+  margin: 28px 0 32px;
+  border-radius: var(--cis-radius-hero);
+  overflow: hidden;
+  background: var(--cis-card);
+  color: var(--cis-text);
+  line-height: 1.35;
+
+  > :not(:first-child) {
+    position: relative;
+  }
+
+  small {
+    display: block;
+    color: var(--cis-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  color: var(--cis-dots);
+  opacity: 0.62;
+}
+
+.number {
+  color: var(--cis-text-secondary);
+}
+
+/* Runs off the bottom edge, as there are more hymnals than fit. */
+.search {
+  width: min(86%, 460px);
+  padding-top: 36px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 20px;
+  border-radius: var(--cis-radius-pill);
+  background: var(--cis-page);
+  box-shadow: 0 0 0 2px var(--cis-text);
+  font-size: var(--cis-text-body);
+  font-weight: 500;
+}
+
+.caret {
+  width: 2px;
+  height: 20px;
+  margin-left: -10px;
+  background: var(--cis-text);
+}
+
+.results {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: var(--cis-radius-card);
+  background: var(--cis-page);
+  box-shadow: 0 0 0 1px var(--cis-line), 0 24px 60px rgba(0, 0, 0, 0.35);
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+
+    > span:last-child {
+      min-width: 0;
+    }
+  }
+
+  > div:first-child {
+    border-radius: var(--cis-radius-row);
+    background: var(--cis-raised);
+  }
+
+  strong,
+  small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  strong {
+    font-size: var(--cis-text-label);
+    font-weight: 600;
+  }
+}
+
+.present {
+  align-self: center;
+  width: min(70%, 430px);
+
+  /* The two behind. */
+  > :nth-child(1),
+  > :nth-child(2) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateX(-24%) scale(0.8);
+  }
+
+  > :nth-child(2) {
+    transform: translateX(24%) scale(0.8);
+  }
+}
+
+.screen {
+  position: relative;
+  /* What is on it follows its size. */
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.verse {
+  position: absolute;
+  inset: 11% 0 auto;
+  color: var(--cis-stage-text);
+  text-align: center;
+
+  small {
+    color: var(--cis-stage-text-secondary);
+    font-size: max(8px, 2.8cqw);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 2cqw 0 0;
+    font: 500 5.2cqw / 1.3 "EB Garamond", Georgia, serif;
+  }
+}
+
+/* The controls of the Present view, on the first verse. */
+.verseDots {
+  position: absolute;
+  inset: auto 0 6%;
+  display: flex;
+  justify-content: center;
+  gap: 1.2cqw;
+
+  > * {
+    box-sizing: border-box;
+    height: 6cqw;
+    border-radius: var(--cis-radius-pill);
+    background: var(--cis-glass);
+    box-shadow: inset 0 0 0 1px var(--cis-glass-line);
+  }
+
+  > svg {
+    width: 6cqw;
+    padding: 1.6cqw;
+    color: var(--cis-stage-text);
+  }
+
+  > svg:first-child {
+    opacity: 0.4;
+  }
+
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 1.7cqw;
+    padding: 0 2.2cqw;
+  }
+
+  i {
+    width: 1.2cqw;
+    height: 1.2cqw;
+    border-radius: var(--cis-radius-pill);
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  i:first-child {
+    width: 3.4cqw;
+    background: currentColor;
+  }
+}
+
+.stand {
+  position: relative;
+  display: block;
+  width: 26%;
+  height: 8px;
+  margin: 20px auto 0;
+  border-radius: var(--cis-radius-pill);
+  background: var(--cis-text-muted);
+
+  /* Its neck. */
+  &::before {
+    content: "";
+    display: block;
+    width: 22%;
+    height: 20px;
+    margin: 0 auto;
+    background: inherit;
+    transform: translateY(-20px);
+  }
+}
+
+.share {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: center;
+  gap: 8px;
+  width: min(84%, 340px);
+}
+
+.message {
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 20px 20px 6px;
+  background: var(--cis-primary);
+  color: var(--cis-on-primary);
+  font-size: var(--cis-text-label);
+  font-weight: 500;
+}
+
+.preview {
+  width: 100%;
+  border-radius: 24px 6px 24px 24px;
+  overflow: hidden;
+  background: var(--cis-raised);
+  box-shadow: 0 0 0 1px var(--cis-line), 0 24px 60px rgba(0, 0, 0, 0.35);
+
+  > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 178px;
+    padding: 20px;
+    background: var(--cis-page);
+
+    > :not(:first-child) {
+      position: relative;
+    }
+  }
+
+  .number {
+    margin-bottom: auto;
+    color: var(--cis-text-muted);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+
+  strong {
+    margin-bottom: 4px;
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: var(--cis-tracking-heading);
+  }
+
+  > small {
+    padding: 12px 20px;
+  }
+}
