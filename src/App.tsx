@@ -11,6 +11,8 @@ import { HymnalsConfigProvider } from "./Context/HymnalsConfig";
 import { getSongUrl } from "./data/hymnalsConfig";
 import { MobileAppBanner } from "./Components/MobileAppBanner/MobileAppBanner";
 import { Homepage } from "./Pages/Homepage/Homepage";
+import Blog from "./Pages/Blog/Blog";
+import BlogPost from "./Pages/Blog/BlogPost";
 import SupportPage from "./Pages/Support/Support";
 import NotFound from "./Pages/NotFound/NotFound";
 import PrivacyPolicy from "./Pages/PrivacyPolicy/PrivacyPolicy";
@@ -45,6 +47,8 @@ function App() {
         <Route path="/" element={<Homepage />} />
         <Route path="/songs/:key/:number" element={<SongPage />} />
         <Route path="/songs/:folder/:key/:number" element={<LegacySongRedirect />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/support" element={<SupportPage />} />
         {/* The info page is gone, but people may have saved its address. */}
         <Route path="/info" element={<Navigate replace to="/" />} />

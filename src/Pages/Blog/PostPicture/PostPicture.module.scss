@@ -1,0 +1,120 @@
+.picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  /* The drawings follow the size of the picture, not of the page. */
+  container-type: inline-size;
+
+  > :not(:first-child) {
+    position: relative;
+  }
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  color: var(--cis-dots);
+  opacity: 0.62;
+}
+
+.window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  align-self: end;
+  gap: 7%;
+  width: min(82%, 580px);
+  height: 88%;
+  padding: 4% 5% 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--cis-page);
+  box-shadow: 0 0 0 1px var(--cis-line), 0 24px 60px rgba(0, 0, 0, 0.35);
+
+  strong {
+    font-size: clamp(18px, 4.6cqi, 32px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: var(--cis-tracking-display);
+  }
+}
+
+.field {
+  display: block;
+  height: clamp(20px, 4.6cqi, 32px);
+  margin-top: 12%;
+  border-radius: var(--cis-radius-pill);
+  background: var(--cis-raised);
+}
+
+/* A small Present view, in the Pine theme. */
+.stage {
+  display: grid;
+  place-content: center;
+  align-self: stretch;
+  margin: 0 0 14%;
+  padding: 8px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 20% 18%, rgba(155, 115, 32, 0.5), transparent 60%),
+    radial-gradient(circle at 60% 40%, #10341e, transparent 80%), #040906;
+  color: var(--cis-stage-text);
+  font: 500 clamp(9.5px, 2cqi, 14px) / 1.5 "EB Garamond", Georgia, serif;
+  text-align: center;
+
+  em {
+    display: block;
+    color: #ffefb3;
+  }
+}
+
+.books {
+  display: flex;
+
+  > :not(:first-child) {
+    margin-left: -26px;
+  }
+
+  > :nth-child(1) {
+    transform: rotate(-12deg) translateY(10px);
+  }
+
+  > :nth-child(2) {
+    transform: rotate(-4deg);
+  }
+
+  > :nth-child(3) {
+    transform: rotate(4deg);
+  }
+
+  > :nth-child(4) {
+    transform: rotate(12deg) translateY(10px);
+  }
+}
+
+.correction {
+  margin: 0;
+  font: 500 clamp(26px, 5.6cqi, 42px) / 1.3 "EB Garamond", Georgia, serif;
+  text-align: center;
+
+  s,
+  u {
+    text-decoration-thickness: 2px;
+  }
+
+  s {
+    color: var(--cis-text-muted);
+  }
+
+  u {
+    text-underline-offset: 5px;
+  }
+}
+
+.names {
+  margin: 0;
+  font-size: clamp(27px, 5.6cqi, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--cis-tracking-display);
+  text-align: center;
+}

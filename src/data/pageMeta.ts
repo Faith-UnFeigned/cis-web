@@ -26,6 +26,12 @@ export const PAGES = {
     description: "Help keep Christ in Song free for everyone, with monthly or one-time support.",
     heading: "Support Christ in Song",
   },
+  blog: {
+    path: "/blog",
+    title: "Blog | Christ in Song",
+    description: "News, how-tos and stories from Christ in Song, the hymnal app in many languages.",
+    heading: "News and stories behind the songs.",
+  },
   privacyPolicy: {
     path: "/privacy-policy",
     title: "Privacy Policy | Christ in Song",

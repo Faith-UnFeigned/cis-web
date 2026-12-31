@@ -168,6 +168,7 @@ export default function StyleGuide() {
             <HymnalCover hymnalKey="sdah" size="small" />
             <HymnalCover hymnalKey="shona" />
             <HymnalCover hymnalKey="ndebele" size="large" />
+            <HymnalCover hymnalKey="swahili" size="huge" />
           </div>
         </Section>
 

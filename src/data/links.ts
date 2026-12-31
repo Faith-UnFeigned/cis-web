@@ -16,5 +16,8 @@ export const PAYPAL_URL = "https://www.paypal.com/paypalme/TinasheMzondiwa";
 /** Stripe's page where monthly supporters update their card or stop. */
 export const MANAGE_SUPPORT_URL = "https://billing.stripe.com/p/login/eVq14ogE6gSH5TW9gm0VO00";
 
+/** Where people report mistakes and ask for features. */
+export const FEEDBACK_URL = "https://christinsong.userjot.com";
+
 /** Shown on the support and legal pages. */
 export const CONTACT_EMAIL = "mobile@faithunfeigned.com";

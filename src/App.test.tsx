@@ -27,6 +27,7 @@ describe("old links", () => {
 describe("pages", () => {
   it.each([
     ["/", HOME],
+    ["/blog", "News and stories behind the songs."],
     ["/privacy-policy", "Privacy Policy"],
     ["/terms", "Terms & Conditions"],
     ["/nowhere", "404 Not Found"],
