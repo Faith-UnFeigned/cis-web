@@ -257,7 +257,8 @@ In `src/Components/PresentView`, used by the hymn page and the hymn of the day.
    opens a hymn or hymnal. `Recording` shows a screen recording from
    `public/recordings` (an `.mp4`, and a `.jpg` to show before it plays), and
    `RecordingRow` puts tall ones side by side. Cut the status bar off first.
-   Drawings for a section are in `src/Pages/Blog/Illustrations`.
+   Moving drawings for a section are in `src/Pages/Blog/Illustrations`. `useSteps` there
+   times them, pauses them, and keeps them still for visitors who ask for less motion.
 3. If you like, draw a picture for it in `src/Pages/Blog/PostPicture`. Without one it
    gets the music notes.
 

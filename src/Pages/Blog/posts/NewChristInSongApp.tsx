@@ -1,4 +1,4 @@
-import { PresentIllustration, SearchIllustration, ShareIllustration } from "../Illustrations/Illustrations";
+import { LinkPreviewIllustration, PresentIllustration, SearchIllustration } from "../Illustrations/Illustrations";
 import { SongLink } from "../SongLink/SongLink";
 
 export function NewChristInSongApp() {
@@ -16,9 +16,9 @@ export function NewChristInSongApp() {
       </p>
       <PresentIllustration />
       <SongLink hymnalKey="english" number={32} title="32 · The Lord’s Our Rock" details="Christ In Song, English" />
-      <h2>Share one hymn</h2>
+      <h2>Rich link previews</h2>
       <p>Every hymn has its own link, and the preview shows its number, title and hymnal.</p>
-      <ShareIllustration />
+      <LinkPreviewIllustration />
     </>
   );
 }

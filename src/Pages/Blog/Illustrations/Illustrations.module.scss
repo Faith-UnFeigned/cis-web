@@ -23,6 +23,11 @@
   }
 }
 
+/* The dots, the caret and the drifting colors stop with the rest. */
+.illustration[data-playing="false"] * {
+  animation-play-state: paused;
+}
+
 .dots {
   position: absolute;
   inset: 0;
@@ -31,6 +36,21 @@
 }
 
 .number {
+  color: var(--cis-text-secondary);
+}
+
+.toggle {
+  /* Over the :not() rule of the frame. */
+  &.toggle.toggle {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.placeholder {
   color: var(--cis-text-secondary);
 }
 
@@ -54,10 +74,19 @@
 }
 
 .caret {
+  display: inline-block;
   width: 2px;
   height: 20px;
-  margin-left: -10px;
+  margin: 0 -6px 0 2px;
   background: var(--cis-text);
+  vertical-align: -4px;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .results {
@@ -66,12 +95,18 @@
   border-radius: var(--cis-radius-card);
   background: var(--cis-page);
   box-shadow: 0 0 0 1px var(--cis-line), 0 24px 60px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.25s, transform 0.5s var(--cis-ease);
 
   > div {
     display: flex;
     align-items: center;
     gap: 14px;
     padding: 10px 12px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: inherit;
 
     > span:last-child {
       min-width: 0;
@@ -81,6 +116,19 @@
   > div:first-child {
     border-radius: var(--cis-radius-row);
     background: var(--cis-raised);
+  }
+
+  &[data-shown="true"],
+  &[data-shown="true"] > div {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* One after the other. */
+  @for $row from 1 through 4 {
+    &[data-shown="true"] > div:nth-child(#{$row}) {
+      transition-delay: #{$row * 0.11s};
+    }
   }
 
   strong,
@@ -100,51 +148,69 @@
 .present {
   align-self: center;
   width: min(70%, 430px);
+}
 
-  /* The two behind. */
-  > :nth-child(1),
-  > :nth-child(2) {
-    position: absolute;
-    top: 0;
-    left: 0;
+.screens {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 20px 50px rgba(0, 0, 0, 0.4);
+  transition: transform 0.8s var(--cis-ease);
+
+  &[data-place="front"] {
+    z-index: 1;
+  }
+
+  &[data-place="left"] {
     transform: translateX(-24%) scale(0.8);
   }
 
-  > :nth-child(2) {
+  &[data-place="right"] {
     transform: translateX(24%) scale(0.8);
   }
 }
 
-.screen {
-  position: relative;
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   /* What is on it follows its size. */
   container-type: inline-size;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 
 .verse {
   position: absolute;
   inset: 11% 0 auto;
   color: var(--cis-stage-text);
+  font: 500 5.2cqw / 1.3 "EB Garamond", Georgia, serif;
   text-align: center;
+  opacity: 0;
+  transform: translateX(5cqw);
+  transition: opacity 0.2s, transform 0s 0.2s, color 0.5s;
+
+  &[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.45s 0.2s, transform 0.6s 0.2s var(--cis-ease), color 0.5s;
+  }
 
   small {
+    margin-bottom: 2cqw;
     color: var(--cis-stage-text-secondary);
-    font-size: max(8px, 2.8cqw);
-    font-weight: 700;
+    font: 700 max(8px, 2.8cqw) / 1.35 "Instrument Sans", sans-serif;
   }
 
   p {
-    margin: 2cqw 0 0;
-    font: 500 5.2cqw / 1.3 "EB Garamond", Georgia, serif;
+    margin: 0;
   }
 }
 
-/* The controls of the Present view, on the first verse. */
+/* The controls of the Present view. */
 .verseDots {
   position: absolute;
   inset: auto 0 6%;
@@ -166,10 +232,6 @@
     color: var(--cis-stage-text);
   }
 
-  > svg:first-child {
-    opacity: 0.4;
-  }
-
   > span {
     display: flex;
     align-items: center;
@@ -182,9 +244,10 @@
     height: 1.2cqw;
     border-radius: var(--cis-radius-pill);
     background: rgba(255, 255, 255, 0.5);
+    transition: width 0.3s var(--cis-ease), background-color 0.3s;
   }
 
-  i:first-child {
+  i[data-current="true"] {
     width: 3.4cqw;
     background: currentColor;
   }
@@ -211,47 +274,69 @@
   }
 }
 
-.share {
+.chat {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  align-self: center;
-  gap: 8px;
-  width: min(84%, 340px);
+  justify-content: flex-end;
+  gap: 14px;
+  width: min(78%, 360px);
+  padding-bottom: 24px;
 }
 
 .message {
-  margin: 0;
-  padding: 10px 18px;
-  border-radius: 20px 20px 6px;
-  background: var(--cis-primary);
-  color: var(--cis-on-primary);
-  font-size: var(--cis-text-label);
-  font-weight: 500;
-}
-
-.preview {
-  width: 100%;
-  border-radius: 24px 6px 24px 24px;
+  max-width: 100%;
+  border-radius: 24px 24px 6px;
   overflow: hidden;
   background: var(--cis-raised);
-  box-shadow: 0 0 0 1px var(--cis-line), 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px var(--cis-line), 0 16px 40px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(56px) scale(0.96);
+  transform-origin: bottom right;
+
+  &[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s, transform 0.5s var(--cis-ease);
+  }
+
+  > small {
+    padding: 12px 20px;
+    overflow: hidden;
+    color: var(--cis-text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &[data-preview="true"] .preview {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 0.6s var(--cis-ease), opacity 0.5s 0.15s;
+  }
+}
+
+/* Grows from nothing to the height of the card in it. */
+.preview {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
 
   > div {
     position: relative;
     display: flex;
     flex-direction: column;
-    height: 178px;
-    padding: 20px;
+    min-height: 0;
+    overflow: hidden;
     background: var(--cis-page);
 
     > :not(:first-child) {
       position: relative;
+      margin-inline: 20px;
     }
   }
 
   .number {
-    margin-bottom: auto;
+    margin-block: 20px 44px;
     color: var(--cis-text-muted);
     font-size: 52px;
     font-weight: 700;
@@ -266,7 +351,72 @@
     letter-spacing: var(--cis-tracking-heading);
   }
 
-  > small {
-    padding: 12px 20px;
+  small {
+    margin-bottom: 18px;
+  }
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  padding: 0 7px 0 20px;
+  border-radius: var(--cis-radius-pill);
+  background: var(--cis-page);
+  box-shadow: 0 0 0 1px var(--cis-line);
+  font-size: 15px;
+  font-weight: 500;
+
+  &[data-filled="true"] .send {
+    background: var(--cis-primary);
+    color: var(--cis-on-primary);
+  }
+}
+
+.pasted {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: paste 0.25s var(--cis-ease);
+}
+
+@keyframes paste {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cis-raised);
+  color: var(--cis-text-secondary);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illustration * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Room under the message field for the pause button. */
+@media (max-width: 640px) {
+  .illustration {
+    height: 370px;
+  }
+
+  .chat {
+    padding-bottom: 56px;
   }
 }
