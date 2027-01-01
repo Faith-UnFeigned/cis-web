@@ -8,6 +8,7 @@ import { POST_TEXTS } from "./posts";
 const NOT_FOUND = "404 Not Found";
 const [newest, ...older] = getPosts(null);
 const oldest = older[older.length - 1];
+const getDayBefore = (date: string) => new Date(Date.parse(date) - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
 const getTitles = () =>
   within(screen.getByRole("main"))
@@ -31,7 +32,8 @@ describe("the blog", () => {
     expect(getTitles()).toEqual([newest, ...older].map(({ title }) => title));
 
     await user.click(screen.getByRole("button", { name: "Stories" }));
-    expect(getTitles()).toEqual([oldest.title]);
+    const stories = getPosts(null).filter(({ topic }) => topic === "Stories");
+    expect(getTitles()).toEqual(stories.map(({ title }) => title));
   });
 
   it("opens a post, with links to others", async () => {
@@ -56,7 +58,7 @@ describe("the blog", () => {
 
 describe("a post whose day hasn't come", () => {
   it("is hidden, with the links to the blog", () => {
-    visitOn("2027-01-14");
+    visitOn(getDayBefore(oldest.date));
     renderApp(getPostUrl(oldest.slug));
     expect(screen.getByRole("heading", { name: NOT_FOUND })).toBeDefined();
     expect(screen.queryByRole("link", { name: "Blog" })).toBeNull();
