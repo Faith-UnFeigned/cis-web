@@ -1,0 +1,29 @@
+.call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  margin: 44px 0 32px;
+  padding: 28px;
+  border-radius: var(--cis-radius-card);
+  background: var(--cis-card);
+  color: var(--cis-text);
+
+  > div {
+    flex: 1 1 280px;
+  }
+
+  strong {
+    font-size: var(--cis-text-card-title);
+    line-height: 1.2;
+    letter-spacing: var(--cis-tracking-card-title);
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: var(--cis-text-secondary);
+    font-size: 16px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+}

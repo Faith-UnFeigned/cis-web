@@ -1,0 +1,74 @@
+.reviews {
+  margin: 36px 0 44px;
+
+  ul {
+    display: flex;
+    gap: var(--cis-grid-gap);
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    border-radius: var(--cis-radius-card);
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--cis-text);
+      outline-offset: 3px;
+    }
+  }
+
+  li {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    width: min(86%, 340px);
+    padding: 26px 28px;
+    border-radius: var(--cis-radius-card);
+    background: var(--cis-card);
+    scroll-snap-align: start;
+  }
+
+  blockquote {
+    margin: 0;
+    color: var(--cis-text);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+
+  p {
+    margin: 0;
+    color: var(--cis-text);
+    font-size: var(--cis-text-small);
+    font-weight: 600;
+    line-height: 1.4;
+
+    span {
+      display: block;
+      color: var(--cis-text-secondary);
+      font-weight: 500;
+    }
+  }
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+
+  strong {
+    flex: 1;
+    color: var(--cis-text);
+    font-size: var(--cis-text-card-title);
+    letter-spacing: var(--cis-tracking-card-title);
+  }
+}

@@ -5,6 +5,7 @@ import type { Plugin } from "vite";
 import { catalogIndexPath, fetchHymnals, getJson, parseHymnIndex } from "../src/api/contentApi";
 import { getSongUrl, HYMNAL_KEY_ALIASES } from "../src/data/hymnalsConfig";
 import { getHymnMeta, getShortHymnTitle, PAGES, SITE_NAME, type PageMeta } from "../src/data/pageMeta";
+import { getPostMeta, getPosts, getToday } from "../src/data/posts";
 import type { HymnalConfig, HymnSummary } from "../src/utils/types";
 import { getMetaTags, getRobots, getSitemap } from "./html";
 import { renderHymnImage, renderPageImage } from "./previewImage";
@@ -66,7 +67,15 @@ export function prerender(): Plugin {
   return {
     name: "prerender",
     config: (_, { command }) =>
-      command === "build" ? { define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl) } } : undefined,
+      command === "build"
+        ? {
+            define: {
+              "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl),
+              // Lets a post be read on the pull request's preview before its day.
+              "import.meta.env.VITE_SHOW_UPCOMING_POSTS": JSON.stringify(String(isPullRequest)),
+            },
+          }
+        : undefined,
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
     },
@@ -94,6 +103,14 @@ export function prerender(): Plugin {
         await writePage(page);
         await writeImage(page, renderPageImage({ heading: page.heading, subtitle: SITE_NAME }));
       }
+
+      // Also the posts whose day hasn't come, so they work then without a new deploy.
+      for (const post of getPosts(null)) {
+        const page = getPostMeta(post);
+        await writePage(page);
+        await writeImage(page, renderPageImage({ heading: post.title, subtitle: `${SITE_NAME} blog` }));
+      }
+      const postPages = getPosts(isPullRequest ? null : getToday()).map(getPostMeta);
 
       const hymnals = await loadHymnals();
       const hymnPages: PageMeta[] = [];
@@ -135,7 +152,7 @@ export function prerender(): Plugin {
         }
       }
 
-      const paths = [...Object.values(PAGES), ...hymnPages].map((page) => page.path);
+      const paths = [...Object.values(PAGES), ...postPages, ...hymnPages].map((page) => page.path);
       await writeFile(path.join(outDir, "sitemap.xml"), getSitemap(siteUrl, paths));
       await writeFile(path.join(outDir, "robots.txt"), getRobots(siteUrl));
       console.log(`Wrote ${paths.length} pages and ${imageTasks.length} hymn preview images for ${siteUrl}`);

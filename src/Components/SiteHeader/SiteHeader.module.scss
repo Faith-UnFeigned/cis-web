@@ -33,7 +33,8 @@
     font-size: var(--cis-text-label);
     font-weight: 600;
 
-    &:hover {
+    &:hover,
+    &[aria-current="page"] {
       background: var(--cis-raised);
     }
 

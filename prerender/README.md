@@ -5,7 +5,7 @@ running the app. So after `vite build`, the plugin in this folder writes:
 
 | File | What it is |
 | --- | --- |
-| `songs/shona/1/index.html`, one for each hymn and page | The app's `index.html` with that page's own title, description and image |
+| `songs/shona/1/index.html`, one for each hymn, page and blog post | The app's `index.html` with that page's own title, description and image |
 | `songs/shona/1/preview.png`, next to it | The image for its link preview |
 | `songs/shona/999/index.html`, for numbers without a hymn | A copy of the home page's file, which opens the app |
 | `sitemap.xml`, `robots.txt` | For search engines |
@@ -26,22 +26,29 @@ and all with the action **Rewrite**:
 | Source | Destination |
 | --- | --- |
 | `/songs/:hymnal/:number` | `/songs/:hymnal/:number/index.html` |
+| `/blog` | `/blog/index.html` |
+| `/blog/:post` | `/blog/:post/index.html` |
 | `/support` | `/support/index.html` |
 | `/privacy-policy` | `/privacy-policy/index.html` |
 | `/terms` | `/terms/index.html` |
 | `/*` | `/index.html` |
 
-Without the first four, the pages work but preview like the home page.
+Without the ones above `/*`, the pages work but preview like the home page.
 
 With the first one, an address without a file is a **blank page**. The build
 covers every number up to 999, so this leaves higher numbers and hymnals that the
-build doesn't know. **After adding a hymnal to the API, deploy the site.**
+build doesn't know. **After adding a hymnal to the API, deploy the site.** A blog address without a post is
+blank in the same way.
+
+A blog post whose day hasn't come has its files too, but it isn't in the sitemap
+until the first deploy after that day.
 
 ## I want to change…
 
 | What | Where |
 | --- | --- |
 | The title and description of a page or of hymns | `src/data/pageMeta.ts` |
+| The title and summary of a blog post | `src/data/posts.ts` |
 | How the images look | `previewImage.tsx` |
 | The tags in the HTML | `html.ts` |
 | What gets written, and the site's address | `plugin.ts` |

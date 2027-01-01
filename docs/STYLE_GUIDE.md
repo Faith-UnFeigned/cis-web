@@ -23,6 +23,7 @@ token and shared component, in light and dark. It isn't in the production build.
 | Social, app store, contact and PayPal addresses | `src/data/links.ts` |
 | The header or footer links | `src/Components/SiteHeader`, `src/Components/SiteFooter` |
 | How a button looks, everywhere | `src/Components/Button/Button.module.scss` |
+| Blog posts | `src/data/posts.ts` and `src/Pages/Blog/posts`, see [Writing a blog post](#writing-a-blog-post) |
 | Page titles and descriptions, and link previews | `src/data/pageMeta.ts` and [`prerender/`](../prerender/README.md) |
 | The dot drawings | `public/images/dots/*.svg` |
 
@@ -248,6 +249,25 @@ In `src/Components/PresentView`, used by the hymn page and the hymn of the day.
 2. Style it with tokens only.
 3. Add it to `src/Pages/StyleGuide/StyleGuide.tsx` and to the table above.
 
+## Writing a blog post
+
+1. Add its title, summary, topic and date to `src/data/posts.ts`.
+2. Write the text in a new file in `src/Pages/Blog/posts`, and list it in
+   `index.ts` there. Use `p`, `h2`, `ol` for steps, and `SongLink` for a card that
+   opens a hymn or hymnal. `Recording` shows a screen recording from
+   `public/recordings` (an `.mp4`, and a `.jpg` to show before it plays), and
+   `RecordingRow` puts tall ones side by side. Cut the status bar off first.
+   `Screenshot` shows a picture from `public/images/blog`, `Reviews` shows app reviews
+   as cards to swipe through (word for word, without names), and a `blockquote` with a
+   `cite` shows a Bible verse. `SupportCall` is a card that opens the Support page.
+   Moving drawings for a section are in `src/Pages/Blog/Illustrations`. `useSteps` there
+   times them, pauses them, and keeps them still for visitors who ask for less motion.
+3. If you like, draw a picture for it in `src/Pages/Blog/PostPicture`. Without one it
+   gets the music notes.
+
+**A post appears by itself on its date.** Until then only local runs and pull request
+previews show it. The Blog links in the header and footer appear with the first post.
+
 ## Changing the Privacy Policy or Terms
 
 The text is in `src/Pages/PrivacyPolicy` and `src/Pages/Terms`. When it changes,
@@ -281,5 +301,5 @@ These are easy to break when restyling a screen.
 | `/info`, a page the redesign removed, goes to `/` | `src/App.tsx` |
 | Old links with a folder, `/songs/kikuyu/gikuyu/1` | `LegacySongRedirect` in `src/App.tsx` |
 | Each page sets its title, description and canonical address with `usePageMeta`. Safari shares the canonical address | `src/utils/usePageMeta.ts` |
-| Page addresses: `/songs/:key/:number`, `/support`, `/privacy-policy`, `/terms` | `src/App.tsx` |
+| Page addresses: `/songs/:key/:number`, `/blog`, `/blog/:slug`, `/support`, `/privacy-policy`, `/terms` | `src/App.tsx` |
 | Saved settings in local storage: `preferredHymnal`, `lastOpenedHymn`, `lastOpenedHymnal`, `colorMode`, `textSize`, `hymnListSortOrder`, `hymnListOpen`, `lyricsTypeface`, `lyricsAlignment`, `stageTheme`, `stageTypeface`, `stageTextSize` | Keep the names, or people lose their settings |

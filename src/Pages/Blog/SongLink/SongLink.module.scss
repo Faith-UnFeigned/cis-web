@@ -1,0 +1,45 @@
+.link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 32px 0;
+  padding: 22px 24px;
+  border-radius: var(--cis-radius-card);
+  background: var(--cis-card);
+  color: var(--cis-text);
+  line-height: 1.35;
+
+  > svg {
+    flex: none;
+    color: var(--cis-text-secondary);
+  }
+
+  &:hover {
+    background: var(--cis-raised);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cis-text);
+    outline-offset: 3px;
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: var(--cis-text-card-title);
+    line-height: 1.2;
+    letter-spacing: var(--cis-tracking-card-title);
+  }
+
+  span {
+    display: block;
+    margin-top: 5px;
+    color: var(--cis-text-secondary);
+    font-size: 15.5px;
+    font-weight: 500;
+  }
+}

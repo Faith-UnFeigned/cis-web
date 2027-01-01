@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import styles from "./SiteFooter.module.scss";
 import { SOCIAL_URLS } from "../../data/links";
+import { getVisiblePosts } from "../../utils/getVisiblePosts";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
 
@@ -14,6 +15,8 @@ const SOCIAL_LINKS = [
 
 /** `simple` leaves only the copyright and the Support button. */
 export function SiteFooter({ simple = false }: { simple?: boolean }) {
+  const hasPosts = getVisiblePosts().length > 0;
+
   return (
     <footer className={styles.footer}>
       <div className={styles.contents}>
@@ -30,6 +33,7 @@ export function SiteFooter({ simple = false }: { simple?: boolean }) {
                   </IconButton>
                 ))}
               </div>
+              {hasPosts && <Link to="/blog">Blog</Link>}
               <Link to="/privacy-policy">Privacy Policy</Link>
               <Link to="/terms">Terms of Use</Link>
             </>

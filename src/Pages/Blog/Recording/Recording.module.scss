@@ -1,0 +1,48 @@
+.recording {
+  margin: 0 0 32px;
+
+  video,
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    background: var(--cis-card);
+    box-shadow: 0 0 0 1px var(--cis-line);
+
+    &:focus-visible {
+      outline: 2px solid var(--cis-text);
+      outline-offset: 3px;
+    }
+  }
+
+  figcaption {
+    margin-top: 12px;
+    color: var(--cis-text-secondary);
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+  }
+}
+
+.tall {
+  width: 100%;
+  max-width: 300px;
+  margin-inline: auto;
+}
+
+.small {
+  max-width: 240px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 40px;
+
+  > .tall {
+    margin-inline: 0;
+  }
+}

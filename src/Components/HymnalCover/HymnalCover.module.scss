@@ -55,3 +55,14 @@
   width: 54px;
   height: 72px;
 }
+
+.huge {
+  width: 92px;
+  height: 126px;
+  border-radius: 6px 13px 13px 6px;
+
+  &::after {
+    height: 3px;
+    box-shadow: 0 9px 0 rgba(255, 255, 255, 0.45);
+  }
+}
