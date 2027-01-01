@@ -30,7 +30,7 @@ const POSTS: Post[] = [
   {
     slug: "change-hymnal-language",
     topic: "How to",
-    date: "2027-01-21",
+    date: "2026-12-31",
     readingMinutes: 1,
     title: "How to change your hymnal language",
     summary: "All 27 hymnals are one tap away, at the top of the screen.",
