@@ -6,6 +6,7 @@ import { IconButton } from "../../../Components/IconButton/IconButton";
 
 export interface Review {
   text: string;
+  store: "App Store" | "Google Play";
   /** Month and year, such as "May 2024". */
   date: string;
 }
@@ -28,7 +29,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
   };
 
   return (
-    <section className={styles.reviews} aria-label="Google Play reviews">
+    <section className={styles.reviews} aria-label="App reviews">
       <div className={styles.heading}>
         <strong>What people wrote</strong>
         <IconButton label="Previous review" onClick={() => move(-1)}>
@@ -40,11 +41,11 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
       </div>
       {/* Takes the focus, so that the arrow keys scroll it. */}
       <ul ref={listRef} tabIndex={0} aria-label="Reviews">
-        {reviews.map(({ text, date }) => (
+        {reviews.map(({ text, store, date }) => (
           <li key={text}>
             <blockquote>“{text}”</blockquote>
             <p>
-              Google Play review
+              {store} review
               <span>{date}</span>
             </p>
           </li>

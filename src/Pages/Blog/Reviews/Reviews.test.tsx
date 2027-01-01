@@ -1,12 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 
-import { Reviews } from "./Reviews";
+import { Reviews, type Review } from "./Reviews";
 
-const REVIEWS = [
-  { text: "First", date: "May 2024" },
-  { text: "Second", date: "June 2024" },
-  { text: "Third", date: "July 2024" },
+const REVIEWS: Review[] = [
+  { text: "First", store: "App Store", date: "May 2024" },
+  { text: "Second", store: "Google Play", date: "June 2024" },
+  { text: "Third", store: "Google Play", date: "July 2024" },
 ];
 
 it("moves one card at a time, and goes round at the ends", () => {

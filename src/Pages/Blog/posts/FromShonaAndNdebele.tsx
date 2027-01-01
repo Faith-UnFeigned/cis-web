@@ -4,40 +4,93 @@ import { Reviews, type Review } from "../Reviews/Reviews";
 import { SongLink } from "../SongLink/SongLink";
 import { SupportCall } from "../SupportCall/SupportCall";
 
-/** Word for word from Google Play. Some are parts of longer reviews, and emojis are left out. */
+/** Word for word from Google Play and the App Store. Some are parts of longer reviews, and emojis are left out. */
 const REVIEWS: Review[] = [
-  { text: "My mother and I can now sing together. GBU", date: "February 2015" },
+  {
+    text: "Thank you so much to the developers of this app, and everyone who’s contributed to it’s existence. Your efforts uplift many, on a weekly basis.",
+    store: "App Store",
+    date: "June 2026",
+  },
+  { text: "My mother and I can now sing together. GBU", store: "Google Play", date: "February 2015" },
+  {
+    text: "We have been using the App for a number of years now as a family. We use both the Shona and English Hymnals which not only lifts us spiritually but also helps our daughter in learning Shona.",
+    store: "App Store",
+    date: "May 2023",
+  },
   {
     text: "I like the local languages more especially TUMBUKA, my mother's LANGUAGE which I've never seen in other apps and I am seeing it for the first time in this app.",
+    store: "Google Play",
     date: "May 2024",
   },
   {
+    text: "It is such a joy when we sing this songs in Sesotho during our family altar.",
+    store: "App Store",
+    date: "December 2026",
+  },
+  {
     text: "when I am down and distracted, I open the hymns which comforts me. I love the app , it keeps me close to God",
+    store: "Google Play",
     date: "July 2026",
   },
   {
+    text: "This app is such a blessing esp to those of us who did not grow uo in the church its easy to just open the phone and get to the song.",
+    store: "App Store",
+    date: "January 2026",
+  },
+  {
     text: "All the songs I grew up knowing and heard my parents sang are right here in this App. Beautiful, pleasant and precious memories.",
+    store: "Google Play",
     date: "February 2019",
   },
   {
+    text: "It has most of the vintage missionary songs that rekindle my youthful worship.",
+    store: "App Store",
+    date: "January 2023",
+  },
+  {
     text: "this app is a full 5 stars now that it has xiTsonga!!! So happy I can sing in English, Xhosa & Tsonga whenever I want to",
+    store: "Google Play",
     date: "July 2021",
   },
   {
+    text: "I don’t have to switch between apps for different hymnals AND I can join in the praise in different languages.",
+    store: "App Store",
+    date: "November 2024",
+  },
+  {
     text: "I just joined the SDA church but now I can manage to sing the songs because of this app.",
+    store: "Google Play",
     date: "February 2023",
   },
   {
     text: "Please, Please, also include Lozi , Bemba, so that it I can sing Lozi hymns with my grandma.",
+    store: "Google Play",
     date: "November 2014",
+  },
+  {
+    text: "Thank you for your positive response to our early request to add the Lozi language, we Adventists from Zambia and Namibia are very grateful.",
+    store: "App Store",
+    date: "December 2026",
   },
   {
     text: "I LOVE THIS APP. I AM LEARNING MALAWIAN AND SHONA. IT IS SOOOOOOOOOOO GOOOD TO BE LEARNING MY MUMS AND DADS LANGUAGES.",
+    store: "Google Play",
     date: "November 2020",
   },
   {
+    text: "Thanks for this app, it’s not easy to get Shona and Ndebele songs close at hand like this.",
+    store: "App Store",
+    date: "November 2022",
+  },
+  {
     text: "Thank you very much. I was looking for the Shona version. You have made my day.",
+    store: "Google Play",
     date: "November 2014",
+  },
+  {
+    text: "I have been using this for years. What an inspired project! May God bless you zvakapetwa",
+    store: "App Store",
+    date: "December 2025",
   },
 ];
 
