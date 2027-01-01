@@ -1,7 +1,8 @@
 .recording {
   margin: 0 0 32px;
 
-  video {
+  video,
+  img {
     display: block;
     width: 100%;
     height: auto;
@@ -29,6 +30,10 @@
   width: 100%;
   max-width: 300px;
   margin-inline: auto;
+}
+
+.small {
+  max-width: 240px;
 }
 
 .row {

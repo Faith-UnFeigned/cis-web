@@ -44,3 +44,25 @@ export function Recording({
 export function RecordingRow({ children }: { children: ReactNode }) {
   return <div className={styles.row}>{children}</div>;
 }
+
+/** A small screenshot of a phone in a post, from `public/images/blog`. Goes in a `RecordingRow`. */
+export function Screenshot({
+  name,
+  alt,
+  caption,
+  width,
+  height,
+}: {
+  name: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}) {
+  return (
+    <figure className={`${styles.recording} ${styles.tall} ${styles.small}`}>
+      <img src={`/images/blog/${name}.png`} alt={alt} width={width} height={height} loading="lazy" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}

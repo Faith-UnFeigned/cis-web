@@ -94,6 +94,29 @@
     letter-spacing: var(--cis-tracking-heading);
   }
 
+  > blockquote {
+    margin: 44px 0;
+    padding: 28px;
+    border-radius: 28px;
+    background: var(--cis-card);
+    color: var(--cis-text);
+
+    p {
+      margin: 0 0 14px;
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    cite {
+      color: var(--cis-text-secondary);
+      font-size: var(--cis-text-small);
+      font-style: normal;
+      font-weight: 600;
+    }
+  }
+
   ol {
     display: grid;
     gap: 8px;
@@ -103,7 +126,7 @@
     counter-reset: step;
   }
 
-  li {
+  ol > li {
     display: flex;
     align-items: center;
     gap: 16px;

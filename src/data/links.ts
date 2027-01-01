@@ -19,5 +19,8 @@ export const MANAGE_SUPPORT_URL = "https://billing.stripe.com/p/login/eVq14ogE6g
 /** Where people report mistakes and ask for features. */
 export const FEEDBACK_URL = "https://christinsong.userjot.com";
 
+/** The lyrics of every hymnal, which anyone can correct or add to. */
+export const HYMNALS_SOURCE_URL = "https://github.com/TinasheMzondiwa/cis-hymnals";
+
 /** Shown on the support and legal pages. */
 export const CONTACT_EMAIL = "mobile@faithunfeigned.com";

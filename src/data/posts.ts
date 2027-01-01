@@ -47,9 +47,9 @@ const POSTS: Post[] = [
     slug: "from-shona-and-ndebele",
     topic: "Stories",
     date: "2027-01-15",
-    readingMinutes: 1,
+    readingMinutes: 4,
     title: "From Shona and Ndebele to 27 hymnals",
-    summary: "It started with hymnals in two of our own languages.",
+    summary: "It started with a question after church, one Wednesday evening in Cape Town.",
   },
 ];
 
