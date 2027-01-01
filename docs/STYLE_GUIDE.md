@@ -259,7 +259,7 @@ In `src/Components/PresentView`, used by the hymn page and the hymn of the day.
    `RecordingRow` puts tall ones side by side. Cut the status bar off first.
    `Screenshot` shows a picture from `public/images/blog`, `Reviews` shows app reviews
    as cards to swipe through (word for word, without names), and a `blockquote` with a
-   `cite` shows a Bible verse.
+   `cite` shows a Bible verse. `SupportCall` is a card that opens the Support page.
    Moving drawings for a section are in `src/Pages/Blog/Illustrations`. `useSteps` there
    times them, pauses them, and keeps them still for visitors who ask for less motion.
 3. If you like, draw a picture for it in `src/Pages/Blog/PostPicture`. Without one it

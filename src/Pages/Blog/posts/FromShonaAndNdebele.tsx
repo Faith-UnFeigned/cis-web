@@ -2,6 +2,7 @@ import { FEEDBACK_URL, HYMNALS_SOURCE_URL } from "../../../data/links";
 import { RecordingRow, Screenshot } from "../Recording/Recording";
 import { Reviews, type Review } from "../Reviews/Reviews";
 import { SongLink } from "../SongLink/SongLink";
+import { SupportCall } from "../SupportCall/SupportCall";
 
 /** Word for word from Google Play. Some are parts of longer reviews, and emojis are left out. */
 const REVIEWS: Review[] = [
@@ -110,6 +111,11 @@ export function FromShonaAndNdebele() {
         <a href={HYMNALS_SOURCE_URL}>opened the hymnals to everyone</a>, and people brought the hymns of their own
         languages. Two hymnals became 27.
       </p>
+      <h2>Thank you to the volunteers</h2>
+      <p>
+        I could never have done this alone. To everyone who has shared lyrics, proofread them or sent a correction over
+        the years: thank you. Because of you, people can open the app and sing in their own language.
+      </p>
       <Reviews reviews={REVIEWS} />
       <h2>Doors I didn’t expect</h2>
       <p>
@@ -134,6 +140,10 @@ export function FromShonaAndNdebele() {
         been faithful in my life ever since that conversation after church.
       </p>
       <p>Tinashe</p>
+      <SupportCall
+        title="Help keep the hymns free"
+        text="Your support helps me keep building the apps, so more people can sing in the language closest to their heart."
+      />
       <SongLink hymnalKey="shona" title="Kristu MuNzwiyo" details="Shona, 300 hymns" />
       <SongLink hymnalKey="ndebele" title="UKrestu Esihlabelelweni" details="Ndebele/IsiZulu, 300 hymns" />
       <p>
